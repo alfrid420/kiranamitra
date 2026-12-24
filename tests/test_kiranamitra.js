@@ -267,8 +267,9 @@ let n = 0; const ok = (name, cond) => { assert(cond, name); console.log("ok", ++
        ask.intent === "ask_credit" && r.intent === "add_credit" &&
        r.data.customer === "Sonu" && r.data.entry.amount === 150); }
 
-  // 11 voice session: FINAL only, continuous, long silence, tap finish,
-  //    no cut-off, silent while speaking, echo guard (simulated Tina flow)
+  // 11 voice session v7: LIVE interim transcript under mic (display
+  //    only), FINAL executes once, continuous + auto-restart/backoff,
+  //    long silence, tap finish, silent while speaking, echo guard
   function fakeTimers() {
     let now = 0, id = 0; const jobs = new Map();
     return {
@@ -289,29 +290,42 @@ let n = 0; const ok = (name, cond) => { assert(cond, name); console.log("ok", ++
       results: segs.map(([t, f]) => ({ isFinal: f, 0: { transcript: t } })) }); }
   }
   const mkSession = (extra) => {
-    const timers = fakeTimers(), recs = [], submitted = [], errors = [];
+    const timers = fakeTimers(), recs = [], submitted = [], errors = [],
+          transcripts = [], states = [];
     const { voice } = load();
     const sess = voice.createSession(Object.assign({
       createRecognition: () => new FakeRec(recs), lang: "hi-IN",
       setTimeout: timers.setTimeout, clearTimeout: timers.clearTimeout,
       onSubmit: q => submitted.push(q), onError: c => errors.push(c),
+      onTranscript: tr => transcripts.push(tr), onState: st => states.push(st),
     }, extra || {}));
-    return { timers, recs, submitted, errors, sess, voice };
+    return { timers, recs, submitted, errors, transcripts, states, sess, voice };
   };
-  { const { timers, recs, submitted, sess, voice } = mkSession();
+  { const { timers, recs, submitted, transcripts, states, sess, voice } = mkSession();
     sess.start();
-    ok("voice config: interimResults=false, continuous=true",
-       recs[0].interimResults === false && recs[0].continuous === true && voice.silenceMs === 4000);
+    ok("voice config: interimResults=true (display), continuous=true",
+       recs[0].interimResults === true && recs[0].continuous === true &&
+       recs[0].lang === "hi-IN" && voice.silenceMs === 4000);
     recs[0].result([["Sonu ke naam par", false]]); // interim partial
+    ok("interim shown live under mic (display only)",
+       transcripts.at(-1).interim === "Sonu ke naam par" &&
+       transcripts.at(-1).display === "Sonu ke naam par" &&
+       transcripts.at(-1).state === "hearing" && sess.interimText() === "Sonu ke naam par");
     timers.advance(10000);
-    ok("interim partial never triggers, never stored",
+    ok("interim partial never triggers, never stored as command",
        submitted.length === 0 && sess.text() === "");
+    recs[0].result([["Sonu ke naam par 150", false]]);
+    ok("interim updates in real time",
+       transcripts.at(-1).display === "Sonu ke naam par 150" && submitted.length === 0);
     recs[0].result([["Sonu ke naam par 150 rupaye ki udhaari likho", true]]);
     timers.advance(3999);
     ok("final waits out long silence (no cut-off)", submitted.length === 0);
     timers.advance(1);
     ok("final submits once after silence",
        submitted.length === 1 && submitted[0] === "Sonu ke naam par 150 rupaye ki udhaari likho");
+    ok("final stays written + Samajh gaya state",
+       transcripts.at(-1).final === "Sonu ke naam par 150 rupaye ki udhaari likho" &&
+       transcripts.at(-1).interim === "" && states.includes("understood"));
     recs[0].result([["Sonu ke naam par 150 rupaye ki udhaari likho", true]]);
     timers.advance(10000);
     ok("duplicate final does not submit twice", submitted.length === 1);
@@ -392,13 +406,85 @@ let n = 0; const ok = (name, cond) => { assert(cond, name); console.log("ok", ++
        r2.intent === "add_credit" && r2.data.balance === 150 &&
        state().customers.length === 7);
   }
-  ok("UI: no interim results anywhere", !html.includes("interimResults=true"));
+  // v7 reliability: network auto-retry with backoff, then honest error
+  { const { timers, recs, submitted, errors, states, sess } = mkSession();
+    sess.start();
+    recs[0].onerror({ error: "network" });
+    ok("network error: reconnecting, not silently dead",
+       errors.length === 0 && sess.isActive() === true && states.includes("reconnecting"));
+    timers.advance(249); const before = recs.length; timers.advance(1);
+    ok("network retry after 250ms backoff", before === 1 && recs.length === 2);
+    recs[1].onerror({ error: "network" }); timers.advance(499);
+    ok("backoff grows (500ms)", recs.length === 2); timers.advance(1);
+    ok("second retry starts", recs.length === 3);
+    recs[2].result([["Mohan ne 500 diye", true]]); timers.advance(4000);
+    ok("command executes after network recovery",
+       submitted.length === 1 && submitted[0] === "Mohan ne 500 diye" && errors.length === 0); }
+  { const { timers, recs, errors, sess } = mkSession();
+    sess.start();
+    for (let i = 0; i < 6 && sess.isActive(); i++) {
+      recs[recs.length - 1].onerror({ error: "network" }); timers.advance(3000); }
+    ok("repeated network failure: honest error, typing fallback",
+       errors.length === 1 && errors[0] === "network" && sess.isActive() === false); }
+  { const { recs, errors, sess } = mkSession();
+    sess.start(); recs[0].onerror({ error: "not-allowed" });
+    ok("not-allowed: honest error immediately",
+       errors.length === 1 && errors[0] === "not-allowed" && sess.isActive() === false); }
+  { // InvalidStateError on start: guarded, retries with fresh recognition
+    const timers = fakeTimers(), recs = [], submitted = [], errors = [];
+    const { voice } = load(); let first = true;
+    const sess = voice.createSession({
+      createRecognition: () => { const r = new FakeRec(recs);
+        if (first) { first = false;
+          r.start = () => { const e = new Error("already started");
+            e.name = "InvalidStateError"; throw e; }; } return r; },
+      lang: "hi-IN", setTimeout: timers.setTimeout, clearTimeout: timers.clearTimeout,
+      onSubmit: q => submitted.push(q), onError: c => errors.push(c) });
+    sess.start(); sess.start(); // double tap guard
+    timers.advance(250);
+    ok("InvalidState guarded + double-start safe, fresh rec starts",
+       errors.length === 0 && recs.length === 2 && sess.isActive() === true);
+    sess.cancel(); }
+  // v7 execute-all via final transcript + parse-fail ask-back (never silence)
+  for (const [q, intent] of [["Mohan ne 500 diye", "repay"],
+      ["aaj 500 ki bikri hui", "add_sale"], ["atta 5 packet aur aaya", "stock_update"],
+      ["atta kitna bacha hai", "stock_query"], ["Sonu ka kitna udhaar hai", "balance"]]) {
+    const { api } = load();
+    if (intent === "balance")
+      await api("/api/command", { text: "Sonu ko 150 udhaar likho", lang: "hi", budget: 6000 });
+    const r = await api("/api/command", { text: q, lang: "hi", budget: 6000 });
+    ok(`final executes: ${q}`, r.intent === intent && !!r.reply);
+  }
+  { const { api } = load();
+    const r = await api("/api/command", { text: "kuch ajeeb sa bolo", lang: "hi", budget: 6000 });
+    ok("parse fail: human ask-back, never silence/fake success",
+       !!r.reply && r.reply.length > 10); }
+  // v7 human TTS shaping
+  { const { voice } = load();
+    const a = voice.humanSpoken("हो गया, Sonu के नाम ₹150 उधारी लिख दी।", "hi", 0);
+    const b = voice.humanSpoken("हो गया, Sonu के नाम ₹150 उधारी लिख दी।", "hi", 1);
+    ok("human confirm: bhaiya + 150 rupaye spoken, no ₹ symbol",
+       a.includes("भैया") && a.includes("150 रुपये") && !a.includes("₹"));
+    ok("human confirm varied across replies", a !== b && b.includes("150 रुपये")); }
+  ok("UI: live transcript under mic, reserved area (no jump)",
+     html.includes('id="liveTranscript"') && html.includes(".livetranscript{min-height:") &&
+     html.indexOf('id="mic"') < html.indexOf('id="liveTranscript"'));
+  ok("UI: states Listening/Samajh gaya/Boliye + reconnecting",
+     html.includes("voiceSamajh") && html.includes("voiceBoliye") &&
+     html.includes("voiceReconnect") && html.includes("समझ गया"));
+  ok("UI: interim display only, final executes",
+     html.includes("interimResults = true") && html.includes("display only"));
   ok("UI: reply never repeats user sentence",
      html.includes("Never repeat the user's sentence back") &&
      !html.includes('renderReply(opts.voice?q:""'));
-  ok("UI: echo tail delay + echo cancellation",
-     html.includes("startListening()},900)") && html.includes("echoCancellation:true"));
-  ok("version v6", html.includes("KM-VOICE-FIX-v6"));
+  ok("UI: echo tail delay + echo cancellation + mic mute during TTS",
+     html.includes("startListening()},900)") && html.includes("echoCancellation:true") &&
+     html.includes("abortRec(); /* recognition stays off while we speak"));
+  ok("UI: human TTS rate 0.97, lang follows UI (hi-IN default)",
+     html.includes("u.rate=0.97") && html.includes('lang:LOCALE[lang]') &&
+     html.includes('hi:"hi-IN"') && html.includes('let lang="hi"'));
+  ok("UI: pulsing mic while listening", html.includes(".mic.listening{animation:pulse"));
+  ok("version v7", html.includes("KM-VOICE-LIVE-v7"));
 
   console.log(`\nALL ${n} TESTS PASS`);
 })().catch(e => { console.error("FAIL", e); process.exit(1); });
