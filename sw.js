@@ -1,8 +1,8 @@
 /* KiranaMitra service worker: app-shell cache so the shop opens
    offline after the first visit. Shop data lives in localStorage;
    /api/ calls (optional online chat) are never cached. */
-const CACHE = "kiranamitra-v8-2026-12-24";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest",
+const CACHE = "kiranamitra-v11-2026-12-24";
+const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./logo.svg",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png"];
 
 self.addEventListener("install", event => {

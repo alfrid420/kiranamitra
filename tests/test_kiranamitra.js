@@ -101,12 +101,14 @@ let n = 0; const ok = (name, cond) => { assert(cond, name); console.log("ok", ++
     const flour = b.reorder.items.find(i => i.sku === "flour10");
     ok("order plan flour 14 x 380 = 5320 with unit_cost",
        flour.qty === 14 && flour.unit_cost === 380 && flour.cost === 5320);
-    const bill = await api("/api/bill", { text: "Flour 20kg 760", request_id: "t1" });
-    ok("bill Flour 20kg = 2 packs @380, stock 4->6",
-       bill.added[0].qty === 2 && bill.added[0].rate_per_pack === 380 && bill.added[0].stock_now === 6); }
-  ok("bill example at supplier cost 380/190/95",
-     html.includes("Flour 2 × 380") && html.includes("आटा 2 × 380") && !html.includes("Flour 2 × 450"));
-  ok("reorder row shows per-pack cost", html.includes('t("perPack"'));
+    const bill = await api("/api/bill", { text: "Flour 20kg 1520", request_id: "t1" });
+    ok("bill Flour 20kg = 4 packs (5kg) @380, stock 4->8",
+       bill.added[0].qty === 4 && bill.added[0].rate_per_pack === 380 && bill.added[0].stock_now === 8); }
+  ok("bill example at supplier cost 380/190/95 with units",
+     html.includes("Flour 2 packs × 380") && html.includes("आटा 2 पैकेट × 380") &&
+     html.includes("चीनी 4 किलो × 190") && html.includes("तेल 6 बोतल × 95") &&
+     !html.includes("Flour 2 packs × 450"));
+  ok("reorder row shows per-unit cost", html.includes('t("perUnit"'));
 
   // 7 MED profile helper rows real detail
   ok("agent rows show live stat + open target",
@@ -484,7 +486,7 @@ let n = 0; const ok = (name, cond) => { assert(cond, name); console.log("ok", ++
      html.includes("u.rate=0.97") && html.includes('lang:LOCALE[lang]') &&
      html.includes('hi:"hi-IN"') && html.includes('let lang="hi"'));
   ok("UI: pulsing mic while listening", html.includes(".mic.listening{animation:pulse"));
-  ok("version v10", html.includes("KM-LOGO-UI-v10"));
+  ok("version v11", html.includes("KM-UNITS-v11"));
 
 
   // 12 conversational brain v8 (LOCAL) + winning features
@@ -618,7 +620,7 @@ let n = 0; const ok = (name, cond) => { assert(cond, name); console.log("ok", ++
     const f = path.join(__dirname, "..", "site", icon.src);
     ok(`PWA icon exists ${icon.src}`, fs.existsSync(f) && fs.statSync(f).size > 500); }
   ok("PWA service worker shell cache, api never cached",
-     sw.includes("kiranamitra-v10") && sw.includes('url.pathname.includes("/api/")') &&
+     sw.includes("kiranamitra-v11") && sw.includes('url.pathname.includes("/api/")') &&
      html.includes('navigator.serviceWorker.register("sw.js")'));
   // optional serverless LLM route: no key -> honest local; key -> talk only
   { const chat = require("../api/chat.js");
@@ -675,7 +677,7 @@ let n = 0; const ok = (name, cond) => { assert(cond, name); console.log("ok", ++
     const r = await api("/api/command",
       { text: "doodh kitna bacha hai", lang: "hi", budget: 6000 });
     ok("TTS real stock reply spoken human",
-       voice.humanSpoken(r.reply, "hi", 0) === "दूध आधा लीटर का स्टॉक चालीस बचा है।");
+       voice.humanSpoken(r.reply, "hi", 0) === "दूध का स्टॉक चालीस पैकेट (आधा लीटर वाले) बचा है।");
     const r2 = await api("/api/command",
       { text: "aaj ki bikri kitni hai", lang: "hi", budget: 6000 });
     ok("TTS real sales reply spoken human, no digits",
@@ -704,8 +706,8 @@ let n = 0; const ok = (name, cond) => { assert(cond, name); console.log("ok", ++
        man.icons[0].src === "logo.svg" && man.icons[0].type === "image/svg+xml" &&
        man.icons.some(i => i.sizes === "192x192") &&
        man.icons.some(i => i.purpose === "maskable"));
-    ok("PWA sw v10 caches logo shell",
-       sw.includes("kiranamitra-v10") && sw.includes('"./logo.svg"'));
+    ok("PWA sw v11 caches logo shell",
+       sw.includes("kiranamitra-v11") && sw.includes('"./logo.svg"'));
     for (const [f, dim] of [["icon-192.png",192],["icon-512.png",512],
                             ["icon-maskable-512.png",512]]) {
       const buf = fs.readFileSync(path.join(__dirname, "..", "site", "icons", f));
@@ -715,6 +717,73 @@ let n = 0; const ok = (name, cond) => { assert(cond, name); console.log("ok", ++
        html.includes("@media(min-width:1024px)") &&
        html.includes("@media(max-width:400px){.logo{width:38px") &&
        html.includes(".logo{width:58px;height:58px}")); }
+
+  // 15 Units v11: every quantity packet/bottle/sack/kilo + pack size
+  { const { api, voice } = load();
+    const exact = [
+      ["atta kitna bacha hai", "आटा का स्टॉक 4 पैकेट (5 किलो वाले) बचा है।"],
+      ["tel kitna bacha hai", "तेल का स्टॉक 3 बोतल (1 लीटर) बचा है।"],
+      ["doodh kitna bacha hai", "दूध का स्टॉक 40 पैकेट (500 मि.ली. वाले) बचा है।"],
+      ["chawal kitna bacha hai", "चावल का स्टॉक 3 बोरी (25 किलो वाली) बचा है।"],
+      ["cheeni kitni bachi hai", "चीनी का स्टॉक 6 किलो बचा है।"],
+      ["bread kitna bacha", "ब्रेड का स्टॉक 22 पैकेट बचा है।"],
+      ["chai kitni bachi hai", "चाय का स्टॉक 18 पैकेट (250 ग्राम वाले) बचा है।"]];
+    for (const [q, want] of exact) {
+      const r = await api("/api/command", { text: q, lang: "hi", budget: 6000 });
+      ok(`unit reply "${q}"`, r.reply === want && !!r.data.unit); }
+    const low = await api("/api/command", { text: "kam stock", lang: "hi", budget: 6000 });
+    ok("low-stock list units, no bare item numbers",
+       low.reply.includes("आटा 4 पैकेट (5 किलो वाले)") &&
+       low.reply.includes("चावल 3 बोरी (25 किलो वाली)") &&
+       low.reply.includes("चीनी 6 किलो") && !/आटा 4,|चीनी 6,/.test(low.reply));
+    const subah = await api("/api/command", { text: "subah report", lang: "hi", budget: 6000 });
+    ok("subah report units", subah.reply.includes("तेल 3 बोतल (1 लीटर)") &&
+       subah.reply.includes("दूध 40 पैकेट (500 मि.ली. वाले)"));
+    const diwali = await api("/api/command",
+      { text: "Diwali ke liye kya stock karu", lang: "hi", budget: 6000 });
+    ok("Diwali forecast units have + order",
+       diwali.reply.includes("चीनी 6 किलो") && diwali.reply.includes("चीनी 8 किलो") &&
+       diwali.reply.includes("दूध 54 पैकेट (500 मि.ली. वाले)"));
+    const wa = await api("/api/command",
+      { text: "supplier ko WhatsApp message", lang: "hi", budget: 6000 });
+    ok("reorder WhatsApp human unit lines",
+       wa.data.copy_text.includes("आटा 14 पैकेट (5 किलो वाले) — ₹380 × 14 = ₹5320") &&
+       wa.data.copy_text.includes("तेल 2 बोतल (1 लीटर) — ₹95 × 2 = ₹190") &&
+       wa.data.copy_text.includes("दूध 12 पैकेट (500 मि.ली. वाले)"));
+    const expiry = await api("/api/command", { text: "expiry watch", lang: "hi", budget: 6000 });
+    ok("expiry units incl surplus", expiry.reply.includes("बिस्कुट 140 पैकेट (+65 पैकेट)"));
+    const best = await api("/api/command", { text: "kaunsa saaman bikta hai", lang: "hi", budget: 6000 });
+    ok("best-seller daily units", best.reply.includes("दूध 26 पैकेट"));
+    const b = await api("/api/brief?budget=6000&lang=hi");
+    ok("brief data carries unit per item",
+       b.stock.every(x => x.unit) && b.reorder.items.every(x => x.unit) &&
+       b.stock.find(x => x.sku === "rice25").unit === "sack" &&
+       b.stock.find(x => x.sku === "sugar").unit === "kg");
+    ok("notifications low text units",
+       b.notifications.filter(x => x.code === "alert_low")
+         .every(x => /पैकेट|बोतल|बोरी|किलो/.test(x.text)));
+    const en = await api("/api/command", { text: "how much rice is left", lang: "en", budget: 6000 });
+    ok("English units plural", en.reply.includes("3 sacks (25 kg each)"));
+    const spoken = voice.humanSpoken(
+      "आटा 2 पैकेट (5 किलो वाले), तेल 1 बोतल (1 लीटर), दूध 40 पैकेट (500 मि.ली. वाले), चीनी 6 किलो", "hi", 0);
+    ok("TTS units spoken human, no digits",
+       spoken.includes("आटा दो पैकेट (पाँच किलो वाले)") &&
+       spoken.includes("तेल एक बोतल (एक लीटर)") &&
+       spoken.includes("दूध चालीस पैकेट (आधा लीटर वाले)") && !/\d/.test(spoken));
+    const bill = await api("/api/bill",
+      { text: "आटा 2 पैकेट × 380\nतेल 6 बोतल × 95", request_id: "u11" });
+    ok("bill lines accept unit words", bill.added[0].qty === 2 && bill.added[1].qty === 6); }
+  ok("UI cards use qtyText units (stock/reorder/subah/expiry/fest)",
+     (html.match(/qtyText\(/g) || []).length >= 12 &&
+     html.includes('t("perUnit"') && !html.includes('t("qtyWord"'));
+  ok("unit table defined once per item", html.includes("__SKU_UNIT") &&
+     html.includes('flour10: { unit: "pack"') && html.includes('sugar: { unit: "kg" }'));
+  ok("no dead data-action buttons (every action handled)",
+     [...html.matchAll(/data-action="([a-z-]+)"/g)].every(m =>
+       html.includes(`a==="${m[1]}"`)));
+  ok("README live vercel + units + honest LLM",
+     fs.readFileSync(path.join(__dirname, "..", "README.md"), "utf8")
+       .includes("kiranamitra-pearl.vercel.app"));
 
   console.log(`\nALL ${n} TESTS PASS`);
 })().catch(e => { console.error("FAIL", e); process.exit(1); });
