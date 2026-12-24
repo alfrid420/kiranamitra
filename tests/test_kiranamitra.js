@@ -159,5 +159,113 @@ let n = 0; const ok = (name, cond) => { assert(cond, name); console.log("ok", ++
     ok("double-add guard (bill idempotent)", bill2.duplicate === true && bill1.duplicate === false); }
   ok("honest demo disclaimer kept", /synthetic/i.test(html));
 
+
+  // 10 command execution: Sonu 150 credit variants + new customer
+  for (const q of ["Sonu ko 150 ka udhaar likho", "Sonu ne 150 ka udhaar liya",
+      "sonu 150 udhaar", "150 Sonu udhaar", "udhaar Sonu 150", "Sonu credit 150",
+      "likho Sonu 150 udhaar", "Sonu150 udhaar likho", "Sonu ko Rs150 udhaar",
+      "Sonu ko 150/- udhaar", "150 ka udhaar Sonu ke naam likho",
+      "write 150 credit for Sonu", "Sonu took 150 on credit",
+      "Sonu ko dedh sau udhaar", "Sonu ne ek sau pachas ka udhaar liya",
+      "Sonu ne one hundred and fifty credit liya"]) {
+    const { api, state } = load();
+    const r = await api("/api/command", { text: q, lang: "hi", budget: 6000 });
+    ok(`credit variant "${q}"`, r.intent === "add_credit" &&
+       r.data.customer === "Sonu" && r.data.entry.amount === 150 &&
+       r.data.balance === 150 && state().customers.length === 7);
+  }
+  { const { api } = load();
+    const r = await api("/api/command",
+      { text: "सोनू ने डेढ़ सौ का उधार लिया", lang: "hi", budget: 6000 });
+    ok("Hindi-script new customer + amount words",
+       r.intent === "add_credit" && r.data.customer === "सोनू" && r.data.entry.amount === 150); }
+  for (const [q, amt] of [["Sonu ne pachis ka udhaar liya", 25],
+      ["Sonu ne painsath ka udhaar liya", 65],
+      ["Sonu ne saade teen sau ka udhaar liya", 350]]) {
+    const { api } = load();
+    const r = await api("/api/command", { text: q, lang: "hi", budget: 6000 });
+    ok(`amount words "${q}" = ${amt}`, r.intent === "add_credit" && r.data.entry.amount === amt);
+  }
+
+  // paid: existing, amount words, and honest new-customer (no fake creation)
+  for (const q of ["Mohan ne 500 diya", "Mohan se 500 mil gaye",
+      "Mohan ne aadha hazar diya", "Mohan paid 500"]) {
+    const { api } = load();
+    const r = await api("/api/command", { text: q, lang: "hi", budget: 6000 });
+    ok(`paid variant "${q}"`, r.intent === "repay" && r.data.amount === 500 && r.data.balance === 1730);
+  }
+  { const { api, state } = load();
+    const r = await api("/api/command", { text: "Sonu paid 150", lang: "hi", budget: 6000 });
+    ok("new customer paid: honest none, nothing created",
+       r.intent === "repay_none" && r.data.balance === 0 && state().customers.length === 6); }
+  { const { api } = load();
+    const r = await api("/api/command", { text: "Sonu ka udhaar kitna hai", lang: "hi", budget: 6000 });
+    ok("new customer balance query: honest zero",
+       r.intent === "balance" && r.data.customer === "Sonu" && r.data.balance === 0); }
+
+  // sales add vs query
+  for (const q of ["aaj 500 ki sale hui", "500 ki bikri likho", "bikri 500"]) {
+    const { api } = load();
+    const r = await api("/api/command", { text: q, lang: "hi", budget: 6000 });
+    ok(`sale add "${q}"`, r.intent === "add_sale" && r.data.total === 5350);
+  }
+  for (const q of ["sale kitni hui aaj", "how much sale today", "aaj ki bikri kitni hai"]) {
+    const { api, state } = load();
+    const r = await api("/api/command", { text: q, lang: "hi", budget: 6000 });
+    ok(`sale query "${q}" does not add`,
+       r.intent === "sales" && state().sales.today === 4850);
+  }
+
+  // stock queries are item-specific
+  for (const [q, sku, stock] of [["atta stock", "flour10", 4], ["stock atta", "flour10", 4],
+      ["atta bacha hai kya", "flour10", 4], ["cheeni hai", "sugar", 6],
+      ["biscuit stock", "biscuit", 140], ["doodh hai kya", "milk", 40]]) {
+    const { api } = load();
+    const r = await api("/api/command", { text: q, lang: "hi", budget: 6000 });
+    ok(`stock query "${q}"`, r.intent === "stock_query" && r.data.sku === sku && r.data.stock === stock);
+  }
+
+  // unknown honest: no mutation, no fake order list, stale pending cleared
+  { const { api, state } = load();
+    const before = JSON.stringify([state().customers.length, state().sales.today,
+      state().entries.filter(e => !e.paid).reduce((a, e) => a + e.amount, 0)]);
+    const r = await api("/api/command", { text: "weather kaisa hai", lang: "hi", budget: 6000 });
+    const after = JSON.stringify([state().customers.length, state().sales.today,
+      state().entries.filter(e => !e.paid).reduce((a, e) => a + e.amount, 0)]);
+    ok("unknown honest + no mutation", r.intent === "unknown" && before === after);
+    const r2 = await api("/api/command", { text: "pizza order karo bahar se", lang: "hi", budget: 6000 });
+    ok("unknown order asks, does not list pending orders", r2.intent === "ask_order"); }
+  { const { api, state } = load();
+    await api("/api/command", { text: "Sonu udhaar likho", lang: "hi", budget: 6000 });
+    await api("/api/command", { text: "weather kaisa hai", lang: "hi", budget: 6000 });
+    const r = await api("/api/command", { text: "150", lang: "hi", budget: 6000 });
+    ok("unknown clears stale pending (150 alone writes nothing)",
+       r.intent === "unknown" && state().customers.length === 6); }
+
+  // persist: credit -> reload -> paid -> reload; sale+stock; pending follow-up
+  { const store = {};
+    let a = load(null, store);
+    await a.api("/api/command", { text: "Sonu ko 150 ka udhaar likho", lang: "hi", budget: 6000 });
+    await a.api("/api/command", { text: "bikri me 500 jodo", lang: "hi", budget: 6000 });
+    await a.api("/api/command", { text: "atta 10 jodo", lang: "hi", budget: 6000 });
+    let b = load(null, store);
+    let brief = await b.api("/api/brief?budget=6000&lang=hi");
+    ok("persist credit+sale+stock across reload",
+       brief.kpis.open_credit === 8365 && brief.sales.today === 5350 &&
+       brief.stock.find(x => x.sku === "flour10").stock === 14);
+    const pay = await b.api("/api/command", { text: "Sonu ne 150 diye", lang: "hi", budget: 6000 });
+    let c = load(null, store);
+    brief = await c.api("/api/brief?budget=6000&lang=hi");
+    ok("persist paid across reload (Sonu clear)",
+       pay.intent === "repay" && pay.data.balance === 0 && brief.kpis.open_credit === 8215); }
+  { const store = {};
+    let a = load(null, store);
+    const ask = await a.api("/api/command", { text: "Sonu udhaar likho", lang: "hi", budget: 6000 });
+    let b = load(null, store); // reload mid-question
+    const r = await b.api("/api/command", { text: "dedh sau", lang: "hi", budget: 6000 });
+    ok("persist pending follow-up across reload",
+       ask.intent === "ask_credit" && r.intent === "add_credit" &&
+       r.data.customer === "Sonu" && r.data.entry.amount === 150); }
+
   console.log(`\nALL ${n} TESTS PASS`);
 })().catch(e => { console.error("FAIL", e); process.exit(1); });

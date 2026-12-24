@@ -3,7 +3,7 @@
      like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=9b53989b-3c99-46f8-9b1b-c58faa95d1ef
      Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="kiranamitra-version" content="KM-JUDGE-FIX-v4 2026-12-24">
+<meta name="kiranamitra-version" content="KM-COMMAND-FIX-v5 2026-12-24">
 <title>KiranaMitra</title>
 <style>
 :root{--cream:#fff7e8;--card:#fffdf7;--teal:#045d50;--teal2:#009688;--orange:#ff9800;--orange2:#f57c00;--amber:#ffb300;--ink:#17352f;--muted:#718078;--line:#f2dfba;--red:#e64a19;--green:#e6f6ec}
@@ -1275,7 +1275,7 @@ help:["बोलिए: रमेश ने 500 का उधार लिया
 const __locName = (n, lg) => ((typeof NAMES !== "undefined" && NAMES[lg]) || {})[n] || n;
 const __locSku = (sku, name, lg) =>
   ((typeof SKU_NAME !== "undefined" && SKU_NAME[lg]) || {})[sku] || name;
-/* ================= KM-JUDGE-FIX-v4 2026-12-24 =================
+/* ================= KM-COMMAND-FIX-v5 2026-12-24 =================
    Live voice actions: the shopkeeper talks naturally (English, Hinglish
    or Hindi script) and the shop actually changes — credit written,
    payment taken, sale/order/stock updated, questions answered with the
@@ -1284,7 +1284,7 @@ const __locSku = (sku, name, lg) =>
    Replies are fully in the chosen language (native script, no Latin
    leftovers for seed names/items). Reminders stay drafts for human
    approval and are never auto-sent. */
-const KM_VERSION = "KM-JUDGE-FIX-v4 2026-12-24";
+const KM_VERSION = "KM-COMMAND-FIX-v5 2026-12-24";
 if (typeof window !== "undefined") window.KM_VERSION = KM_VERSION;
 const __R2 = { /* [hi,te,ta,bn,mr,en] */
 addedBal:["हो गया। {name} का {amt} उधार लिख दिया। अब {name} का कुल {bal} बाकी है। {due} तक देना है।","అయింది. {name} అప్పు {amt} రాశాను. ఇప్పుడు {name} మొత్తం బాకీ {bal}. {due} వరకు ఇవ్వాలి.","முடிந்தது. {name} கடன் {amt} பதிவு செய்தேன். இப்போது {name} மொத்த பாக்கி {bal}. {due} வரை தர வேண்டும்.","হয়ে গেছে। {name}-এর ধার {amt} লিখলাম। এখন {name}-এর মোট বাকি {bal}। {due} পর্যন্ত দিতে হবে।","झाले. {name} ची उधारी {amt} लिहिली. आता {name} चे एकूण {bal} बाकी आहे. {due} पर्यंत द्यायचे आहे.","Done. Added {amt} credit for {name}. {name} now owes {bal} in total, due by {due}."],
@@ -1338,8 +1338,16 @@ ek:1,do:2,teen:3,tin:3,char:4,chaar:4,paanch:5,panch:5,paach:5,chhe:6,chhah:6,sa
 gyarah:11,barah:12,terah:13,chaudah:14,pandrah:15,solah:16,satrah:17,atharah:18,unnis:19,bees:20,bis:20,
 tees:30,chaalis:40,chaalees:40,pachaas:50,pachas:50,saath:60,sattar:70,assi:80,nabbe:90,nabbae:90,
 dedh:1.5,dhai:2.5,sava:1.25,
+ikkis:21,bais:22,teis:23,chaubis:24,pachis:25,pachchees:25,chhabis:26,chhabbees:26,sattais:27,atthais:28,untis:29,
+ikatis:31,battis:32,taintis:33,chauntis:34,paintis:35,chhattis:36,saintis:37,adtis:38,untalis:39,
+iktalis:41,bayalis:42,taintalis:43,chavalis:44,paintalis:45,chhiyalis:46,saintalis:47,adtalis:48,unchas:49,
+ikavan:51,bavan:52,tirpan:53,chauvan:54,pachpan:55,chhappan:56,satavan:57,sattavan:57,athavan:58,unsath:59,
+iksath:61,basath:62,tirsath:63,chaunsath:64,painsath:65,chhiyasath:66,sadsath:67,adsath:68,unhattar:69,
+ikhattar:71,bahattar:72,tihattar:73,chauhattar:74,pachhattar:75,chhihattar:76,sathattar:77,athhattar:78,unasi:79,
+ikassi:81,bayasi:82,tirasi:83,chaurasi:84,pachasi:85,chhiyasi:86,satasi:87,athasi:88,nawasi:89,
+ikyanve:91,banve:92,tiranve:93,chauranve:94,pachanve:95,chhiyanve:96,satanve:97,athanve:98,ninyanve:99,
 "एक":1,"दो":2,"तीन":3,"चार":4,"पाँच":5,"पांच":5,"छह":6,"छः":6,"सात":7,"आठ":8,"नौ":9,"दस":10,
-"ग्यारह":11,"बारह":12,"तेरह":13,"चौदह":14,"पंद्रह":15,"सोलह":16,"सत्रह":17,"अठारह":18,"उन्नीस":19,"बीस":20,
+"पच्चीस":25,"पैंसठ":65,"सत्तावन":57,"ग्यारह":11,"बारह":12,"तेरह":13,"चौदह":14,"पंद्रह":15,"सोलह":16,"सत्रह":17,"अठारह":18,"उन्नीस":19,"बीस":20,
 "तीस":30,"चालीस":40,"पचास":50,"साठ":60,"सत्तर":70,"अस्सी":80,"नब्बे":90,"डेढ़":1.5,"ढाई":2.5,"सवा":1.25};
 const __MULT = {hundred:100,sau:100,"सौ":100,thousand:1000,hazar:1000,hazaar:1000,"हज़ार":1000,"हजार":1000,
 lakh:100000,"लाख":100000};
@@ -1365,7 +1373,8 @@ function __wordsToNumbers(t) {
     let value = 0, current = 0, j = i, used = 0;
     while (j < toks.length) {
       const w = clean(toks[j]);
-      if (w in __NUMW) { current += __NUMW[w]; used++; j++; }
+      if ((w === "and" || w === "aur") && used && clean(toks[j+1]||"") in __NUMW) { j++; }
+      else if (w in __NUMW) { current += __NUMW[w]; used++; j++; }
       else if (w in __MULT || (w === "so" && used)) {
         const m = w === "so" ? 100 : __MULT[w];
         if (m === 100) current = (current || 1) * 100;
@@ -1384,6 +1393,10 @@ function __prepAmountText(t) {
   t = t.replace(/\b(?:ek|एक|one|a|an)\s+(?=(?:udhaar|udhar|credit|उधार|उधारी)\b)/gi, "");
   t = t.replace(/\b(?:aadha|aadhi|आधा|आधी)\s+(?:hazar|hazaar|हज़ार|हजार)\b/gi, "500");
   t = t.replace(/\b(?:aadha|aadhi|आधा|आधी)\s+(?:sau|सौ)\b/gi, "50");
+  t = t.replace(/(\d+(?:\.\d+)?)\s*\/-\b/g, "$1");
+  t = t.replace(/\b(rs\.?)(?=\d)/gi, "$1 ");
+  t = t.replace(/(\d)(rs\b)/gi, "$1 $2");
+  t = t.replace(/\b([A-Z][a-z]{2,})(\d)/g, "$1 $2");
   t = t.replace(/(\d+(?:\.\d+)?)\s*k(?![A-Za-z])/gi,
     (m, n) => String(Math.round(parseFloat(n) * 1000)));
   return t;
@@ -1487,9 +1500,12 @@ function __findCustomer(t) {
 const __NAME_STOP = new Set(["add","write","record","note","today","low","credit","order","orders","sale","sales",
 "stock","reminder","hello","hi","thanks","thank","undo","cancel","mark","reduce","remove","how","what","show",
 "tell","give","take","taken","took","paid","payment","full","please","the","for","new","cash","upi","done",
-"udhaar","udhar","khata","bikri","reorder","festival","diwali","help","stop","bas","kitna","kitni","kya","hai"]);
-function __newName(t) {
-  let m = t.match(/(?:\bfor|\bnaam|\bname)\s+([A-Za-z][a-z]+(?:\s+[A-Za-z][a-z]+){0,2})/i);
+"udhaar","udhar","khata","bikri","reorder","festival","diwali","help","stop","bas","kitna","kitni","kya","hai","likho","likh","karo","kar","naam","ke","ka","ki","ko","ne","se","me","mein","de","do","diya","diye","liya","liye","saman","paise","paisa","rupees","rs","aaj","sale","hui","hua","batao","bahar"]);
+function __newName(t, allowLower) {
+  let m = t.match(/([A-Za-z][a-z]+(?:\s+[A-Za-z][a-z]+)?)\s+ke\s+naam\b/i);
+  if (m && !__NAME_STOP.has(m[1].split(" ")[0].toLowerCase()))
+    return m[1].toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+  m = t.match(/(?:\bfor|\bnaam|\bname)\s+([A-Za-z][a-z]+(?:\s+[A-Za-z][a-z]+){0,2})/i);
   if (m) {
     const words = m[1].split(/\s+/).filter(w => !__NAME_STOP.has(w.toLowerCase()));
     if (words.length) return words.join(" ").toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
@@ -1498,8 +1514,17 @@ function __newName(t) {
   if (m && !__NAME_STOP.has(m[1].split(" ")[0].toLowerCase())) return m[1];
   m = t.match(/^([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\b/);
   if (m && !__NAME_STOP.has(m[1].split(" ")[0].toLowerCase())) return m[1];
-  m = t.match(/([\u0900-\u097F]+(?:\s+[\u0900-\u097F]+)?)\s+(?:को|ने)\b/);
+  m = t.match(/([\u0900-\u097F]+(?:\s+[\u0900-\u097F]+)?)\s+(?:को|ने|के\s+नाम)(?=\s|$)/);
   if (m && !/उधार|रुपये|बिक्री|स्टॉक/.test(m[1])) return m[1];
+  if (allowLower) {
+    for (const raw of t.split(/\s+/)) {
+      const w = raw.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, "");
+      const lw = w.toLowerCase();
+      if (w.length >= 3 && !__NAME_STOP.has(lw) && !__ITEM_WORDS.has(lw) &&
+          !(lw in __NUMW) && !(lw in __MULT))
+        return lw.replace(/\b\w/g, c => c.toUpperCase());
+    }
+  }
   return null;
 }
 function __itemOf(t) {
@@ -1806,11 +1831,11 @@ function __command(text, lg, budget) {
 
   const amt = __amountOf(t), found = __findCustomer(t);
   const dm = t.match(__DAYS_RE), days = dm ? +dm[1] : 7;
-  const question = /\?|kitna|kitni|kitne|kya hai|how much|how many|batao|dikhao|show|list|कितना|कितनी|कितने|क्या है|बताओ|दिखाओ|किती|काय आहे|ఎంత|எவ்வளவு|কত/.test(low);
+  const question = /\?|kitna|kitni|kitne|kya hai|\bkya\b|bacha|bachi|bache|how much|how many|batao|dikhao|show|list|कितना|कितनी|कितने|क्या है|बताओ|दिखाओ|किती|काय आहे|ఎంత|எவ்வளவு|কত/.test(low);
   const creditWord = /udhaar|udhar|credit|उधार|उधारी|అప్పు|கடன்|ধার/.test(low);
   const futurePay = /will pay|dega|degi|denge|dunga|देगा|देगी|देंगे|दूंगा|इस्तాడు|தருவார்|দেবে|देईल/.test(low);
 
-  const repayWord = /\bpaid\b|\bpayment\b|\bpay\b.*\b(diya|done|mila)\b|repai|repay|gave back|returned|settled|cleared|jama|paise diye|paisa diya|\bdiye\b|de gaya|de gayi|chukaya|chukaye|भुगतान|वापस दिए|पैसे दिए|पैसे मिले|जमा|पैसे दिले|చెల్లించ|கொடுத்தார்|পরিশোধ|দিলেন/.test(low);
+  const repayWord = /\bpaid\b|\bpayment\b|\bpay\b.*\b(diya|done|mila)\b|repai|repay|gave back|returned|settled|cleared|jama|paise diye|paisa diya|\bdiye\b|\bdiya\b|de gaya|de gayi|chukaya|chukaye|payment aaya|paise aaye|भुगतान|वापस दिए|पैसे दिए|पैसे मिले|जमा|पैसे दिले|చెల్లించ|கொடுத்தார்|পরিশোধ|দিলেন/.test(low);
   const conflict = __surnameConflict(t);
   if (conflict && (creditWord || repayWord || amt || question ||
       /reminder|balance|owes|baaki|baki|बाकी|संदेश/.test(low) ||
@@ -1824,7 +1849,7 @@ function __command(text, lg, budget) {
       (amt === null && /sale|sales|bikri|order|stock|payment|बिक्री|स्टॉक|ऑर्डर/.test(low)) ||
       /^[-0-9. ]+$|^minus\s+\d+$/.test(low.trim()))) {
     if (creditWord || /took|liya|लिया/.test(low)) {
-      const custNameB = found.cust ? found.cust.name : __newName(t);
+      const custNameB = found.cust ? found.cust.name : __newName(t, true);
       if (custNameB) return ask({ intent: "credit", customer: custNameB,
         item: __itemOf(t), days, missing: "amount" }, fill("badAmount", {}));
       return ask({ intent: "credit", amount: null, item: __itemOf(t), days,
@@ -1848,12 +1873,17 @@ function __command(text, lg, budget) {
   }
 
   /* ---- repayment (not "will pay", not "udhaar diya") ---- */
-  if (repayWord && !futurePay && !(creditWord && /diya|dedo|de do|दिया|दे दो/.test(low) && !/\bpaid\b|payment/.test(low))) {
+  const milWord = /mil gaye|mil gaya|\bmile\b|\bmila\b|मिल गए|मिला/.test(low);
+  if ((repayWord || (milWord && amt)) && !futurePay && !(creditWord && /diya|dedo|de do|दिया|दे दो/.test(low) && !/\bpaid\b|payment/.test(low))) {
     const full = /\b(full|pura|poora|all|पूरा|पूर्ण|మొత్తం|முழுவதும்|পুরোটা)\b/.test(low);
     if (found.ambiguous)
       return ask({ intent: "repay", amount: amt, missing: "name" },
         fill("askWhich", { names: found.ambiguous.map(c => name(c)).join(", ") }));
     if (!found.cust) {
+      const nmR = __newName(t, true);
+      if (nmR) { __S._pending = null;
+        return R("repay_none", fill("repayNone", { name: name(nmR) }),
+          { customer: nmR, balance: 0 }); }
       if (amt) return ask({ intent: "repay", amount: amt, missing: "name" },
         fill("askRepayName", { amt: inr(amt) }));
       if (!question || low.split(/\s+/).filter(Boolean).length <= 3)
@@ -1929,17 +1959,18 @@ function __command(text, lg, budget) {
   if (!prod && (stockVerbAdd || stockVerbCut) && /stock|स्टॉक|साठा|మజుత|மஜுத|মজুত/.test(low))
     return ask({ intent: "stock", dir: stockVerbCut ? -1 : 1,
       qty: __qtyOf(t), missing: "qty" }, fill("askStockItem"));
-  if (prod && question && /stock|kitna|kitni|kitne|how much|how many|left|remaining|bacha|bachi|bache|स्टॉक|कितना|कितनी|कितने|बचा|बची|बचे|साठा|किती|ఎంత|எவ்வளவு|কত/.test(low) &&
-      !creditWord)
+  if (prod && (question || /stock|bacha|bachi|bache|hai|kya|स्टॉक|बचा|बची|बचे/.test(low)) &&
+      /stock|kitna|kitni|kitne|how much|how many|left|remaining|bacha|bachi|bache|hai|kya|स्टॉक|कितना|कितनी|कितने|बचा|बची|बचे|साठा|किती|ఎంత|எவ்வளவு|কত/.test(low) &&
+      !creditWord && !/liya|liye|took|bought|लिया/.test(low))
     return R("stock_query", fill("stockIs",
       { item: __locSku(prod.sku, prod.name, lg), n: prod.stock }),
       { sku: prod.sku, stock: prod.stock });
 
   /* ---- add sale ---- */
   const saleWord = /\bsale\b|\bsales\b|bikri|becha|bech diya|sold|बिक्री|विक्री|అమ్మకాలు|விற்பனை|বিক্রি/.test(low);
-  const saleAdd = /\badd\b|jodo|jod do|record|note|karo|likho|जोड़ो|जोडा|कलపండి|சேர்|যোগ|sold|becha|bech diya/.test(low);
+  const saleAdd = /\badd\b|jodo|jod do|record|note|karo|likho|hui|hua|ho gayi|जोड़ो|जोडा|कलపండి|சேர்|যোগ|sold|becha|bech diya/.test(low);
   const bareSale = saleWord && !question && low.split(/\s+/).filter(Boolean).length <= 3 && !/today|aaj|summary|haal|आज|ఈరోజు|இன்றைய|আজকের|आजची/.test(low);
-  if (saleWord && (saleAdd || bareSale) && !creditWord) {
+  if (saleWord && (saleAdd || bareSale) && !creditWord && !question) {
     if (!amt) return ask({ intent: "sale", missing: "amount" }, fill("askSaleAmount"));
     return doSale(amt);
   }
@@ -1956,7 +1987,7 @@ function __command(text, lg, budget) {
       list: waiting.map(o => name(o.customer) + " " + inr(o.amount)).join(", ") }),
       { pending: waiting.length, orders: waiting });
   }
-  if (orderWord && (/\badd\b|new|naya|नया|जोड़ो|for|ka order|ki order/.test(low) || amt)) {
+  if (orderWord && (/\badd\b|new|naya|नया|जोड़ो|for|ka order|ki order|karo|likho|chahiye/.test(low) || amt)) {
     const custName = found.cust ? found.cust.name : __newName(t);
     const item = __itemOf(t);
     if (!custName) return ask({ intent: "order",
@@ -1974,8 +2005,9 @@ function __command(text, lg, budget) {
   /* ---- credit: add vs balance vs book ---- */
   const creditAdd = creditWord && (/\b(?:add|write|record|note|likho|likh|taken|took|liya|liye|li|diya|dedo|karo)\b|de do|likh do|लिखो|लिख दो|लिया|दिया|दे दो|लिहा|घेतले|दिले|తీసుకున్నాడు|ఇచ్చాను|எடுத்தார்|கொடுத்தேன்|নিয়েছে|দিলাম/.test(low));
   const tookEntry = /took|bought|liya|liye|लिया|ली|घेतले|తీసుకున్నాడు|எடுத்தார்|নিয়েছে/.test(low) && amt;
-  if (creditAdd || tookEntry) {
-    const custName = found.cust ? found.cust.name : __newName(t);
+  const bareCredit = creditWord && amt && !question;
+  if (creditAdd || tookEntry || bareCredit) {
+    const custName = found.cust ? found.cust.name : __newName(t, true);
     if (found.ambiguous)
       return ask({ intent: "credit", amount: amt, item: __itemOf(t), days, missing: "name" },
         fill("askWhich", { names: found.ambiguous.map(c => name(c)).join(", ") }));
@@ -1996,6 +2028,10 @@ function __command(text, lg, budget) {
   if (found.cust && (creditWord || /balance|owes|baaki|baki/.test(low)) &&
       (question || /balance|owes|baaki|baki/.test(low)))
     return balanceReply(found.cust, found.cust.name);
+  if (!found.cust && question && (creditWord || /balance|owes|baaki|baki|बाकी/.test(low))) {
+    const nmB = __newName(t, true);
+    if (nmB) return balanceReply(null, nmB);
+  }
 
   /* ---- queries (existing intents, factual replies) ---- */
   const b = briefNow();
@@ -2028,7 +2064,7 @@ function __command(text, lg, budget) {
       list: waiting.map(o => name(o.customer) + " " + inr(o.amount)).join(", ") }),
       { pending: waiting.length, orders: waiting });
   }
-  if (/bikri|sales|haal|summary|brief|बिक्री|विक्री|అమ్మకాలు|விற்பனை|বিক্রি/.test(low)) {
+  if (/bikri|sales|\bsale\b|haal|summary|brief|बिक्री|विक्री|అమ్మకాలు|விற்பனை|বিক্রি/.test(low)) {
     const key = b.sales.change_pct < 0 ? "salesDown" : "sales";
     return R("sales", fill(key, { today: inr(b.sales.today),
       pct: Math.abs(b.sales.change_pct), n: b.sales.orders_today, due: inr(b.kpis.open_credit) }),
@@ -2046,9 +2082,10 @@ function __command(text, lg, budget) {
     return reminderReply(custR, r.customer);
   }
   if (amt && /liya|li|liye|took|bought|ka|ki|for|tomorrow|kal|₹|लिया|ली|कल|తీసుకున్నాడు|రేపు|எடுத்தார்|நாளை|নিয়েছে|কাল|घेतले|उद्या/.test(low)) {
-    const custName = found.cust ? found.cust.name : __newName(t);
+    const custName = found.cust ? found.cust.name : __newName(t, true);
     if (custName) return doCredit(found.cust || null, custName, amt, __itemOf(t), days);
   }
+  __S._pending = null;
   return R("unknown", fill("unknown"), {});
 }
 const __BILL_ALIAS = { "आटा": "flour10", "चावल": "rice25", "तेल": "oil1", "चीनी": "sugar", "दूध": "milk", "ब्रेड": "bread", "बिस्कुट": "biscuit", "नमकीन": "snack",
@@ -2359,7 +2396,7 @@ window.__LOCAL_API__ = async (path, body) => {
 };
 
 /* ================= app logic ================= */
-window.KM_VERSION=window.KM_VERSION||"KM-JUDGE-FIX-v4 2026-12-24";
+window.KM_VERSION=window.KM_VERSION||"KM-COMMAND-FIX-v5 2026-12-24";
 const $=id=>document.getElementById(id);
 const inr=n=>"₹"+Number(n).toLocaleString("en-IN");
 let lang="hi", brief=null, budget=6000, view="home", scenKey=null;
