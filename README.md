@@ -2,6 +2,8 @@
 
 **Live demo:** https://kiranamitra-pearl.vercel.app/
 
+**Repo:** https://github.com/alfrid420/kiranamitra
+
 A voice-first shop assistant for a small kirana (grocery) store. The
 shopkeeper taps and speaks — in Hindi first, or Telugu, Tamil, Bengali,
 Marathi or English — to write credit (udhaar), record payments and
@@ -27,8 +29,14 @@ hai" answers Sonu's balance.
   monsoon, summer, winter: demand multipliers applied to real stock
   and daily sales, with per-item "have X, order Y more" (perishables
   capped by shelf life so milk is never over-ordered).
+- **Clear units everywhere** — every quantity carries its unit and
+  pack size, in chat, cards, reorder, subah report, festival
+  forecast and speech: "आटा 4 पैकेट (5 किलो वाले)", "तेल 3 बोतल
+  (1 लीटर)", "दूध 40 पैकेट (500 मि.ली. वाले)" (spoken "आधा लीटर
+  वाले"), "चावल 3 बोरी (25 किलो वाली)", "चीनी 6 किलो", "ब्रेड 22
+  पैकेट". Per-item unit/pack data is defined once in the app.
 - **Smart reorder → WhatsApp copy** — budget-aware supplier list with
-  quantities, per-pack cost and total, ready to copy or share on
+  unit quantities, per-unit cost and total, ready to copy or share on
   WhatsApp. Sending is always the shopkeeper's manual tap; nothing
   is ever sent automatically.
 - **Udhaar reminder draft** — polite reminder per customer with
@@ -39,6 +47,10 @@ hai" answers Sonu's balance.
   perishables to sell first (milk, bread).
 - **▶ Guided demo** — 6 tap-through steps on Home; each "Try it"
   runs the real command on the demo shop.
+- **Logo** — [`site/logo.svg`](site/logo.svg): kirana shop awning and
+  counter, jute bag with wheat ears and a leaf sprig, folded namaskar
+  hands; same mark in the header, favicon and PWA icons (192/512/
+  maskable PNGs rendered from the SVG), sized for mobile and desktop.
 - **PWA** — installable (manifest + icons + service worker); after
   the first visit the app shell opens offline. Shop data stays in
   `localStorage` on the device.
@@ -85,7 +97,10 @@ hai" answers Sonu's balance.
   long silence window or tap the mic when done. The app stays silent
   while you speak, never repeats your sentence back, and confirms
   briefly in a natural hi-IN voice, e.g. "हो गया भैया, Sonu के नाम
-  150 रुपये उधारी लिख दी।"
+  एक सौ पचास रुपये उधारी लिख दी।" Every spoken reply passes a TTS
+  normalizer: units and money are spoken the human way (500 ml →
+  आधा लीटर, 250 g → ढाई सौ ग्राम, 25 kg → पच्चीस किलो, ₹4,850 →
+  चार हज़ार आठ सौ पचास रुपये), never as abbreviations or symbols.
 
 ## What's inside
 
@@ -94,7 +109,8 @@ strings, the in-browser demo engine (the same rules behind
 `/api/brief`, `/api/command`, `/api/action`, `/api/order`,
 `/api/bill`, `/api/stock`, `/api/scenario`, `/api/reset`) and the
 local conversational brain. Plus PWA assets
-([`site/manifest.webmanifest`](site/manifest.webmanifest),
+([`site/logo.svg`](site/logo.svg),
+[`site/manifest.webmanifest`](site/manifest.webmanifest),
 [`site/sw.js`](site/sw.js), `site/icons/`) and the optional
 [`api/chat.js`](api/chat.js). No build step; open the file or serve
 the `site/` folder (service worker needs http/https).
@@ -115,8 +131,9 @@ brackets.)
    Sonu created, ₹150 written, totals update, spoken confirmation.
    Then **"uska kitna udhaar hai"** — follow-up context answers
    Sonu ₹150.
-3. **"Diwali ke liye kya stock karu"** — data-aware forecast: sugar
-   6 is short, order more; milk capped by shelf life. *"Tyohar ki
+3. **"Diwali ke liye kya stock karu"** — data-aware forecast with
+   units: चीनी 6 किलो is short, order 8 किलो more; दूध 40 पैकेट
+   (500 मि.ली. वाले) capped by shelf life. *"Tyohar ki
    taiyaari dukaan ke asli hisaab se."*
 4. **"bikri kaise badhau"** — advice from live numbers (today vs
    yesterday, low stock, chai-biscuit bundle, expiry discount).
@@ -125,7 +142,8 @@ brackets.)
    ke haath mein, apne-aap kabhi nahi."*
 6. **"Mohan ko reminder"** — polite draft with Copy / WhatsApp;
    approve-first, never auto-sent.
-7. **"expiry watch"** — biscuit +65, namkeen +59 locked money;
+7. **"expiry watch"** — बिस्कुट 140 पैकेट (+65 पैकेट), नमकीन 95
+   पैकेट (+59 पैकेट) locked money;
    milk/bread sell first.
 8. Close: tap **▶ Guided demo** (6 steps), show installable PWA,
    and state the honest notes: synthetic data, local brain offline,
@@ -143,8 +161,10 @@ node tests/test_kiranamitra.js
 
 ## Deploy
 
-Netlify, publish directory `site` (see `netlify.toml`). Redeploy to
-the same site so the live URL above stays unchanged. On Vercel,
-deploy the repo root so `api/chat.js` is included if the optional
-online help is wanted (set the env key there); the static app itself
-is `site/`.
+Vercel (live link above): deploy the repo root so `api/chat.js` is
+included if the optional online help is wanted (set the env key
+there); the static app itself is `site/`. Netlify also works with
+publish directory `site` (see `netlify.toml`), but the old Netlify
+URL may serve an older build — always verify the deployed version
+marker (`KM-UNITS-v11`) on the live page before claiming a fix is
+live.

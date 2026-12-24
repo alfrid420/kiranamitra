@@ -3,7 +3,7 @@
      like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=9b53989b-3c99-46f8-9b1b-c58faa95d1ef
      Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="kiranamitra-version" content="KM-UNITS-v11 2026-12-24">
+<meta name="kiranamitra-version" content="KM-BANNER-v12 2026-12-24">
 <title>KiranaMitra</title>
 <meta name="theme-color" content="#00796b">
 <meta name="mobile-web-app-capable" content="yes">
@@ -455,6 +455,38 @@ body{--fit:1}
 @media(min-width:1024px){.phone{max-width:620px}nav{width:min(620px,100%)}main{padding:2px 26px 18px}.logo{width:58px;height:58px}}
 @media(max-width:400px){.logo{width:38px;height:38px;border-radius:11px}header{gap:7px;padding-left:13px;padding-right:13px}}
 @media(max-width:340px){.logo{width:34px;height:34px}.brand b{font-size:20px}}
+
+/* ===== Banner responsive fix v12 (Tina FAIL: festival banner clipped
+   at the right edge). Root cause: the banner text is the long
+   title + festival tip inside a white-space:nowrap flex span with
+   min-width:auto, so it could not shrink and the phone's
+   overflow clipping cut it. Text now wraps inside a shrinkable
+   column; icon and chevron stay fixed. Same guards for the bill
+   row and inner-page rows so no flow clips on small phones or
+   desktop. ===== */
+.festcard,.billcard{max-width:100%;min-width:0}
+.festcard>span:nth-child(2),.billcard>span:nth-child(2){flex:1 1 auto;min-width:0}
+.festcard span,.festcard b{white-space:normal;overflow-wrap:anywhere;letter-spacing:0}
+.festcard b{line-height:1.35}
+.festcard .diya,.festcard .chev,.billcard .tile,.billcard .chev{flex:none}
+.billcard b{white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+.row,.detailrow,.lowitem,.khatarow,.khatahead,.lowhead{min-width:0}
+.detailrow .amt,.tag,.countbadge,.detailrow .btn{flex:none}
+.detailrow b,.lowitem b,.khatarow .grow{overflow-wrap:anywhere}
+.sheet{max-width:100%}
+.homebtn{min-width:0}
+.homebtn .ht{white-space:normal;text-align:center;overflow-wrap:anywhere}
+h1{white-space:normal;overflow-wrap:anywhere}
+.brand small{white-space:normal}
+.pills{flex-wrap:wrap}
+.pill{max-width:100%;white-space:normal;text-align:center}
+.cmdrow input{min-width:0;flex:1 1 auto}
+.cmdrow .btn{flex:none}
+.addrow .btn{min-width:0}
+.langrow{min-width:0}
+nav button{min-width:0}
+@media(max-width:400px){.festcard{gap:10px;padding:9px 11px}.festcard b{font-size:15px}.festcard .diya{width:34px;height:34px}.festcard .diya svg{width:24px;height:24px}}
+@media(min-width:700px){.festcard b{font-size:17px}}
 </style></head><body class="view-home"><div class="phone">
 <div class="awning"></div>
 <svg class="garland" viewBox="0 0 170 120" aria-hidden="true"><path d="M8 4 Q84 40 158 4 L164 116" fill="none" stroke="#7a9a3d" stroke-width="2"/><circle cx="18" cy="10" r="6.4" fill="#ff9800"/><circle cx="18" cy="10" r="2.6" fill="#e65100" opacity=".55"/><circle cx="42" cy="20" r="6.4" fill="#ffc107"/><circle cx="42" cy="20" r="2.6" fill="#e65100" opacity=".55"/><circle cx="68" cy="26" r="6.4" fill="#ff9800"/><circle cx="68" cy="26" r="2.6" fill="#e65100" opacity=".55"/><circle cx="94" cy="26" r="6.4" fill="#ffc107"/><circle cx="94" cy="26" r="2.6" fill="#e65100" opacity=".55"/><circle cx="118" cy="20" r="6.4" fill="#ff9800"/><circle cx="118" cy="20" r="2.6" fill="#e65100" opacity=".55"/><circle cx="140" cy="12" r="6.4" fill="#ffc107"/><circle cx="140" cy="12" r="2.6" fill="#e65100" opacity=".55"/><circle cx="156" cy="8" r="6.4" fill="#ff9800"/><circle cx="156" cy="8" r="2.6" fill="#e65100" opacity=".55"/><circle cx="163" cy="28" r="6.4" fill="#ffc107"/><circle cx="163" cy="28" r="2.6" fill="#e65100" opacity=".55"/><circle cx="165" cy="50" r="6.4" fill="#ff9800"/><circle cx="165" cy="50" r="2.6" fill="#e65100" opacity=".55"/><circle cx="165" cy="72" r="6.4" fill="#ffc107"/><circle cx="165" cy="72" r="2.6" fill="#e65100" opacity=".55"/><circle cx="164" cy="94" r="6.4" fill="#ff9800"/><circle cx="164" cy="94" r="2.6" fill="#e65100" opacity=".55"/><circle cx="163" cy="112" r="6.4" fill="#ffc107"/><circle cx="163" cy="112" r="2.6" fill="#e65100" opacity=".55"/></svg>
@@ -1563,7 +1595,7 @@ const __itemQty = (sku, name, n, lg, full) =>
    Replies are fully in the chosen language (native script, no Latin
    leftovers for seed names/items). Reminders stay drafts for human
    approval and are never auto-sent. */
-const KM_VERSION = "KM-UNITS-v11 2026-12-24";
+const KM_VERSION = "KM-BANNER-v12 2026-12-24";
 if (typeof window !== "undefined") window.KM_VERSION = KM_VERSION;
 const __R2 = { /* [hi,te,ta,bn,mr,en] */
 addedBal:["हो गया, {name} के नाम {amt} उधारी लिख दी।","అయింది, {name} పేరు మీద {amt} అప్పు రాశాను.","முடிந்தது, {name} பெயரில் {amt} கடன் பதிவு செய்தேன்.","হয়ে গেছে, {name}-এর নামে {amt} ধার লিখলাম।","झाले, {name} च्या नावावर {amt} उधारी लिहिली.","Done, added {amt} credit for {name}."],
@@ -3349,7 +3381,7 @@ if (typeof window !== "undefined")
     silenceMs: __VOICE_SILENCE_MS, echoMs: __VOICE_ECHO_MS };
 
 /* ================= app logic ================= */
-window.KM_VERSION=window.KM_VERSION||"KM-UNITS-v11 2026-12-24";
+window.KM_VERSION=window.KM_VERSION||"KM-BANNER-v12 2026-12-24";
 const $=id=>document.getElementById(id);
 const inr=n=>"₹"+Number(n).toLocaleString("en-IN");
 let lang="hi", brief=null, budget=6000, view="home", scenKey=null;

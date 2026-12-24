@@ -486,7 +486,7 @@ let n = 0; const ok = (name, cond) => { assert(cond, name); console.log("ok", ++
      html.includes("u.rate=0.97") && html.includes('lang:LOCALE[lang]') &&
      html.includes('hi:"hi-IN"') && html.includes('let lang="hi"'));
   ok("UI: pulsing mic while listening", html.includes(".mic.listening{animation:pulse"));
-  ok("version v11", html.includes("KM-UNITS-v11"));
+  ok("version v12", html.includes("KM-BANNER-v12"));
 
 
   // 12 conversational brain v8 (LOCAL) + winning features
@@ -620,7 +620,7 @@ let n = 0; const ok = (name, cond) => { assert(cond, name); console.log("ok", ++
     const f = path.join(__dirname, "..", "site", icon.src);
     ok(`PWA icon exists ${icon.src}`, fs.existsSync(f) && fs.statSync(f).size > 500); }
   ok("PWA service worker shell cache, api never cached",
-     sw.includes("kiranamitra-v11") && sw.includes('url.pathname.includes("/api/")') &&
+     sw.includes("kiranamitra-v12") && sw.includes('url.pathname.includes("/api/")') &&
      html.includes('navigator.serviceWorker.register("sw.js")'));
   // optional serverless LLM route: no key -> honest local; key -> talk only
   { const chat = require("../api/chat.js");
@@ -706,8 +706,8 @@ let n = 0; const ok = (name, cond) => { assert(cond, name); console.log("ok", ++
        man.icons[0].src === "logo.svg" && man.icons[0].type === "image/svg+xml" &&
        man.icons.some(i => i.sizes === "192x192") &&
        man.icons.some(i => i.purpose === "maskable"));
-    ok("PWA sw v11 caches logo shell",
-       sw.includes("kiranamitra-v11") && sw.includes('"./logo.svg"'));
+    ok("PWA sw v12 caches logo shell",
+       sw.includes("kiranamitra-v12") && sw.includes('"./logo.svg"'));
     for (const [f, dim] of [["icon-192.png",192],["icon-512.png",512],
                             ["icon-maskable-512.png",512]]) {
       const buf = fs.readFileSync(path.join(__dirname, "..", "site", "icons", f));
@@ -784,6 +784,27 @@ let n = 0; const ok = (name, cond) => { assert(cond, name); console.log("ok", ++
   ok("README live vercel + units + honest LLM",
      fs.readFileSync(path.join(__dirname, "..", "README.md"), "utf8")
        .includes("kiranamitra-pearl.vercel.app"));
+
+
+  // 16 Banner responsive v12: festival banner never clips right edge
+  ok("banner text wraps in shrinkable column (no nowrap clip)",
+     html.includes(".festcard>span:nth-child(2)") &&
+     html.includes(".festcard span,.festcard b{white-space:normal;overflow-wrap:anywhere") &&
+     html.indexOf("Banner responsive fix v12") > html.indexOf(".festcard span{font-size:13px;white-space:nowrap"));
+  ok("banner icon + chevron fixed, card capped at container width",
+     html.includes(".festcard,.billcard{max-width:100%;min-width:0}") &&
+     html.includes(".festcard .diya,.festcard .chev,.billcard .tile,.billcard .chev{flex:none}"));
+  ok("banner small-phone + desktop sizes",
+     html.includes("@media(max-width:400px){.festcard{gap:10px") &&
+     html.includes("@media(min-width:700px){.festcard b{font-size:17px}}"));
+  ok("inner flows overflow guards (rows/pills/cmd/home buttons)",
+     html.includes(".detailrow .amt,.tag,.countbadge,.detailrow .btn{flex:none}") &&
+     html.includes(".pill{max-width:100%;white-space:normal") &&
+     html.includes(".cmdrow input{min-width:0;flex:1 1 auto}") &&
+     html.includes(".homebtn .ht{white-space:normal"));
+  ok("festival banner still opens detail sheet (inner flow intact)",
+     html.includes('$("festCard").onclick=()=>openFestSheet()') &&
+     html.includes('id="festCard"') && html.includes('id="festTitle"'));
 
   console.log(`\nALL ${n} TESTS PASS`);
 })().catch(e => { console.error("FAIL", e); process.exit(1); });
