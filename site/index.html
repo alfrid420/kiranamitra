@@ -3,7 +3,7 @@
      like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=9b53989b-3c99-46f8-9b1b-c58faa95d1ef
      Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="kiranamitra-version" content="KM-VOICE-FIX-v6 2026-12-24">
+<meta name="kiranamitra-version" content="KM-VOICE-LIVE-v7 2026-12-24">
 <title>KiranaMitra</title>
 <style>
 :root{--cream:#fff7e8;--card:#fffdf7;--teal:#045d50;--teal2:#009688;--orange:#ff9800;--orange2:#f57c00;--amber:#ffb300;--ink:#17352f;--muted:#718078;--line:#f2dfba;--red:#e64a19;--green:#e6f6ec}
@@ -45,6 +45,12 @@ h2.sec:before{content:"";width:9px;height:27px;border-radius:99px;background:lin
 body.lang-chosen .voice{padding:22px 16px 20px}
 body.lang-chosen .mic{width:140px;height:140px;font-size:62px;margin:24px 0 12px}
 .mic.listening{animation:pulse 1s infinite}@keyframes pulse{50%{transform:scale(1.07);box-shadow:0 0 0 16px #f57c0029}}
+.livetranscript{min-height:58px;max-height:96px;overflow:auto;margin:8px auto 2px;max-width:560px;padding:9px 12px;border:1.5px dashed #bfe3d6;border-radius:16px;background:#f4fbf7;color:var(--teal);font-size:17px;line-height:1.45;text-align:center;overflow-wrap:anywhere}
+.livetranscript .lt-state{display:block;font-size:12.5px;font-weight:800;letter-spacing:.02em;color:#00796b;margin-bottom:2px}
+.livetranscript .lt-final{font-weight:800}
+.livetranscript .lt-interim{opacity:.62;font-style:italic}
+.livetranscript .lt-empty{opacity:.72;font-size:15px}
+@media(max-width:560px){.livetranscript{min-height:64px;font-size:16.5px;margin-left:2px;margin-right:2px}}
 .voice h2{color:var(--teal);margin:3px 0 5px;font-size:26px}
 .listenline{font-size:15px;color:var(--ink)}
 .listenline .recdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#e53935;margin-right:7px}
@@ -463,6 +469,7 @@ body{--fit:1}
   <div class="pills"><span class="pill"><span class="dotlive"></span><span id="onlinePill"></span></span><span class="pill grey">✦ <span id="voicePill"></span></span></div>
   <button class="mic" id="mic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="#fff" stroke="none"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></button><h2 id="tapText"></h2>
   <div class="listenline" id="listenWrap" role="button" tabindex="0"><span class="recdot" id="recDot" hidden></span><span id="listenLine"></span><span class="kbdhint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"/></svg></span></div>
+  <div class="livetranscript" id="liveTranscript" aria-live="polite" aria-atomic="true"><span class="lt-state" id="voiceStateLine"></span><span class="lt-empty" id="liveTranscriptText"></span></div>
   <div class="wave" aria-hidden="true"><span style="height:7px"></span><span style="height:13px"></span><span style="height:19px"></span><span style="height:10px"></span><span style="height:23px"></span><span style="height:14px"></span><span style="height:26px"></span><span style="height:15px"></span><span style="height:22px"></span><span style="height:11px"></span><span style="height:18px"></span><span style="height:9px"></span><span style="height:6px"></span></div>
   <div class="statusline" id="statusLine"></div>
   <div class="micerr" id="micError" role="alert"></div><button class="stopbtn" id="stopVoice"></button>
@@ -758,6 +765,10 @@ typeFirst:["पहले कुछ बोलिए या लिखिए","మ�
 err:["कुछ गड़बड़ हुई — फिर कोशिश कीजिए","ఏదో తప్పు జరిగింది — మళ్ళీ ప్రయత్నించండి","ஏதோ தவறு நடந்தது — மீண்டும் முயற்சிக்கவும்","কিছু ভুল হয়েছে — আবার চেষ্টা করুন","काही चुकले — पुन्हा प्रयत्न करा","Something went wrong — try again"],
 langSet:["भाषा बदल गई ✓","భాష మారింది ✓","மொழி மாறியது ✓","ভাষা বদলে গেছে ✓","भाषा बदलली ✓","Language changed ✓"],
 listening:["सुन रहा हूँ… बोलिए","వింటున్నాను… మాట్లాడండి","கேட்கிறேன்… பேசுங்கள்","শুনছি… বলুন","ऐकत आहे… बोला","Listening… speak"],
+voiceBoliye:["बोलिए…","మాట్లాడండి…","பேசுங்கள்…","বলুন…","बोला…","Speak…"],
+voiceSamajh:["समझ गया ✓","అర్థమైంది ✓","புரிந்தது ✓","বুঝেছি ✓","समजलं ✓","Understood ✓"],
+voiceReconnect:["फिर से जोड़ रहा हूँ… बोलते रहिए","మళ్ళీ కలుపుతున్నాను… మాట్లాడుతూ ఉండండి","மீண்டும் இணைக்கிறேன்… பேசிக்கொண்டே இருங்கள்","আবার জুড়ছি… বলতে থাকুন","पुन्हा जोडत आहे… बोलत रहा","Reconnecting… keep speaking"],
+voiceHeardEmpty:["आपके शब्द यहाँ दिखेंगे","మీ మాటలు ఇక్కడ కనిపిస్తాయి","உங்கள் வார்த்தைகள் இங்கே தெரியும்","আপনার কথা এখানে দেখা যাবে","तुमचे शब्द इथे दिसतील","Your words will appear here"],
 example:["जैसे बोलिए: “आज की बिक्री”","ఉదాహరణకు: “ఈరోజు అమ్మకాలు” అని చెప్పండి","எடுத்துக்காட்டு: “இன்றைய விற்பனை” என்று சொல்லுங்கள்","যেমন বলুন: “আজকের বিক্রি”","उदाहरणार्थ म्हणा: “आजची विक्री”","Try saying: “Today's sales”"],
 logStart:["नमूने की दुकान शुरू हुई।","నమూనా దుకాణం ప్రారంభమైంది.","மாதிரிக் கடை தொடங்கியது.","নমুনা দোকান শুরু হয়েছে।","नमुन्याचे दुकान सुरू झाले.","Sample shop started."],
 logEntry:["{name} का {amt} उधार लिखा गया।","{name} అప్పు {amt} రాశాను.","{name} கடன் {amt} பதிவானது.","{name}-এর ধার {amt} লেখা হয়েছে।","{name} ची उधारी {amt} लिहिली.","Wrote {amt} credit for {name}."],
@@ -1275,7 +1286,7 @@ help:["बोलिए: रमेश ने 500 का उधार लिया
 const __locName = (n, lg) => ((typeof NAMES !== "undefined" && NAMES[lg]) || {})[n] || n;
 const __locSku = (sku, name, lg) =>
   ((typeof SKU_NAME !== "undefined" && SKU_NAME[lg]) || {})[sku] || name;
-/* ================= KM-VOICE-FIX-v6 2026-12-24 =================
+/* ================= KM-VOICE-LIVE-v7 2026-12-24 =================
    Voice: FINAL transcript only (interim never triggers, never shown),
    continuous recognition with a long 4s silence window / tap-to-finish,
    app silent while the user speaks, recognition off while TTS speaks,
@@ -1289,7 +1300,7 @@ const __locSku = (sku, name, lg) =>
    Replies are fully in the chosen language (native script, no Latin
    leftovers for seed names/items). Reminders stay drafts for human
    approval and are never auto-sent. */
-const KM_VERSION = "KM-VOICE-FIX-v6 2026-12-24";
+const KM_VERSION = "KM-VOICE-LIVE-v7 2026-12-24";
 if (typeof window !== "undefined") window.KM_VERSION = KM_VERSION;
 const __R2 = { /* [hi,te,ta,bn,mr,en] */
 addedBal:["हो गया, {name} के नाम {amt} उधारी लिख दी।","అయింది, {name} పేరు మీద {amt} అప్పు రాశాను.","முடிந்தது, {name} பெயரில் {amt} கடன் பதிவு செய்தேன்.","হয়ে গেছে, {name}-এর নামে {amt} ধার লিখলাম।","झाले, {name} च्या नावावर {amt} उधारी लिहिली.","Done, added {amt} credit for {name}."],
@@ -2418,15 +2429,19 @@ window.__LOCAL_API__ = async (path, body) => {
 };
 
 
-/* ================= voice session (KM-VOICE-FIX-v6) =================
-   FINAL transcript only: interim/partial results are ignored completely
-   (never shown, never trigger a command). Recognition is continuous;
-   final segments accumulate across browser restarts, so the app never
-   cuts the user mid-sentence. A command submits once, after a long
-   silence (4s after the last final segment / speech end) or when the
-   user taps the mic to finish. While the app speaks (TTS) recognition
-   is off, and a transcript matching our own reply (echo) is ignored. */
+/* ================= voice session (KM-VOICE-LIVE-v7) =================
+   LIVE transcript under the mic: interim words are DISPLAY ONLY —
+   shown in real time, never stored as a command, never executed.
+   Only FINAL segments accumulate and submit, once, after a long
+   silence (4s) or tap-to-finish. Recognition is continuous and
+   auto-restarts on end / no-speech / transient network errors with
+   backoff while the session is on, so it never silently dies;
+   fatal errors (not-allowed, language, repeated network) surface
+   honestly via onError for a typing fallback. While the app speaks
+   (TTS) recognition is off, and a transcript matching our own reply
+   (echo) is ignored. */
 const __VOICE_SILENCE_MS = 4000, __VOICE_RESTART_MS = 250, __VOICE_ECHO_MS = 15000;
+const __VOICE_MAX_NETWORK_RETRIES = 4;
 const __VOICE_SYN = { "हो":"ho","गया":"gaya","के":"ke","नाम":"naam","उधारी":"udhaari",
   "उधार":"udhaar","लिख":"likh","दी":"di","रुपये":"rupees","रुपए":"rupees",
   rupaye:"rupees", rupay:"rupees", rs:"rupees", udhari:"udhaari", udhar:"udhaar" };
@@ -2443,14 +2458,39 @@ function __isEcho(transcript, spoken) {
   t.forEach(w => { if (bag[w]) { bag[w]--; overlap++; } });
   return overlap >= 3 && overlap / t.length >= 0.75;
 }
+/* Human spoken confirm: short, varied acknowledgement, money spoken
+   as "150 rupaye" (never the ₹ symbol). Written reply is unchanged;
+   this only shapes what TTS says. seq rotates the acknowledgement. */
+const __HUMAN_ACK = {
+  hi:["हो गया भैया, ","ठीक है भैया, ","बस हो गया, ","हो गया, "],
+  mr:["झालं भाऊ, ","ठीक आहे भाऊ, ","झालं, "],
+  en:["Done, ","All set, ","Okay, done — "] };
+function __humanSpoken(text, lang, seq) {
+  let out = String(text || "").trim();
+  const rupee = {hi:"रुपये",mr:"रुपये",te:"రూపాయలు",ta:"ரூபாய்",bn:"টাকা",en:"rupaye"}[lang] || "rupaye";
+  out = out.replace(/₹\s*([\d,]+(?:\.\d+)?)/g, (m,n)=>n.replace(/,/g,"")+" "+rupee)
+           .replace(/([\d,]+(?:\.\d+)?)\s*₹/g, (m,n)=>n.replace(/,/g,"")+" "+rupee);
+  const acks = __HUMAN_ACK[lang];
+  if (acks && /^(हो गया|झालं|Done)[।,.]?\s*/.test(out))
+    out = acks[Math.abs(seq||0) % acks.length] +
+          out.replace(/^(हो गया|झालं|Done)[।,.]?\s*/, "");
+  return out;
+}
 function __createVoiceSession(opts) {
   opts = opts || {};
   const setT = opts.setTimeout || setTimeout, clearT = opts.clearTimeout || clearTimeout;
   const silenceMs = opts.silenceMs == null ? __VOICE_SILENCE_MS : opts.silenceMs;
   let active = false, stopped = true, submitted = false, speaking = false,
-      userSpeaking = false, rec = null, parts = [],
-      silenceTimer = null, restartTimer = null;
+      userSpeaking = false, rec = null, parts = [], interim = "",
+      silenceTimer = null, restartTimer = null, restartDelay = __VOICE_RESTART_MS,
+      networkRetries = 0;
   const text = () => parts.join(" ").replace(/\s+/g, " ").trim();
+  const display = () => [text(), interim].filter(Boolean).join(" ").trim();
+  const emitTranscript = state => {
+    if (opts.onTranscript)
+      opts.onTranscript({ final: text(), interim, display: display(), state });
+    if (opts.onState) opts.onState(state);
+  };
   const clearSilence = () => { if (silenceTimer) { clearT(silenceTimer); silenceTimer = null; } };
   const clearRestart = () => { if (restartTimer) { clearT(restartTimer); restartTimer = null; } };
   const scheduleSilence = () => {
@@ -2461,76 +2501,111 @@ function __createVoiceSession(opts) {
   const abortRec = () => { if (rec) { const r = rec; rec = null; try { r.abort(); } catch (e) {} } };
   const scheduleRestart = () => {
     if (!active || stopped || submitted || speaking || restartTimer) return;
-    restartTimer = setT(() => { restartTimer = null; startRec(); }, __VOICE_RESTART_MS);
+    emitTranscript("reconnecting");
+    const delay = restartDelay;
+    restartDelay = Math.min(restartDelay * 2, 2000); /* backoff */
+    restartTimer = setT(() => { restartTimer = null; startRec(); }, delay);
   };
+  function fail(code) {
+    active = false; stopped = true; clearSilence(); clearRestart(); abortRec();
+    emitTranscript("error");
+    if (opts.onError) opts.onError(code);
+  }
   function submit() {
     if (submitted || stopped) return false;
-    const q = text(); if (!q) return false;
+    const q = text(); if (!q) return false; /* interim alone never submits */
     if (opts.isEcho && opts.isEcho(q)) {
-      parts = []; clearSilence(); abortRec();
+      parts = []; interim = ""; clearSilence(); abortRec();
       if (opts.onEcho) opts.onEcho(q);
+      emitTranscript("listening");
       scheduleRestart(); return false; /* heard ourselves: keep listening */
     }
-    submitted = true; active = false;
+    submitted = true; active = false; interim = "";
     clearSilence(); clearRestart(); abortRec();
+    emitTranscript("understood");
     if (opts.onSubmit) opts.onSubmit(q);
     return true;
   }
   function startRec() {
-    if (!active || stopped || submitted || speaking || rec) return;
+    if (!active || stopped || submitted || speaking || rec) return; /* InvalidState guard */
     let r;
     try { r = opts.createRecognition(); }
-    catch (e) { active = false; stopped = true; if (opts.onError) opts.onError("start-failed"); return; }
+    catch (e) { fail("start-failed"); return; }
     rec = r;
     const seenFinal = new Set();
-    r.lang = opts.lang; r.interimResults = false; r.continuous = true; r.maxAlternatives = 1;
+    r.lang = opts.lang; r.interimResults = true; r.continuous = true; r.maxAlternatives = 1;
     r.onresult = e => {
       if (stopped || submitted || speaking || rec !== r) return;
-      let added = false;
+      networkRetries = 0; restartDelay = __VOICE_RESTART_MS;
+      let added = false; const interims = [];
       for (let i = 0; i < e.results.length; i++) {
-        if (!e.results[i].isFinal || seenFinal.has(i)) continue; /* interim: ignore */
-        seenFinal.add(i);
         const seg = String(e.results[i][0].transcript || "").trim();
+        if (!e.results[i].isFinal) { if (seg) interims.push(seg); continue; }
+        if (seenFinal.has(i)) continue;
+        seenFinal.add(i);
         if (seg) { parts.push(seg); added = true; }
       }
-      if (added) { userSpeaking = false; scheduleSilence();
-        if (opts.onFinal) opts.onFinal(text()); }
+      interim = interims.join(" ").trim(); /* display only, never executed */
+      if (interim) { userSpeaking = true; clearSilence(); }
+      if (added) userSpeaking = false;
+      emitTranscript(interim ? "hearing" : added ? "understood" : "listening");
+      if (added) { scheduleSilence(); if (opts.onFinal) opts.onFinal(text()); }
+      else if (interim && opts.onInterim) opts.onInterim(display());
     };
-    r.onspeechstart = () => { userSpeaking = true; clearSilence(); };
+    r.onspeechstart = () => { userSpeaking = true; clearSilence();
+      emitTranscript(interim ? "hearing" : "listening"); };
     r.onspeechend = () => { userSpeaking = false; scheduleSilence(); };
     r.onerror = e => {
-      if (stopped || submitted) return;
+      if (stopped || submitted || rec !== r) return;
       const code = (e && e.error) || "unknown";
       if (code === "aborted" || code === "no-speech") return; /* onend restarts */
-      active = false; stopped = true; clearSilence(); clearRestart(); abortRec();
-      if (opts.onError) opts.onError(code);
+      if (code === "network") {
+        /* Transient: auto-retry with backoff, honest error only after
+           repeated failure — never silently dead. */
+        if (++networkRetries <= __VOICE_MAX_NETWORK_RETRIES) {
+          if (rec === r) rec = null;
+          try { r.abort(); } catch (err) {}
+          scheduleRestart(); return;
+        }
+        fail(code); return;
+      }
+      fail(code); /* not-allowed / audio-capture / language: honest, typing fallback */
     };
     r.onend = () => {
       if (rec === r) rec = null;
-      /* Browser ended early (silence/no-speech): restart and keep the
-         final segments heard so far — never cut the user off. */
+      /* Browser ended early: restart, keep final + interim display. */
       if (active && !stopped && !submitted && !speaking) scheduleRestart();
     };
-    try { r.start(); if (opts.onStart) opts.onStart(); }
-    catch (e) { rec = null; active = false; stopped = true;
-      if (opts.onError) opts.onError((e && e.name) || "start-failed"); }
+    try { r.start(); emitTranscript(interim ? "hearing" : "listening");
+      if (opts.onStart) opts.onStart(); }
+    catch (e) {
+      rec = null;
+      if (e && e.name === "InvalidStateError" && active && !stopped) {
+        scheduleRestart(); return; /* already running elsewhere: retry clean */
+      }
+      fail((e && e.name) || "start-failed");
+    }
   }
   return {
-    start() { if (active) return; active = true; stopped = false; submitted = false; startRec(); },
+    start() { if (active) return; active = true; stopped = false; submitted = false;
+      networkRetries = 0; restartDelay = __VOICE_RESTART_MS; startRec(); },
     finish() { if (!text()) { this.cancel(); return false; } return submit(); },
-    cancel() { stopped = true; active = false; clearSilence(); clearRestart(); abortRec(); },
+    cancel() { stopped = true; active = false; interim = "";
+      clearSilence(); clearRestart(); abortRec(); },
     setSpeaking(v) { speaking = !!v;
       if (speaking) { clearSilence(); abortRec(); }
       else if (active && !stopped) scheduleRestart(); },
-    text, isActive: () => active && !stopped, submitted: () => submitted
+    text, interimText: () => interim, displayText: display,
+    isActive: () => active && !stopped, submitted: () => submitted
   };
 }
 if (typeof window !== "undefined")
   window.__VOICE__ = { createSession: __createVoiceSession, isEcho: __isEcho,
+    humanSpoken: __humanSpoken,
     silenceMs: __VOICE_SILENCE_MS, echoMs: __VOICE_ECHO_MS };
 
 /* ================= app logic ================= */
-window.KM_VERSION=window.KM_VERSION||"KM-VOICE-FIX-v6 2026-12-24";
+window.KM_VERSION=window.KM_VERSION||"KM-VOICE-LIVE-v7 2026-12-24";
 const $=id=>document.getElementById(id);
 const inr=n=>"₹"+Number(n).toLocaleString("en-IN");
 let lang="hi", brief=null, budget=6000, view="home", scenKey=null;
@@ -2697,6 +2772,7 @@ function setLang(l,chosen){if(typeof stopVoice==="function"&&voiceState!=="idle"
   $("chooseLang").textContent=t("chooseLang");$("onlinePill").textContent=t("online");
   $("voicePill").textContent=t("voiceTalk");
   $("listenLine").textContent=t(voiceState==="listening"?"listening":"example");
+  if(typeof renderLiveTranscript==="function")renderLiveTranscript();
   $("recDot").hidden=voiceState!=="listening";
   $("stopVoice").textContent=t("micStop");
   $("listenWrap").setAttribute("aria-label",t("typeHint"));$("listenWrap").title=t("typeHint");
@@ -2821,7 +2897,7 @@ function loadVoices(){return new Promise(done=>{
   setTimeout(()=>{if(poll)clearInterval(poll);fin()},2500)})}
 if("speechSynthesis" in window){loadVoices();
   speechSynthesis.addEventListener&&speechSynthesis.addEventListener("voiceschanged",()=>{voicesCache=speechSynthesis.getVoices()||[]})}
-window.__voice={pickVoiceFor,scoreVoice,splitSentences,spokenText,chunkForSpeech,state:()=>voiceState,convo:()=>convo,startListening,stopVoice,finishVoice,sendCommand,speakReply,ensureMicPermission,showMicError,hideMicError,inFrame,frameTarget,openFullScreen,copyPageLink,createSession:__createVoiceSession,isEcho:__isEcho,silenceMs:__VOICE_SILENCE_MS,sessionText:()=>voiceSession?voiceSession.text():"",get micGranted(){return micGranted},set micGranted(v){micGranted=v}};
+window.__voice={pickVoiceFor,scoreVoice,splitSentences,spokenText,chunkForSpeech,state:()=>voiceState,convo:()=>convo,startListening,stopVoice,finishVoice,sendCommand,speakReply,ensureMicPermission,showMicError,hideMicError,inFrame,frameTarget,openFullScreen,copyPageLink,createSession:__createVoiceSession,isEcho:__isEcho,silenceMs:__VOICE_SILENCE_MS,sessionText:()=>voiceSession?voiceSession.text():"",humanSpoken:__humanSpoken,renderLiveTranscript,liveTranscript:()=>({final:liveFinal,interim:liveInterim,state:liveState}),get micGranted(){return micGranted},set micGranted(v){micGranted=v}};
 let micGranted=false;
 function inFrame(){try{return window.self!==window.top}catch(e){return true}}
 function hideMicError(){const b=$("micError");if(b){b.classList.remove("on");b.innerHTML=""}}
@@ -2862,7 +2938,23 @@ async function copyPageLink(){
   try{await navigator.clipboard.writeText(target);toast(t("micLinkCopied"));return true}
   catch(e){toast(t("micOpenFailed"));return false}
 }
+let liveFinal="",liveInterim="",liveState="idle";
+function renderLiveTranscript(state){
+  if(state)liveState=state;
+  const box=$("liveTranscriptText"),line=$("voiceStateLine");
+  if(!box||!line)return;
+  const label={listening:t("listening"),hearing:t("listening"),
+    understood:t("voiceSamajh"),reconnecting:t("voiceReconnect"),
+    speaking:t("speaking"),asking:t("micAsking"),error:t("micFail"),
+    idle:t("voiceBoliye")}[liveState]||t("voiceBoliye");
+  line.textContent=label;
+  box.className="";
+  box.innerHTML=(liveFinal?`<span class="lt-final">${esc(liveFinal)}</span>`:"")+
+    (liveInterim?`${liveFinal?" ":""}<span class="lt-interim">${esc(liveInterim)}</span>`:"")+
+    (!liveFinal&&!liveInterim?`<span class="lt-empty">${esc(t("voiceHeardEmpty"))}</span>`:"");
+  const wrap=$("liveTranscript");if(wrap)wrap.scrollTop=wrap.scrollHeight}
 function setVoiceUI(state){voiceState=state;const m=$("mic");
+  renderLiveTranscript(state==="listening"?"listening":state);
   m.classList.toggle("listening",state==="listening");
   m.classList.toggle("speaking",state==="speaking");
   $("tapText").textContent=t(state==="listening"?"tapStop":state==="speaking"?"speaking":"tap");
@@ -2875,7 +2967,7 @@ function setVoiceUI(state){voiceState=state;const m=$("mic");
    per-session, so a late onend from an old session can never send, and
    never disturbs a newer session's UI either. */
 function abortRec(){if(voiceSession){voiceSession.cancel();voiceSession=null}}
-function stopVoice(){convo=false;speakSeq++;abortRec();
+function stopVoice(){convo=false;speakSeq++;abortRec();liveInterim="";renderLiveTranscript("idle");
   if("speechSynthesis" in window)speechSynthesis.cancel();
   setVoiceUI("idle")}
 /* Tap the mic while listening = "I am done": submit the FINAL
@@ -2927,9 +3019,18 @@ async function startListening(){
     /* Echo guard: ignore a transcript that is our own spoken reply. */
     isEcho:q=>Date.now()-lastSpokenAt<__VOICE_ECHO_MS&&__isEcho(q,lastSpokenText),
     onStart:()=>{hideMicError();setVoiceUI("listening")},
+    /* Live words under the mic: interim display only, final stays. */
+    onTranscript:tr=>{liveFinal=tr.final;liveInterim=tr.interim;
+      renderLiveTranscript(tr.state);
+      if(tr.state==="reconnecting")$("listenLine").textContent=t("voiceReconnect");
+      else if(tr.state==="understood")$("listenLine").textContent=t("voiceSamajh");
+      else if(voiceState==="listening")$("listenLine").textContent=t("listening")},
     onSubmit:q=>{if(voiceSession===sess)voiceSession=null;
-      setVoiceUI("idle");sendCommand(q,{voice:true})},
-    onError:code=>{if(voiceSession===sess)voiceSession=null;convo=false;setVoiceUI("idle");
+      liveFinal=q;liveInterim="";renderLiveTranscript("understood");
+      setVoiceUI("idle");renderLiveTranscript("understood");
+      sendCommand(q,{voice:true})},
+    onError:code=>{if(voiceSession===sess)voiceSession=null;convo=false;liveInterim="";
+      setVoiceUI("idle");renderLiveTranscript("error");$("cmd").focus();
       if(code==="not-allowed"||code==="service-not-allowed"){micGranted=false;
         showMicError("micDenied",inFrame()?"micFrameFix":"micBlockedFix",code)}
       else if(code==="audio-capture")showMicError("micNoMic","micNoMicFix",code);
@@ -2937,7 +3038,7 @@ async function startListening(){
       else if(code==="language-not-supported")showMicError("micLangTitle","micLangFix",code);
       else showMicError("micFail",null,code)}
   });
-  voiceSession=sess;setVoiceUI("listening");sess.start()}
+  liveFinal="";liveInterim="";voiceSession=sess;setVoiceUI("listening");sess.start()}
 $("mic").onclick=()=>{
   if(voiceState==="listening"){finishVoice();return}
   if(voiceState==="speaking"||voiceState==="asking"){stopVoice();return}
@@ -3032,7 +3133,7 @@ function chunkForSpeech(text){
   return out.filter(Boolean)}
 async function speakReply(text){
   abortRec(); /* recognition stays off while we speak: no echo, no self-talk */
-  const clean=spokenText(text);
+  const clean=__humanSpoken(spokenText(text),lang,speakSeq+1);
   lastSpokenText=clean;lastSpokenAt=Date.now();
   if(!clean||!$("speakToggle").checked||!("speechSynthesis" in window)||
      typeof SpeechSynthesisUtterance==="undefined"){afterSpeak(speakSeq);return false}
@@ -3062,7 +3163,7 @@ async function speakReply(text){
     if(i>=parts.length){afterSpeak(seq);return}
     const part=parts[i++];
     const u=new SpeechSynthesisUtterance(part);
-    u.lang=LOCALE[lang];u.rate=0.93;u.pitch=1.0;u.voice=voice;
+    u.lang=LOCALE[lang];u.rate=0.97;u.pitch=1.0;u.voice=voice;
     let done=false;
     const step=()=>{if(done)return;done=true;
       /* a real pause between sentences, like a person breathing */
