@@ -3,7 +3,7 @@
      like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=9b53989b-3c99-46f8-9b1b-c58faa95d1ef
      Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="kiranamitra-version" content="KM-BRAIN-WIN-v8 2026-12-24">
+<meta name="kiranamitra-version" content="KM-TTS-HUMAN-v9 2026-12-24">
 <title>KiranaMitra</title>
 <meta name="theme-color" content="#00796b">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1402,7 +1402,7 @@ help:["बोलिए: रमेश ने 500 का उधार लिया
 const __locName = (n, lg) => ((typeof NAMES !== "undefined" && NAMES[lg]) || {})[n] || n;
 const __locSku = (sku, name, lg) =>
   ((typeof SKU_NAME !== "undefined" && SKU_NAME[lg]) || {})[sku] || name;
-/* ================= KM-BRAIN-WIN-v8 2026-12-24 =================
+/* ================= KM-TTS-HUMAN-v9 2026-12-24 =================
    Voice: FINAL transcript only (interim never triggers, never shown),
    continuous recognition with a long 4s silence window / tap-to-finish,
    app silent while the user speaks, recognition off while TTS speaks,
@@ -1416,7 +1416,7 @@ const __locSku = (sku, name, lg) =>
    Replies are fully in the chosen language (native script, no Latin
    leftovers for seed names/items). Reminders stay drafts for human
    approval and are never auto-sent. */
-const KM_VERSION = "KM-BRAIN-WIN-v8 2026-12-24";
+const KM_VERSION = "KM-TTS-HUMAN-v9 2026-12-24";
 if (typeof window !== "undefined") window.KM_VERSION = KM_VERSION;
 const __R2 = { /* [hi,te,ta,bn,mr,en] */
 addedBal:["हो गया, {name} के नाम {amt} उधारी लिख दी।","అయింది, {name} పేరు మీద {amt} అప్పు రాశాను.","முடிந்தது, {name} பெயரில் {amt} கடன் பதிவு செய்தேன்.","হয়ে গেছে, {name}-এর নামে {amt} ধার লিখলাম।","झाले, {name} च्या नावावर {amt} उधारी लिहिली.","Done, added {amt} credit for {name}."],
@@ -2958,11 +2958,115 @@ const __HUMAN_ACK = {
   hi:["हो गया भैया, ","ठीक है भैया, ","बस हो गया, ","हो गया, "],
   mr:["झालं भाऊ, ","ठीक आहे भाऊ, ","झालं, "],
   en:["Done, ","All set, ","Okay, done — "] };
+/* ---- TTS normalizer (KM-TTS-HUMAN-v9): every spoken reply passes
+   through here (speakReply is the only utterance path, and
+   __humanSpoken normalizes too), so units/money are never read as
+   abbreviations ("em-el", "kay-jee", "rupee symbol") and Hindi
+   numbers are spoken as words a shopkeeper would say: 500 ml ->
+   आधा लीटर, 250 g -> ढाई सौ ग्राम, 25 kg -> पच्चीस किलो,
+   ₹4,850 -> चार हज़ार आठ सौ पचास रुपये, 1.5 किलो -> डेढ़ किलो.
+   Written reply is unchanged; this only shapes what TTS says.
+   Idempotent: normalizing twice gives the same text. */
+const __HI_NUM = ["शून्य","एक","दो","तीन","चार","पाँच","छह","सात","आठ","नौ","दस",
+  "ग्यारह","बारह","तेरह","चौदह","पंद्रह","सोलह","सत्रह","अठारह","उन्नीस","बीस",
+  "इक्कीस","बाईस","तेईस","चौबीस","पच्चीस","छब्बीस","सत्ताईस","अट्ठाईस","उनतीस","तीस",
+  "इकतीस","बत्तीस","तैंतीस","चौंतीस","पैंतीस","छत्तीस","सैंतीस","अड़तीस","उनतालीस","चालीस",
+  "इकतालीस","बयालीस","तैंतालीस","चवालीस","पैंतालीस","छियालीस","सैंतालीस","अड़तालीस","उनचास","पचास",
+  "इक्यावन","बावन","तिरपन","चौवन","पचपन","छप्पन","सत्तावन","अट्ठावन","उनसठ","साठ",
+  "इकसठ","बासठ","तिरसठ","चौंसठ","पैंसठ","छियासठ","सड़सठ","अड़सठ","उनहत्तर","सत्तर",
+  "इकहत्तर","बहत्तर","तिहत्तर","चौहत्तर","पचहत्तर","छिहत्तर","सतहत्तर","अठहत्तर","उनासी","अस्सी",
+  "इक्यासी","बयासी","तिरासी","चौरासी","पचासी","छियासी","सत्तासी","अट्ठासी","नवासी","नब्बे",
+  "इक्यानबे","बानबे","तिरानबे","चौरानबे","पचानबे","छियानबे","सत्तानबे","अट्ठानबे","निन्यानबे"];
+function __hiWords(n) { /* Indian system: sau / hazaar / lakh / crore */
+  n = Math.round(Math.abs(n));
+  if (n < 100) return __HI_NUM[n];
+  const parts = [];
+  const take = (div, word) => { const q = Math.floor(n / div);
+    if (q) { parts.push(__hiWords(q) + " " + word); n %= div; } };
+  take(10000000, "करोड़"); take(100000, "लाख"); take(1000, "हज़ार");
+  if (n >= 100) { parts.push(__HI_NUM[Math.floor(n / 100)] + " सौ"); n %= 100; }
+  if (n) parts.push(__HI_NUM[n]);
+  return parts.join(" ");
+}
+const __HI_QTY = { "0.25":"पाव", "0.5":"आधा", "0.75":"पौना", "1.25":"सवा",
+  "1.5":"डेढ़", "1.75":"पौने दो", "2.25":"सवा दो", "2.5":"ढाई", "2.75":"पौने तीन",
+  "3.5":"साढ़े तीन", "4.5":"साढ़े चार", "5.5":"साढ़े पाँच" };
+function __hiQty(v, unitQty) { /* quantity before a unit / standalone */
+  if (__HI_QTY[String(v)]) return __HI_QTY[String(v)];
+  if (unitQty && v >= 150 && v < 1000 && v % 100 === 50) /* ढाई सौ ग्राम */
+    return __hiQty(Math.floor(v / 100) + 0.5) + " सौ";
+  if (Number.isInteger(v)) return __hiWords(v);
+  const [a, b] = String(v).split(".");
+  return __hiWords(+a) + " दशमलव " + [...b].map(d => __HI_NUM[+d]).join(" ");
+}
+const __TTS_UNIT = {
+  hi:{ml:"मिलीलीटर",l:"लीटर",kg:"किलो",g:"ग्राम",rs:"रुपये",pct:"प्रतिशत"},
+  mr:{ml:"मिलीलीटर",l:"लिटर",kg:"किलो",g:"ग्रॅम",rs:"रुपये",pct:"टक्के"},
+  te:{ml:"మిల్లీలీటర్",l:"లీటర్",kg:"కిలో",g:"గ్రాము",rs:"రూపాయలు",pct:"శాతం"},
+  ta:{ml:"மில்லிலிட்டர்",l:"லிட்டர்",kg:"கிலோ",g:"கிராம்",rs:"ரூபாய்",pct:"சதவீதம்"},
+  bn:{ml:"মিলিলিটার",l:"লিটার",kg:"কেজি",g:"গ্রাম",rs:"টাকা",pct:"শতাংশ"},
+  en:{ml:"millilitres",l:"litres",kg:"kilos",g:"grams",rs:"rupees",pct:"percent"} };
+const __NUM = "(\\d{1,3}(?:,\\d{2,3})+(?:\\.\\d+)?|\\d+(?:\\.\\d+)?)";
+function __ttsNormalize(text, lang) {
+  const U = __TTS_UNIT[lang] || __TTS_UNIT.en, hi = lang === "hi";
+  const qty = (v, unitQty) => hi ? __hiQty(v, unitQty)
+    : lang === "en" && unitQty && v === 0.5 ? "half a"
+    : lang === "en" && unitQty && v === 1.5 ? "one and a half"
+    : String(v);
+  const unit = (v, u) => { /* human measure: 500 ml = आधा लीटर */
+    if (u === "ml" && v >= 500 && v % 500 === 0) { v /= 1000; u = "l"; }
+    if (u === "g" && v >= 500 && v % 500 === 0) { v /= 1000; u = "kg"; }
+    let w = U[u];
+    if (lang === "en" && (v === 1 || v === 0.5)) w = w.replace(/s$/, "");
+    return qty(v, true) + " " + w;
+  };
+  let out = [...String(text || "")]
+    .map(ch => { const c = ch.codePointAt(0); /* native digits -> ASCII */
+      for (const b of [0x0966,0x0C66,0x0BE6,0x09E6])
+        if (c >= b && c <= b + 9) return String(c - b);
+      return ch; }).join("")
+    .replace(/½/g, "0.5").replace(/¼/g, "0.25").replace(/¾/g, "0.75")
+    .replace(/[✨🪔📒⚠️💬📦💰🛡️🎤🔊🌅⏳▶️]/gu, "");
+  if (hi) out = out.replace(/\b(\d{1,2}):(\d{2})\b(\s*बजे)?/g, (m, h, mi) =>
+    __hiWords(+h) + " बजकर " + (+mi ? __hiWords(+mi) + " मिनट" : "बजे"));
+  const money = n => { const v = parseFloat(n.replace(/,/g, ""));
+    if (hi && !Number.isInteger(v)) { const r = Math.floor(v),
+        p = Math.round((v - r) * 100);
+      return (r ? __hiQty(r) + " " + U.rs + " " : "") +
+             (p ? __hiWords(p) + " पैसे" : ""); }
+    return qty(v) + " " + U.rs; };
+  out = out
+    .replace(new RegExp("(?:₹|Rs\\.?|INR)\\s*" + __NUM, "gi"), (m, n) => money(n))
+    .replace(new RegExp(__NUM + "\\s*(?:₹|Rs\\.?|INR|rupees?|rupaye|रुपये|रुपए)(?![\\p{L}])", "giu"),
+      (m, n) => money(n))
+    .replace(new RegExp(__NUM + "\\s*%", "g"), (m, n) =>
+      qty(parseFloat(n.replace(/,/g, ""))) + " " + U.pct)
+    .replace(new RegExp(__NUM + "\\s*(?:ml|m\\.l\\.|मि\\.ली\\.|मिलीलीटर|मिली)(?![\\p{L}])", "giu"),
+      (m, n) => unit(parseFloat(n.replace(/,/g, "")), "ml"))
+    .replace(new RegExp(__NUM + "\\s*(?:litres?|liters?|ltr|lt|l|लीटर|लिटर)(?![\\p{L}])", "giu"),
+      (m, n) => unit(parseFloat(n.replace(/,/g, "")), "l"))
+    .replace(new RegExp(__NUM + "\\s*(?:kilograms?|kilos?|kgs?|किलोग्राम|किलो)(?![\\p{L}])", "giu"),
+      (m, n) => unit(parseFloat(n.replace(/,/g, "")), "kg"))
+    .replace(new RegExp(__NUM + "\\s*(?:grams?|gms?|g|ग्राम|ग्रॅम)(?![\\p{L}])", "giu"),
+      (m, n) => unit(parseFloat(n.replace(/,/g, "")), "g"))
+    .replace(new RegExp(__NUM + "\\s*(?:×|x)\\s*" + __NUM, "gi"),
+      (m, a, b) => qty(parseFloat(a.replace(/,/g, ""))) +
+        (hi ? " गुना " : " times ") + qty(parseFloat(b.replace(/,/g, ""))));
+  if (hi) out = out
+    .replace(new RegExp(__NUM + "\\s*[-–]\\s*" + __NUM, "g"),
+      (m, a, b) => __hiQty(parseFloat(a.replace(/,/g, ""))) + " से " +
+                   __hiQty(parseFloat(b.replace(/,/g, ""))))
+    /* standalone numbers -> Hindi words; codes (ORD-0001, 98XXXXXX01)
+       keep their digits: not preceded/followed by a letter or hyphen */
+    .replace(/(?<![\p{L}\p{N}-])(\d{1,3}(?:,\d{2,3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?![\p{L}\p{N}-])/gu,
+      m => __hiQty(parseFloat(m.replace(/,/g, ""))));
+  return out.replace(/\s*=\s*/g, hi ? " बराबर " : " equals ")
+    .replace(/\+(?=\d|[\u0900-\u097F])/g, "")
+    .replace(/\s*[—–]\s*/g, ", ").replace(/\s+/g, " ")
+    .replace(/\s+([।,.!?])/g, "$1").trim();
+}
 function __humanSpoken(text, lang, seq) {
-  let out = String(text || "").trim();
-  const rupee = {hi:"रुपये",mr:"रुपये",te:"రూపాయలు",ta:"ரூபாய்",bn:"টাকা",en:"rupaye"}[lang] || "rupaye";
-  out = out.replace(/₹\s*([\d,]+(?:\.\d+)?)/g, (m,n)=>n.replace(/,/g,"")+" "+rupee)
-           .replace(/([\d,]+(?:\.\d+)?)\s*₹/g, (m,n)=>n.replace(/,/g,"")+" "+rupee);
+  let out = __ttsNormalize(text, lang);
   const acks = __HUMAN_ACK[lang];
   if (acks && /^(हो गया|झालं|Done)[।,.]?\s*/.test(out))
     out = acks[Math.abs(seq||0) % acks.length] +
@@ -3094,11 +3198,11 @@ function __createVoiceSession(opts) {
 }
 if (typeof window !== "undefined")
   window.__VOICE__ = { createSession: __createVoiceSession, isEcho: __isEcho,
-    humanSpoken: __humanSpoken,
+    humanSpoken: __humanSpoken, ttsNormalize: __ttsNormalize, hiWords: __hiWords,
     silenceMs: __VOICE_SILENCE_MS, echoMs: __VOICE_ECHO_MS };
 
 /* ================= app logic ================= */
-window.KM_VERSION=window.KM_VERSION||"KM-BRAIN-WIN-v8 2026-12-24";
+window.KM_VERSION=window.KM_VERSION||"KM-TTS-HUMAN-v9 2026-12-24";
 const $=id=>document.getElementById(id);
 const inr=n=>"₹"+Number(n).toLocaleString("en-IN");
 let lang="hi", brief=null, budget=6000, view="home", scenKey=null;
@@ -3396,7 +3500,7 @@ function loadVoices(){return new Promise(done=>{
   setTimeout(()=>{if(poll)clearInterval(poll);fin()},2500)})}
 if("speechSynthesis" in window){loadVoices();
   speechSynthesis.addEventListener&&speechSynthesis.addEventListener("voiceschanged",()=>{voicesCache=speechSynthesis.getVoices()||[]})}
-window.__voice={pickVoiceFor,scoreVoice,splitSentences,spokenText,chunkForSpeech,state:()=>voiceState,convo:()=>convo,startListening,stopVoice,finishVoice,sendCommand,speakReply,ensureMicPermission,showMicError,hideMicError,inFrame,frameTarget,openFullScreen,copyPageLink,createSession:__createVoiceSession,isEcho:__isEcho,silenceMs:__VOICE_SILENCE_MS,sessionText:()=>voiceSession?voiceSession.text():"",humanSpoken:__humanSpoken,renderLiveTranscript,liveTranscript:()=>({final:liveFinal,interim:liveInterim,state:liveState}),get micGranted(){return micGranted},set micGranted(v){micGranted=v}};
+window.__voice={pickVoiceFor,scoreVoice,splitSentences,spokenText,chunkForSpeech,state:()=>voiceState,convo:()=>convo,startListening,stopVoice,finishVoice,sendCommand,speakReply,ensureMicPermission,showMicError,hideMicError,inFrame,frameTarget,openFullScreen,copyPageLink,createSession:__createVoiceSession,isEcho:__isEcho,silenceMs:__VOICE_SILENCE_MS,sessionText:()=>voiceSession?voiceSession.text():"",humanSpoken:__humanSpoken,ttsNormalize:__ttsNormalize,renderLiveTranscript,liveTranscript:()=>({final:liveFinal,interim:liveInterim,state:liveState}),get micGranted(){return micGranted},set micGranted(v){micGranted=v}};
 let micGranted=false;
 function inFrame(){try{return window.self!==window.top}catch(e){return true}}
 function hideMicError(){const b=$("micError");if(b){b.classList.remove("on");b.innerHTML=""}}
@@ -3546,23 +3650,7 @@ $("mic").onclick=()=>{
    speech transcript. Calls /api/command (the standalone demo engine
    answers the same route in-browser), renders the reply, speaks it when
    the voice-reply toggle is on, then listens again in conversation. ---- */
-const RUPEE_WORD={hi:"रुपये",te:"రూపాయలు",ta:"ரூபாய்",bn:"টাকা",mr:"रुपये",en:"rupees"};
-const PERCENT_WORD={hi:"प्रतिशत",te:"శాతం",ta:"சதவீதம்",bn:"শতাংশ",mr:"टक्के",en:"percent"};
-const NATIVE_DIGITS={};[0x0966,0x0C66,0x0BE6,0x09E6].forEach(b=>{
-  for(let i=0;i<10;i++)NATIVE_DIGITS[String.fromCharCode(b+i)]=String(i)});
-function spokenText(text){return [...String(text||"")]
-  /* native digits (₹४५०) -> ASCII, so the amount rules below see them
-     and every voice reads the number the same way */
-  .map(ch=>NATIVE_DIGITS[ch]||ch).join("")
-  /* ₹4,850, next -> "4850 rupees, next": the amount pattern must not
-     swallow the comma that follows the number. A decimal amount stays
-     whole: ₹450.50 -> "450.50 rupees", never "450 rupees.50". */
-  .replace(/₹\s*(\d{1,3}(?:,\d{2,3})+(?:\.\d+)?|\d+(?:\.\d+)?)/g,
-    (m,n)=>n.replace(/,/g,"")+" "+(RUPEE_WORD[lang]||"rupees"))
-  .replace(/(\d+(?:\.\d+)?)\s*₹/g,"$1 "+(RUPEE_WORD[lang]||"rupees"))
-  .replace(/(\d+(?:\.\d+)?)\s*%/g,"$1 "+(PERCENT_WORD[lang]||"percent"))
-  .replace(/[✨🪔📒⚠️💬📦💰🛡️🎤🔊]/gu,"")
-  .replace(/\s*[—–]\s*/g,", ").replace(/\s+/g," ").trim()}
+function spokenText(text){return __ttsNormalize(text,lang)}
 function renderReply(heard,text){const box=$("reply");box.style.display="block";
   /* Never repeat the user's sentence back: reply only. */
   box.innerHTML=`<div>${esc(text)}</div>`}

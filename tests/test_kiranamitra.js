@@ -464,8 +464,8 @@ let n = 0; const ok = (name, cond) => { assert(cond, name); console.log("ok", ++
     const a = voice.humanSpoken("हो गया, Sonu के नाम ₹150 उधारी लिख दी।", "hi", 0);
     const b = voice.humanSpoken("हो गया, Sonu के नाम ₹150 उधारी लिख दी।", "hi", 1);
     ok("human confirm: bhaiya + 150 rupaye spoken, no ₹ symbol",
-       a.includes("भैया") && a.includes("150 रुपये") && !a.includes("₹"));
-    ok("human confirm varied across replies", a !== b && b.includes("150 रुपये")); }
+       a.includes("भैया") && a.includes("एक सौ पचास रुपये") && !a.includes("₹"));
+    ok("human confirm varied across replies", a !== b && b.includes("एक सौ पचास रुपये")); }
   ok("UI: live transcript under mic, reserved area (no jump)",
      html.includes('id="liveTranscript"') && html.includes(".livetranscript{min-height:") &&
      html.indexOf('id="mic"') < html.indexOf('id="liveTranscript"'));
@@ -484,7 +484,7 @@ let n = 0; const ok = (name, cond) => { assert(cond, name); console.log("ok", ++
      html.includes("u.rate=0.97") && html.includes('lang:LOCALE[lang]') &&
      html.includes('hi:"hi-IN"') && html.includes('let lang="hi"'));
   ok("UI: pulsing mic while listening", html.includes(".mic.listening{animation:pulse"));
-  ok("version v8", html.includes("KM-BRAIN-WIN-v8"));
+  ok("version v9", html.includes("KM-TTS-HUMAN-v9"));
 
 
   // 12 conversational brain v8 (LOCAL) + winning features
@@ -618,7 +618,7 @@ let n = 0; const ok = (name, cond) => { assert(cond, name); console.log("ok", ++
     const f = path.join(__dirname, "..", "site", icon.src);
     ok(`PWA icon exists ${icon.src}`, fs.existsSync(f) && fs.statSync(f).size > 500); }
   ok("PWA service worker shell cache, api never cached",
-     sw.includes("kiranamitra-v8") && sw.includes('url.pathname.includes("/api/")') &&
+     sw.includes("kiranamitra-v9") && sw.includes('url.pathname.includes("/api/")') &&
      html.includes('navigator.serviceWorker.register("sw.js")'));
   // optional serverless LLM route: no key -> honest local; key -> talk only
   { const chat = require("../api/chat.js");
@@ -643,6 +643,47 @@ let n = 0; const ok = (name, cond) => { assert(cond, name); console.log("ok", ++
     ok("api/chat prompt: aggregate only, cannot execute",
        chat.buildMessages("x", "hi", { sales_today: 1 })[0].content
          .includes("cannot execute")); }
+
+  // 13 TTS normalizer v9: human units + Hindi numbers, all TTS paths
+  { const { voice } = load(); const T = voice.ttsNormalize;
+    const cases = [
+      ["दूध 500 मि.ली. बचा है", "hi", "दूध आधा लीटर बचा है"],
+      ["Milk 500ml, 40 left", "hi", "Milk आधा लीटर, चालीस left"],
+      ["तेल 1 L, चावल 25kg, चाय 250g", "hi", "तेल एक लीटर, चावल पच्चीस किलो, चाय ढाई सौ ग्राम"],
+      ["1.5 किलो आटा, 2.5 लीटर दूध, 0.5 किलो चीनी", "hi", "डेढ़ किलो आटा, ढाई लीटर दूध, आधा किलो चीनी"],
+      ["1000ml दूध, 1000g आटा, 1500 gram", "hi", "एक लीटर दूध, एक किलो आटा, डेढ़ किलो"],
+      ["आज बिक्री ₹4,850, 12% ज़्यादा, 68 ऑर्डर", "hi",
+       "आज बिक्री चार हज़ार आठ सौ पचास रुपये, बारह प्रतिशत ज़्यादा, अड़सठ ऑर्डर"],
+      ["Rs. 450.50 और INR 2,000", "hi", "चार सौ पचास रुपये पचास पैसे और दो हज़ार रुपये"],
+      ["₹४५०, ५०० मिलीलीटर", "hi", "चार सौ पचास रुपये, आधा लीटर"],
+      ["6 चीज़ें कम, 26 रोज़, 1.8 दिन", "hi", "छह चीज़ें कम, छब्बीस रोज़, एक दशमलव आठ दिन"],
+      ["सुबह 10:05 बजे, 2-3 दिन", "hi", "सुबह दस बजकर पाँच मिनट, दो से तीन दिन"],
+      ["Milk 500 ml, oil 1.5 L, rice 25 kg", "en",
+       "Milk half a litre, oil one and a half litres, rice 25 kilos"],
+      ["दूध 500ml", "mr", "दूध 0.5 लिटर"],
+      ["ORD-0001 तैयार है", "hi", "ORD-0001 तैयार है"]];
+    for (const [inp, lg, want] of cases)
+      ok(`TTS ${lg}: ${inp} -> ${want}`, T(inp, lg) === want);
+    const once = T("दूध 500ml ₹4,850 25kg 250g", "hi");
+    ok("TTS normalizer idempotent, no abbreviations/symbols left",
+       T(once, "hi") === once && !/₹|\bml\b|\bkg\b|\d/.test(once));
+    ok("TTS Hindi number words lakh/crore",
+       voice.hiWords(125000) === "एक लाख पच्चीस हज़ार" &&
+       voice.hiWords(10000000) === "एक करोड़");
+    // real reply -> spoken: units + money + counts all human
+    const { api } = load();
+    const r = await api("/api/command",
+      { text: "doodh kitna bacha hai", lang: "hi", budget: 6000 });
+    ok("TTS real stock reply spoken human",
+       voice.humanSpoken(r.reply, "hi", 0) === "दूध आधा लीटर का स्टॉक चालीस बचा है।");
+    const r2 = await api("/api/command",
+      { text: "aaj ki bikri kitni hai", lang: "hi", budget: 6000 });
+    ok("TTS real sales reply spoken human, no digits",
+       !/\d|₹|%/.test(voice.humanSpoken(r2.reply, "hi", 0))); }
+  ok("TTS: speakReply sole utterance path, normalized",
+     (html.match(/new SpeechSynthesisUtterance/g) || []).length === 1 &&
+     html.includes("function spokenText(text){return __ttsNormalize(text,lang)}") &&
+     html.includes("__humanSpoken(spokenText(text),lang,speakSeq+1)"));
 
   console.log(`\nALL ${n} TESTS PASS`);
 })().catch(e => { console.error("FAIL", e); process.exit(1); });
