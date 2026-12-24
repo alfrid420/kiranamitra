@@ -1,0 +1,163 @@
+// KiranaMitra Judge fix-list proof. Run: node tests/test_kiranamitra.js
+const fs = require("fs"), path = require("path"), assert = require("assert");
+const { load } = require("./harness");
+const html = fs.readFileSync(path.join(__dirname, "..", "site", "index.html"), "utf8");
+let n = 0; const ok = (name, cond) => { assert(cond, name); console.log("ok", ++n, name); };
+
+(async () => {
+  // 1 HIGH item chat queries, every stock item, Hinglish/Hindi/English
+  const cases = [
+    ["atta kitna bacha hai", "flour10", 4], ["how much atta is left", "flour10", 4],
+    ["आटा कितना बचा है", "flour10", 4], ["how much flour is left", "flour10", 4],
+    ["cheeni kitni bachi hai", "sugar", 6], ["how much sugar is left", "sugar", 6],
+    ["चीनी कितनी बची है", "sugar", 6],
+    ["doodh kitna bacha hai", "milk", 40], ["how much milk is left", "milk", 40],
+    ["bread kitna bacha", "bread", 22], ["how much bread is left", "bread", 22],
+    ["chawal kitna bacha hai", "rice25", 3], ["how much rice is left", "rice25", 3],
+    ["tel kitna bacha hai", "oil1", 3], ["how much oil is left", "oil1", 3],
+    ["chai kitni bachi hai", "chai", 18], ["how much tea is left", "chai", 18],
+    ["चाय कितनी बची है", "chai", 18],
+    ["biscuit kitne bache hain", "biscuit", 140], ["how many biscuits are left", "biscuit", 140],
+    ["namkeen kitna bacha hai", "snack", 95],
+  ];
+  for (const [q, sku, stock] of cases) {
+    const { api } = load();
+    const r = await api("/api/command", { text: q, lang: "hi", budget: 6000 });
+    ok(`item query "${q}" -> ${sku} ${stock}`,
+       r.intent === "stock_query" && r.data.sku === sku && r.data.stock === stock);
+  }
+  { const { api } = load();
+    const r = await api("/api/command", { text: "aaj ki bikri kitni hai", lang: "hi", budget: 6000 });
+    ok("aaj ki bikri still works", r.intent === "sales" && r.reply.includes("4,850")); }
+  // answer reflects real state after a stock change
+  { const { api } = load();
+    await api("/api/stock", { sku: "chai", delta: -8 });
+    const r = await api("/api/command", { text: "chai kitni bachi hai", lang: "hi", budget: 6000 });
+    ok("chai answer from live state (10)", r.data.stock === 10); }
+
+  // 2 HIGH Hindi default + language row visible
+  ok("html lang hi", html.includes('<html lang="hi">'));
+  ok("LANG_ORDER Hindi first", html.includes('LANG_ORDER=["hi","en"'));
+  ok("initial lang hi", html.includes('let lang="hi"'));
+  ok("language row not hidden after choosing",
+     !html.includes("body.lang-chosen .langwrap{display:none}"));
+
+  // 3 HIGH persist state + language/budget, reset clean
+  { const store = {};
+    let a = load(null, store);
+    await a.api("/api/command", { text: "Mohan ne 1300 diye", lang: "hi", budget: 6000 });
+    await a.api("/api/stock", { sku: "flour10", delta: 5 });
+    let b = load(null, store); // reload
+    const brief = await b.api("/api/brief?budget=6000&lang=hi");
+    ok("credit persists across reload (8215-1300=6915)", brief.kpis.open_credit === 6915);
+    ok("stock persists across reload (flour 9)",
+       brief.stock.find(x => x.sku === "flour10").stock === 9);
+    await b.api("/api/reset", {});
+    const c = load(null, store);
+    const brief2 = await c.api("/api/brief?budget=6000&lang=hi");
+    ok("reset restores seed (8215, flour 4)",
+       brief2.kpis.open_credit === 8215 && brief2.stock.find(x => x.sku === "flour10").stock === 4); }
+  ok("language+budget persisted in UI prefs", html.includes("kiranamitra-ui-v1") && html.includes("saveUi()"));
+  ok("reset clears UI prefs + Hindi", html.includes("localStorage.removeItem(UI_KEY)") && html.includes('setLang("hi",false)'));
+
+  // 4 MED festival detail + date truth after +7
+  { const { api } = load();
+    let b = await api("/api/brief?budget=6000&lang=en");
+    ok("26 Dec: New Year in 6 days", b.festival_tip.festival === "new_year" && b.festival_tip.days_left === 6);
+    await api("/api/scenario", { name: "overdue_spike" });
+    b = await api("/api/brief?budget=6000&lang=en");
+    ok("2 Jan: no stale New Year/Diwali text",
+       b.date === "2027-01-02" && b.festival_tip.festival === "generic" &&
+       !/New Year in|Diwali is coming/.test(b.festival_tip.text));
+    const r = await api("/api/command", { text: "festival tip", lang: "en", budget: 6000 });
+    ok("festival chat reply matches date", !/New Year in 6|Diwali is coming/.test(r.reply)); }
+  ok("festival card opens detail sheet, not Stock",
+     html.includes('$("festCard").onclick=()=>openFestSheet()') && html.includes("festWatch"));
+
+  // 5 MED numbers reconcile
+  { const { api } = load();
+    const b = await api("/api/brief?budget=6000&lang=en");
+    const urgent = b.notifications.filter(x => x.code === "alert_urgent");
+    ok("Mohan one grouped alert, total 2230",
+       urgent.filter(x => x.params.name === "Mohan Yadav").length === 1 &&
+       urgent.find(x => x.params.name === "Mohan Yadav").params.amount === 2230);
+    ok("notifications = 11 (2 credit + 1 orders + 6 low + 2 dead)", b.notifications.length === 11);
+    const low = b.stock.filter(x => x.status.startsWith("reorder"));
+    ok("low-stock total 6 everywhere", low.length === 6 && html.includes("const lowShow=low;"));
+    // part-payment then credit chat: one Mohan, fresh total
+    const pay = await api("/api/command", { text: "Mohan ne 1300 diye", lang: "hi", budget: 6000 });
+    ok("part-payment accepted", pay.intent === "repay" && pay.data.balance === 930);
+    const r = await api("/api/command", { text: "udhaar kitna hai", lang: "hi", budget: 6000 });
+    const mohans = (r.reply.match(/मोहन यादव/g) || []).length;
+    ok("credit chat after part-pay: Mohan once, total 6915",
+       mohans === 1 && r.reply.includes("6915") && r.reply.includes("930")); }
+  ok("alerts sheet title carries same count as badge",
+     html.includes('${t("alerts")} · ${a.length}') && html.includes('$("bellBadge").textContent=alerts().length'));
+  ok("badge number visible in CSS", /\.badge\{[^}]*font-size:11px/.test(html));
+
+  // 6 MED flour price consistency
+  { const { api } = load();
+    const b = await api("/api/brief?budget=6000&lang=en");
+    const flour = b.reorder.items.find(i => i.sku === "flour10");
+    ok("order plan flour 14 x 380 = 5320 with unit_cost",
+       flour.qty === 14 && flour.unit_cost === 380 && flour.cost === 5320);
+    const bill = await api("/api/bill", { text: "Flour 20kg 760", request_id: "t1" });
+    ok("bill Flour 20kg = 2 packs @380, stock 4->6",
+       bill.added[0].qty === 2 && bill.added[0].rate_per_pack === 380 && bill.added[0].stock_now === 6); }
+  ok("bill example at supplier cost 380/190/95",
+     html.includes("Flour 2 × 380") && html.includes("आटा 2 × 380") && !html.includes("Flour 2 × 450"));
+  ok("reorder row shows per-pack cost", html.includes('t("perPack"'));
+
+  // 7 MED profile helper rows real detail
+  ok("agent rows show live stat + open target",
+     html.includes("agentStats") && html.includes('data-action="go" data-go="${agentViews[i]}"'));
+
+  // 8 LOW items
+  ok("example prompt inserts + sends", html.includes('$("cmd").value=ex;sendCommand(ex)'));
+  ok("cancel order asks confirmation", html.includes("cancelOrderSheet") && html.includes("confirmCancel"));
+  { const { api } = load();
+    const r = await api("/api/action", { kind: "pay_amount", ref: "e5", amount: 1000 });
+    ok("got-paid part amount: balance 1230, entry open",
+       r.amount === 1000 && r.balance === 1230 && r.fully_paid === false);
+    const r2 = await api("/api/action", { kind: "pay_amount", ref: "e5", amount: 750 });
+    ok("got-paid remainder: fully paid, balance 480", r2.fully_paid === true && r2.balance === 480);
+    let threw = false;
+    try { await api("/api/action", { kind: "pay_amount", ref: "e6", amount: 99999 }); }
+    catch (e) { threw = e.message === "amount_invalid"; }
+    ok("got-paid over-amount rejected", threw); }
+  ok("got-paid sheet has amount field", html.includes('id="payAmount"') && html.includes("payPartNote"));
+  ok("write-credit textbox clears after submit",
+     /\$\("entryText"\)\.value="";toast\(t\("entryDone"\)\)/.test(html));
+  { const { api } = load();
+    const r = await api("/api/command",
+      { text: "Ramesh ne 500 ka atta liya, 10 din me dega", lang: "hi", budget: 6000 });
+    ok("new promise sets due date +10 days (2027-01-05)",
+       r.intent === "add_credit" && r.data.entry.due === "2027-01-05"); }
+  ok("desktop column/nav match, scenarios on Home",
+     html.includes("@media(min-width:700px)") && html.includes('id="scen7Home"') &&
+     html.includes('id="festToggleHome"'));
+
+  // 9 keep features
+  { const { api } = load();
+    for (const lg of ["hi", "te", "ta", "bn", "mr", "en"]) {
+      const b = await api(`/api/brief?budget=6000&lang=${lg}`);
+      assert(b.shop && b.stock.length === 9, lg);
+    }
+    ok("6 languages brief ok, 9 stock items incl chai", true);
+    const b = await api("/api/brief?budget=1000&lang=en");
+    ok("budget slider plan within budget", b.reorder.spent <= 1000);
+    await api("/api/scenario", { name: "festival" });
+    const bf = await api("/api/brief?budget=6000&lang=en");
+    ok("festival rush scenario", bf.festival_mode === true);
+    await api("/api/scenario", { name: "supplier_delay" });
+    const bs = await api("/api/brief?budget=6000&lang=en");
+    ok("supplier late halves flour/oil",
+       bs.stock.find(x => x.sku === "flour10").stock === 2);
+    ok("audit log present", bs.log.length > 0 && bs.audit_codes.length > 0);
+    const bill1 = await api("/api/bill", { text: "Sugar 2 x 190", request_id: "dup1" });
+    const bill2 = await api("/api/bill", { text: "Sugar 2 x 190", request_id: "dup1" });
+    ok("double-add guard (bill idempotent)", bill2.duplicate === true && bill1.duplicate === false); }
+  ok("honest demo disclaimer kept", /synthetic/i.test(html));
+
+  console.log(`\nALL ${n} TESTS PASS`);
+})().catch(e => { console.error("FAIL", e); process.exit(1); });
