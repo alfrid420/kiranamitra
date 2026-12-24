@@ -232,7 +232,7 @@ let n = 0; const ok = (name, cond) => { assert(cond, name); console.log("ok", ++
     const r = await api("/api/command", { text: "weather kaisa hai", lang: "hi", budget: 6000 });
     const after = JSON.stringify([state().customers.length, state().sales.today,
       state().entries.filter(e => !e.paid).reduce((a, e) => a + e.amount, 0)]);
-    ok("unknown honest + no mutation", r.intent === "unknown" && before === after);
+    ok("weather honest (no live claim) + no mutation", r.intent === "weather" && before === after && r.data.llm === false);
     const r2 = await api("/api/command", { text: "pizza order karo bahar se", lang: "hi", budget: 6000 });
     ok("unknown order asks, does not list pending orders", r2.intent === "ask_order"); }
   { const { api, state } = load();
@@ -484,7 +484,165 @@ let n = 0; const ok = (name, cond) => { assert(cond, name); console.log("ok", ++
      html.includes("u.rate=0.97") && html.includes('lang:LOCALE[lang]') &&
      html.includes('hi:"hi-IN"') && html.includes('let lang="hi"'));
   ok("UI: pulsing mic while listening", html.includes(".mic.listening{animation:pulse"));
-  ok("version v7", html.includes("KM-VOICE-LIVE-v7"));
+  ok("version v8", html.includes("KM-BRAIN-WIN-v8"));
+
+
+  // 12 conversational brain v8 (LOCAL) + winning features
+  const cmd = async (q, lang) => {
+    const { api, state } = load();
+    const r = await api("/api/command", { text: q, lang: lang || "hi", budget: 6000 });
+    return { r, state }; };
+  for (const [q, fest] of [["Diwali pe bikri zyada hogi kya", "diwali"],
+      ["Diwali ke liye kya stock karu", "diwali"], ["Holi pe kya stock karu", "holi"],
+      ["Eid ke liye kya mangau", "eid"], ["Rakhi pe bikri hogi kya", "rakhi"],
+      ["barsaat me kya bikega", "monsoon"], ["garmi me kya bikega", "summer"],
+      ["sardi me kya bikega", "winter"], ["new year pe kya stock karu", "new_year"]]) {
+    const { r } = await cmd(q);
+    ok(`festival forecast "${q}"`, r.intent === "festival_forecast" &&
+       r.data.festival === fest && r.data.brain === "local" && r.data.llm === false &&
+       Array.isArray(r.data.forecast) && r.data.forecast.length >= 4 && !!r.reply);
+  }
+  { const { r } = await cmd("Diwali ke liye kya stock karu");
+    const sugar = r.data.forecast.find(x => x.sku === "sugar");
+    const milk = r.data.forecast.find(x => x.sku === "milk");
+    ok("Diwali forecast data-aware (sugar 6 short, milk perishable horizon 2)",
+       sugar.stock === 6 && sugar.suggest_qty > 0 && milk.horizon_days === 2 &&
+       r.reply.includes("चीनी") && r.reply.includes("4,850")); }
+  for (const [q, intent] of [["bikri kaise badhau", "advice_sales"],
+      ["grahak nahi aa rahe", "advice_sales"],
+      ["udhaar zyada hai kya karu", "advice_credit"],
+      ["kaunsa saaman bikta hai", "advice_best_seller"],
+      ["order kab karu", "advice_order_when"],
+      ["supplier late hai kya karu", "advice_order_when"],
+      ["munafa kaise badhau", "advice_profit"],
+      ["cash kam hai kya karu", "advice_cash"],
+      ["atta ka daam kya hai", "price_query"],
+      ["kaise ho", "greeting"], ["tum kaun ho", "who"],
+      ["koi joke sunao", "joke"], ["aaj date kya hai", "date"],
+      ["abhi time kya hai", "time"], ["weather kaisa hai", "weather"],
+      ["tum AI ho kya", "llm_honest"], ["subah report", "morning_report"],
+      ["expiry watch", "expiry_watch"],
+      ["supplier ko WhatsApp message", "reorder_whatsapp"]]) {
+    const { r } = await cmd(q);
+    ok(`brain "${q}" -> ${intent}`, r.intent === intent && !!r.reply &&
+       r.data.brain === "local" && r.data.llm === false);
+  }
+  { const { r } = await cmd("bikri kaise badhau");
+    ok("sales advice uses live numbers", r.reply.includes("4,850") && r.reply.includes("8,215")); }
+  { const { r } = await cmd("udhaar zyada hai kya karu");
+    ok("credit advice names top customer + totals",
+       r.reply.includes("मोहन यादव") && r.reply.includes("2,230") && r.reply.includes("8,215")); }
+  { const { r } = await cmd("movie suggest karo");
+    ok("unknown general: closest answer + example, llm_eligible, no fake",
+       r.intent === "unknown" && r.data.llm_eligible === true &&
+       r.reply.includes("Sonu") && r.data.llm === false); }
+  { const { r } = await cmd("weather kaisa hai");
+    ok("weather honest: no live claim, seasonal tip + stock",
+       r.reply.includes("लाइव जानकारी मेरे पास नहीं") && r.reply.includes("18")); }
+  // commands first: executable phrases never stolen by brain
+  for (const [q, intent] of [["Sonu ko 150 udhaar likho", "add_credit"],
+      ["Diwali ke liye atta 5 jodo", "stock_update"],
+      ["bikri me 500 jodo", "add_sale"], ["Mohan ne 500 diye", "repay"],
+      ["atta kitna bacha hai", "stock_query"], ["aaj ki bikri kitni hai", "sales"]]) {
+    const { r } = await cmd(q);
+    ok(`command first "${q}"`, r.intent === intent); }
+  // follow-up context
+  { const { api } = load();
+    await api("/api/command", { text: "Sonu ko 150 udhaar likho", lang: "hi", budget: 6000 });
+    const r = await api("/api/command", { text: "uska kitna udhaar hai", lang: "hi", budget: 6000 });
+    ok("follow-up uska = Sonu balance 150", r.intent === "balance" &&
+       r.data.customer === "Sonu" && r.data.balance === 150);
+    await api("/api/command", { text: "Diwali pe kya stock karu", lang: "hi", budget: 6000 });
+    const r2 = await api("/api/command", { text: "toh kitna stock karu", lang: "hi", budget: 6000 });
+    ok("follow-up toh kitna = Diwali forecast again",
+       r2.intent === "festival_forecast" && r2.data.festival === "diwali");
+    await api("/api/command", { text: "bikri kaise badhau", lang: "hi", budget: 6000 });
+    const r3 = await api("/api/command", { text: "aur batao", lang: "hi", budget: 6000 });
+    ok("follow-up aur batao after sales advice", r3.intent === "follow_more" && !!r3.reply); }
+  { const store = {}; const a = load(null, store);
+    await a.api("/api/command", { text: "Sonu ko 150 udhaar likho", lang: "hi", budget: 6000 });
+    const b = load(null, store);
+    const r = await b.api("/api/command", { text: "uska kitna udhaar hai", lang: "hi", budget: 6000 });
+    ok("context persists across reload", r.intent === "balance" && r.data.balance === 150); }
+  { const { api, state } = load();
+    await api("/api/command", { text: "Sonu udhaar likho", lang: "hi", budget: 6000 });
+    await api("/api/command", { text: "Diwali pe kya stock karu", lang: "hi", budget: 6000 });
+    const r = await api("/api/command", { text: "150", lang: "hi", budget: 6000 });
+    ok("brain answer clears stale pending", r.intent === "unknown" &&
+       state().customers.length === 6); }
+  // winning features data
+  { const { api } = load();
+    const b = await api("/api/brief?budget=6000&lang=hi");
+    ok("brief morning report reconciles",
+       b.morning_report.yesterday_sales === 4330 && b.morning_report.today_sales === 4850 &&
+       b.morning_report.open_credit === 8215 && b.morning_report.low_count === 6 &&
+       b.morning_report.top_customer.name === "Mohan Yadav");
+    ok("brief expiry watch: biscuit/snack surplus + milk/bread perishable",
+       b.expiry_watch.length === 4 &&
+       b.expiry_watch.find(x => x.sku === "biscuit").surplus === 65 &&
+       b.expiry_watch.find(x => x.sku === "milk").perishable === true);
+    ok("brief reorder WhatsApp text + wa.me link, within budget",
+       b.reorder_whatsapp.text.includes("शर्मा जनरल स्टोर") &&
+       b.reorder_whatsapp.spent <= 6000 &&
+       b.reorder_whatsapp.whatsapp_url.startsWith("https://wa.me/?text="));
+    ok("brief brain honest local", b.brain === "local" && b.llm === false);
+    const r = await api("/api/command", { text: "Mohan ko reminder", lang: "hi", budget: 6000 });
+    ok("reminder draft copy_text + whatsapp_url, draft only",
+       r.intent === "reminder" && r.data.draft_only === true &&
+       !!r.data.copy_text && r.data.whatsapp_url.startsWith("https://wa.me/?text=")); }
+  // brain in English + other languages do not crash / stay local
+  { const { r } = await cmd("what should I stock for Diwali", "en");
+    ok("English Diwali forecast", r.intent === "festival_forecast" && /Diwali/.test(r.reply)); }
+  for (const lg of ["te", "ta", "bn", "mr"]) {
+    const { r } = await cmd("Diwali pe kya stock karu", lg);
+    ok(`festival forecast lang ${lg}`, r.intent === "festival_forecast" && !!r.reply); }
+  // UI winning features + guided demo + PWA
+  ok("UI subah/expiry/demo buttons", html.includes('id="subahBtn"') &&
+     html.includes('id="expiryBtn"') && html.includes('id="demoBtn"') &&
+     html.includes("openSubahSheet") && html.includes("openExpirySheet"));
+  ok("UI guided demo 6 steps with try", html.includes("DEMO_STEPS") &&
+     html.includes("demo-try") && html.includes("Sonu ko 150 udhaar likho"));
+  ok("UI WhatsApp copy/share manual only", html.includes("copy-text") &&
+     html.includes("wa-share") && html.includes("https://wa.me/?text=") &&
+     html.includes("never auto-send"));
+  ok("UI optional LLM only general unknown, local fallback",
+     html.includes("llm_eligible") && html.includes('fetch("/api/chat"') &&
+     html.includes("local brain reply stands"));
+  const manifest = JSON.parse(fs.readFileSync(
+    path.join(__dirname, "..", "site", "manifest.webmanifest"), "utf8"));
+  const sw = fs.readFileSync(path.join(__dirname, "..", "site", "sw.js"), "utf8");
+  ok("PWA manifest standalone + icons", manifest.display === "standalone" &&
+     manifest.icons.length === 3 && html.includes('rel="manifest"') &&
+     html.includes('rel="apple-touch-icon"'));
+  for (const icon of manifest.icons) {
+    const f = path.join(__dirname, "..", "site", icon.src);
+    ok(`PWA icon exists ${icon.src}`, fs.existsSync(f) && fs.statSync(f).size > 500); }
+  ok("PWA service worker shell cache, api never cached",
+     sw.includes("kiranamitra-v8") && sw.includes('url.pathname.includes("/api/")') &&
+     html.includes('navigator.serviceWorker.register("sw.js")'));
+  // optional serverless LLM route: no key -> honest local; key -> talk only
+  { const chat = require("../api/chat.js");
+    const mockRes = () => ({ statusCode: 0, headers: {}, body: "",
+      setHeader(k, v) { this.headers[k] = v; }, end(b) { this.body = b; } });
+    delete process.env.GROQ_API_KEY; delete process.env.OPENAI_API_KEY;
+    let res = mockRes();
+    await chat({ method: "POST", body: { text: "movie?", lang: "hi" } }, res);
+    ok("api/chat no key -> 501 local, no claim",
+       res.statusCode === 501 && JSON.parse(res.body).mode === "local");
+    process.env.GROQ_API_KEY = "test-key-not-real";
+    const realFetch = global.fetch;
+    global.fetch = async (url, opts) => ({ ok: true, json: async () => ({
+      choices: [{ message: { content: "Namaste bhaiya!" } }] }) });
+    res = mockRes();
+    await chat({ method: "POST", body: { text: "hello", lang: "hi",
+      shop: { sales_today: 4850 } } }, res);
+    global.fetch = realFetch; delete process.env.GROQ_API_KEY;
+    ok("api/chat with env key -> reply, key never in response",
+       res.statusCode === 200 && JSON.parse(res.body).reply.includes("Namaste") &&
+       !res.body.includes("test-key-not-real"));
+    ok("api/chat prompt: aggregate only, cannot execute",
+       chat.buildMessages("x", "hi", { sales_today: 1 })[0].content
+         .includes("cannot execute")); }
 
   console.log(`\nALL ${n} TESTS PASS`);
 })().catch(e => { console.error("FAIL", e); process.exit(1); });

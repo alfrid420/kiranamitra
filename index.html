@@ -3,8 +3,16 @@
      like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=9b53989b-3c99-46f8-9b1b-c58faa95d1ef
      Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="kiranamitra-version" content="KM-VOICE-LIVE-v7 2026-12-24">
+<meta name="kiranamitra-version" content="KM-BRAIN-WIN-v8 2026-12-24">
 <title>KiranaMitra</title>
+<meta name="theme-color" content="#00796b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="KiranaMitra">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
 :root{--cream:#fff7e8;--card:#fffdf7;--teal:#045d50;--teal2:#009688;--orange:#ff9800;--orange2:#f57c00;--amber:#ffb300;--ink:#17352f;--muted:#718078;--line:#f2dfba;--red:#e64a19;--green:#e6f6ec}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f3e3c3;color:var(--ink)}
@@ -479,6 +487,11 @@ body{--fit:1}
   <label class="toggle"><input type="checkbox" id="speakToggle" checked> 🔊 <span id="voiceReplyLabel"></span></label>
  </div>
  <div id="homeCards"></div>
+ <div class="scenrow" id="winRow">
+  <button type="button" class="btn ghost small" id="subahBtn"></button>
+  <button type="button" class="btn ghost small" id="expiryBtn"></button>
+  <button type="button" class="btn ghost small" id="demoBtn"></button>
+ </div>
  <button class="festcard" id="festCard"><span class="diya"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#fff3c4"/><path d="M24 8c3.5 4.5 5 7.5 5 10.5a5 5 0 1 1-10 0C19 15.5 20.5 12.5 24 8z" fill="#ff9800"/><path d="M24 14c1.8 2.4 2.6 4 2.6 5.6a2.6 2.6 0 1 1-5.2 0c0-1.6.8-3.2 2.6-5.6z" fill="#ffd54f"/><path d="M8 27h32c-.8 6-6.5 10-16 10S8.8 33 8 27z" fill="#b5651d"/><path d="M8 27h32c-.2 1.8-1 3.4-2.4 4.8H10.4C9 30.4 8.2 28.8 8 27z" fill="#d98a3d"/><path d="M13 13l1.2 2.6L17 17l-2.8 1.2L13 21l-1.2-2.8L9 17l2.8-1.4zM36 10l1 2.2 2.4 1.2-2.4 1.2-1 2.2-1-2.2-2.4-1.2 2.4-1.2z" fill="#f5b301"/></svg></span><span><b id="festTitle"></b></span><span class="chev" style="margin-left:auto">›</span></button>
  <div class="scenrow">
   <button type="button" class="btn ghost small" id="festToggleHome"></button>
@@ -658,6 +671,23 @@ billDone:["जुड़ गया ✓","జోడించబడింది ✓
 nowQty:["अब {n}","ఇప్పుడు {n}","இப்போது {n}","এখন {n}","आता {n}","now {n}"],
 total:["कुल","మొత్తం","மொத்தம்","মোট","एकूण","Total"],
 more:["और जानकारी","మరింత సమాచారం","மேலும் தகவல்","আরও তথ্য","अधिक माहिती","More"],
+subahBtn:["🌅 सुबह रिपोर्ट","🌅 ఉదయం నివేదిక","🌅 காலை அறிக்கை","🌅 সকালের রিপোর্ট","🌅 सकाळचा अहवाल","🌅 Morning report"],
+expiryBtn:["⏳ एक्सपायरी नजर","⏳ గడువు గమనిక","⏳ காலாவதி கண்காணிப்பு","⏳ মেয়াদ নজর","⏳ मुदत नजर","⏳ Expiry watch"],
+demoBtn:["▶ डेमो देखिए","▶ డెమో చూడండి","▶ டெமோ பார்க்கவும்","▶ ডেমো দেখুন","▶ डेमो पहा","▶ Guided demo"],
+subahTitle:["🌅 सुबह रिपोर्ट","🌅 ఉదయం నివేదిక","🌅 காலை அறிக்கை","🌅 সকালের রিপোর্ট","🌅 सकाळचा अहवाल","🌅 Morning report"],
+expiryTitle:["⏳ एक्सपायरी नजर","⏳ గడువు గమనిక","⏳ காலாவதி கண்காணிப்பு","⏳ মেয়াদ নজর","⏳ मुदत नजर","⏳ Expiry watch"],
+expiryNone:["अभी कोई सामान खराब होने के खतरे में नहीं है।","ఇప్పుడు ఏ సరుకు చెడిపోయే ప్రమాదంలో లేదు.","இப்போது எந்தப் பொருளும் கெடும் அபாயத்தில் இல்லை.","এখন কোনো জিনিস নষ্ট হওয়ার ঝুঁকিতে নেই।","आत्ता कोणताही माल खराब होण्याच्या धोक्यात नाही.","Nothing is at expiry risk right now."],
+expiryLine:["{item}: {n} बचे, रोज़ {daily} बिकता है, {days} दिन में खराब हो सकता है","{item}: {n} మిగిలాయి, రోజుకు {daily} అమ్ముడవుతుంది, {days} రోజుల్లో చెడిపోవచ్చు","{item}: {n} மீதம், நாளுக்கு {daily} விற்கிறது, {days} நாட்களில் கெடலாம்","{item}: {n} বাকি, রোজ {daily} বিক্রি হয়, {days} দিনে নষ্ট হতে পারে","{item}: {n} उरले, रोज {daily} विकते, {days} दिवसांत खराब होऊ शकते","{item}: {n} left, sells {daily}/day, may spoil in {days} days"],
+waCopy:["📋 WhatsApp के लिए कॉपी","📋 WhatsApp కోసం కాపీ","📋 WhatsApp க்கு நகல்","📋 WhatsApp-এর জন্য কপি","📋 WhatsApp साठी कॉपी","📋 Copy for WhatsApp"],
+waShare:["💬 WhatsApp पर भेजें","💬 WhatsApp లో పంపండి","💬 WhatsApp இல் அனுப்பவும்","💬 WhatsApp-এ পাঠান","💬 WhatsApp वर पाठवा","💬 Send on WhatsApp"],
+copyDone:["कॉपी हो गया ✓","కాపీ అయింది ✓","நகலானது ✓","কপি হয়েছে ✓","कॉपी झाले ✓","Copied ✓"],
+copyFail:["कॉपी नहीं हुआ — पाठ चुनकर कॉपी कीजिए","కాపీ కాలేదు — వచనం ఎంచుకుని కాపీ చేయండి","நகலாகவில்லை — உரையைத் தேர்ந்து நகலெடுக்கவும்","কপি হয়নি — লেখা বেছে কপি করুন","कॉपी झाले नाही — मजकूर निवडून कॉपी करा","Copy failed — select the text and copy it"],
+demoTitle:["▶ गाइडेड डेमो","▶ మార్గదర్శక డెమో","▶ வழிகாட்டும் டெமோ","▶ গাইডেড ডেমো","▶ मार्गदर्शित डेमो","▶ Guided demo"],
+demoStep:["कदम {n}/{total}","అడుగు {n}/{total}","படி {n}/{total}","ধাপ {n}/{total}","पायरी {n}/{total}","Step {n} of {total}"],
+demoTry:["▶ करके देखिए","▶ చేసి చూడండి","▶ செய்து பார்க்கவும்","▶ করে দেখুন","▶ करून पहा","▶ Try it"],
+demoNext:["अगला कदम ›","తదుపరి అడుగు ›","அடுத்த படி ›","পরের ধাপ ›","पुढची पायरी ›","Next step ›"],
+demoBack:["‹ पिछला","‹ మునుపటి","‹ முந்தைய","‹ আগের","‹ मागची","‹ Back"],
+demoDone:["डेमो पूरा ✓ अब आप बोलकर देखिए","డెమో పూర్తయింది ✓ ఇప్పుడు మీరు మాట్లాడి చూడండి","டெமோ முடிந்தது ✓ இப்போது நீங்கள் பேசிப் பார்க்கவும்","ডেমো শেষ ✓ এবার আপনি বলে দেখুন","डेमो पूर्ण ✓ आता तुम्ही बोलून पहा","Demo complete ✓ now try speaking yourself"],
 festNewYear:["🎉 नया साल {n} दिन में है — चीनी, दूध, चाय और नमकीन बढ़ा लीजिए।","🎉 కొత్త సంవత్సరం {n} రోజుల్లో ఉంది — చక్కెర, పాలు, టీ, స్నాక్స్ పెంచండి.","🎉 புத்தாண்டு {n} நாட்களில் — சர்க்கரை, பால், தேநீர், நொறுக்கு அதிகரிக்கவும்.","🎉 নতুন বছর {n} দিনে — চিনি, দুধ, চা ও নমকিন বাড়ান।","🎉 नवीन वर्ष {n} दिवसांत आहे — साखर, दूध, चहा आणि नमकीन वाढवा.","🎉 New Year in {n} day(s) — stock up on sugar, milk, tea and snacks."],
 festGeneric:["🪔 त्योहार की सलाह — चीनी, दूध, चाय और नमकीन का स्टॉक ठीक रखिए।","🪔 పండుగ సలహా — చక్కెర, పాలు, టీ, స్నాక్స్ నిల్వ సరిగా ఉంచండి.","🪔 பண்டிகை ஆலோசனை — சர்க்கரை, பால், தேநீர், நொறுக்கு இருப்பை சரியாக வைக்கவும்.","🪔 উৎসবের পরামর্শ — চিনি, দুধ, চা ও নমকিনের মজুত ঠিক রাখুন।","🪔 सणाचा सल्ला — साखर, दूध, चहा आणि नमकीनचा साठा बरोबर ठेवा.","🪔 Festival tip — keep sugar, milk, tea and snacks well stocked."],
 festWatch:["इन पर नजर रखिए","వీటిపై కన్ను వేయండి","இவற்றைக் கவனிக்கவும்","এগুলোর দিকে নজর রাখুন","यांच्यावर लक्ष ठेवा","Watch these items"],
@@ -1083,6 +1113,89 @@ function __festival() {
   return { key: "generic", days: null,
     text: "Festival demand tip — keep sugar, milk, tea and snacks well stocked." };
 }
+
+/* ===== winning features data (v8): expiry watch, festival forecast,
+   morning (subah) report, smart reorder WhatsApp text. All computed
+   from the same live shop state; nothing is sent anywhere. ===== */
+function __expiryWatch() {
+  return __stockReport(__FEST).map(x => {
+    const surplus = Math.max(0, Math.round(x.stock - x.daily_sale * x.expiry_days));
+    const perishable = x.expiry_days <= 3;
+    const atRisk = x.status === "expiry-risk" || x.status === "dead-stock" || perishable;
+    return { sku: x.sku, name: x.name, stock: x.stock, daily_sale: x.daily_sale,
+      expiry_days: x.expiry_days, cover_days: x.cover_days, status: x.status,
+      surplus, locked_value: x.dead_value || Math.round(surplus * x.cost),
+      perishable, at_risk: atRisk,
+      action: surplus > 0 ? "discount_or_bundle" : perishable ? "sell_first" : "ok" };
+  }).filter(x => x.at_risk)
+    .sort((a, b) => (b.surplus - a.surplus) || (a.expiry_days - b.expiry_days));
+}
+const __FEST_CATALOG = {
+  diwali: { mult: 1.8, skus: ["sugar", "milk", "chai", "snack", "biscuit"] },
+  holi: { mult: 1.5, skus: ["sugar", "milk", "snack", "biscuit", "chai"] },
+  eid: { mult: 1.5, skus: ["sugar", "milk", "chai", "rice25", "oil1"] },
+  rakhi: { mult: 1.5, skus: ["biscuit", "snack", "sugar", "milk", "chai"] },
+  new_year: { mult: 1.8, skus: ["snack", "biscuit", "chai", "milk", "sugar"] },
+  monsoon: { mult: 1.3, skus: ["chai", "biscuit", "snack", "flour10", "rice25"] },
+  summer: { mult: 1.4, skus: ["sugar", "milk", "biscuit", "snack", "chai"] },
+  winter: { mult: 1.3, skus: ["chai", "sugar", "milk", "biscuit", "flour10"] },
+  generic: { mult: 1.5, skus: ["sugar", "milk", "chai", "snack", "biscuit"] } };
+function __festivalForecast(key) {
+  const cat = __FEST_CATALOG[key] || __FEST_CATALOG.generic;
+  const items = cat.skus.map(sku => {
+    const it = __S.inventory.find(x => x.sku === sku);
+    if (!it) return null;
+    const festDaily = it.daily_sale * cat.mult;
+    const horizon = Math.min(7, it.expiry_days);
+    const need = Math.ceil(festDaily * horizon);
+    return { sku, name: it.name, stock: it.stock, daily_sale: it.daily_sale,
+      festival_daily: Math.round(festDaily * 10) / 10,
+      cover_days: Math.round(it.stock / festDaily * 10) / 10,
+      horizon_days: horizon, need, suggest_qty: Math.max(0, need - it.stock),
+      expiry_days: it.expiry_days, perishable: it.expiry_days <= 3 };
+  }).filter(Boolean);
+  return { festival: key || "generic", multiplier: cat.mult, items,
+    short: items.filter(x => x.suggest_qty > 0),
+    enough: items.filter(x => x.suggest_qty === 0) };
+}
+function __reorderWhatsApp(budget, lg) {
+  const plan = __reorder(budget, __FEST);
+  const head = { hi: "नमस्ते, शर्मा जनरल स्टोर से। कृपया यह सामान भेज दीजिए:",
+    te: "నమస్కారం, శర్మ జనరల్ స్టోర్ నుండి. దయచేసి ఈ సరుకు పంపండి:",
+    ta: "வணக்கம், சர்மா ஜெனரல் ஸ்டோரிலிருந்து. தயவுசெய்து இந்தச் சரக்கை அனுப்பவும்:",
+    bn: "নমস্কার, শর্মা জেনারেল স্টোর থেকে। অনুগ্রহ করে এই মাল পাঠান:",
+    mr: "नमस्कार, शर्मा जनरल स्टोअरमधून. कृपया हा माल पाठवा:",
+    en: "Hello, this is Sharma General Store. Please send this stock:" }[lg] || "";
+  const lines = plan.items.map((i, n) =>
+    `${n + 1}. ${__locSku(i.sku, i.name, lg)} — ${i.qty} × ₹${i.unit_cost} = ₹${i.cost}`);
+  const totalWord = { hi: "कुल", te: "మొత్తం", ta: "மொத்தம்", bn: "মোট", mr: "एकूण", en: "Total" }[lg] || "Total";
+  const text = lines.length
+    ? [head, ...lines, `${totalWord}: ₹${plan.spent}`].join("\n") : "";
+  return { text, items: plan.items, spent: plan.spent, budget: plan.budget,
+    left: plan.left, whatsapp_url: text ? "https://wa.me/?text=" + encodeURIComponent(text) : null };
+}
+function __morningReport(budget, lg) {
+  const risks = __S.entries.filter(e => !e.paid).map(e => __risk(e, lg));
+  const groups = __creditCustomers(risks);
+  const stock = __stockReport(__FEST);
+  const low = stock.filter(x => x.status.startsWith("reorder"));
+  const expiry = __expiryWatch();
+  const waiting = __S.orders.filter(o => o.status === "pending" || o.status === "packing");
+  const plan = __reorder(budget, __FEST);
+  const top = groups[0] || null;
+  return { date: __iso(__today()),
+    yesterday_sales: __S.sales.yesterday, today_sales: __S.sales.today,
+    orders_today: __S.sales.orders_today, waiting_orders: waiting.length,
+    open_credit: risks.reduce((a, r) => a + r.amount, 0),
+    overdue: risks.filter(r => r.overdue_days > 0).reduce((a, r) => a + r.amount, 0),
+    urgent_count: risks.filter(r => r.band === "urgent").length,
+    top_customer: top ? { name: top.customer, total: top.total, overdue_days: top.overdue_days } : null,
+    low_count: low.length,
+    low_items: low.map(x => ({ sku: x.sku, name: x.name, stock: x.stock, cover_days: x.cover_days })),
+    expiry_count: expiry.length, expiry_watch: expiry,
+    reorder_spent: plan.spent, budget: plan.budget,
+    festival: __festival() };
+}
 function __brief(budget, lg) {
   budget = __cleanBudget(budget);
   if (!__DRAFT[lg]) lg = "en";
@@ -1111,6 +1224,9 @@ function __brief(budget, lg) {
       urgent_count: risks.filter(r => r.band === "urgent").length,
       dead_stock_value: dead, reorder_spent: plan.spent },
     risks, credit_customers: __creditCustomers(risks), stock, reorder: plan, audit, audit_codes,
+    morning_report: __morningReport(budget, lg), expiry_watch: __expiryWatch(),
+    festival_forecast: __festivalForecast(__festival().key === "new_year" ? "new_year" : "generic"),
+    reorder_whatsapp: __reorderWhatsApp(budget, lg), brain: "local", llm: false,
     agents: ["Ledger helper", "Risk helper", "Message helper", "Stock helper", "Cash helper", "Checker helper"] };
 }
 const __DIG = {}; [0x0966, 0x0C66, 0x0BE6, 0x09E6].forEach(b => { for (let i = 0; i < 10; i++) __DIG[String.fromCharCode(b + i)] = String(i); });
@@ -1286,7 +1402,7 @@ help:["बोलिए: रमेश ने 500 का उधार लिया
 const __locName = (n, lg) => ((typeof NAMES !== "undefined" && NAMES[lg]) || {})[n] || n;
 const __locSku = (sku, name, lg) =>
   ((typeof SKU_NAME !== "undefined" && SKU_NAME[lg]) || {})[sku] || name;
-/* ================= KM-VOICE-LIVE-v7 2026-12-24 =================
+/* ================= KM-BRAIN-WIN-v8 2026-12-24 =================
    Voice: FINAL transcript only (interim never triggers, never shown),
    continuous recognition with a long 4s silence window / tap-to-finish,
    app silent while the user speaks, recognition off while TTS speaks,
@@ -1300,7 +1416,7 @@ const __locSku = (sku, name, lg) =>
    Replies are fully in the chosen language (native script, no Latin
    leftovers for seed names/items). Reminders stay drafts for human
    approval and are never auto-sent. */
-const KM_VERSION = "KM-VOICE-LIVE-v7 2026-12-24";
+const KM_VERSION = "KM-BRAIN-WIN-v8 2026-12-24";
 if (typeof window !== "undefined") window.KM_VERSION = KM_VERSION;
 const __R2 = { /* [hi,te,ta,bn,mr,en] */
 addedBal:["हो गया, {name} के नाम {amt} उधारी लिख दी।","అయింది, {name} పేరు మీద {amt} అప్పు రాశాను.","முடிந்தது, {name} பெயரில் {amt} கடன் பதிவு செய்தேன்.","হয়ে গেছে, {name}-এর নামে {amt} ধার লিখলাম।","झाले, {name} च्या नावावर {amt} उधारी लिहिली.","Done, added {amt} credit for {name}."],
@@ -1426,9 +1542,12 @@ function __isCancel(low) {
   if (__CANCEL_PHRASES.includes(norm)) return true;
   if (norm.includes("order") || norm.includes("ऑर्डर")) return false;
   if (norm.split(/\s+/).filter(Boolean).length > 6) return false;
-  return __CANCEL_PHRASES.some(p => /^[\x00-\x7F]*$/.test(p)
-    ? new RegExp("(?<![A-Za-z])" + p.replace(/ /g, "\\s+") + "(?![A-Za-z])").test(norm)
-    : norm.includes(p));
+  const words = norm.split(/\s+/).filter(Boolean);
+  return __CANCEL_PHRASES.some(p => {
+    if (p === "nahi" || p === "nahin" || p === "नहीं") return words.length <= 2 && words.includes(p);
+    return /^[\x00-\x7F]*$/.test(p)
+      ? new RegExp("(?<![A-Za-z])" + p.replace(/ /g, "\\s+") + "(?![A-Za-z])").test(norm)
+      : norm.includes(p); });
 }
 const __SURNAME_STOP = new Set(["ko","ne","has","have","had","took","taken","paid",
  "pay","pays","gave","ka","ki","ke","for","order","orders","reminder","balance",
@@ -1561,7 +1680,7 @@ function __balance(custId) {
 function __snapshot() {
   __S._undo = __S._undo || [];
   const snap = JSON.parse(JSON.stringify(__S));
-  delete snap._undo; delete snap._pending;
+  delete snap._undo; delete snap._pending; delete snap._context;
   __S._undo.push(snap);
   if (__S._undo.length > 10) __S._undo.shift();
 }
@@ -1594,7 +1713,13 @@ function __command(text, lg, budget) {
   const low = t.toLowerCase(), i = LI[lg];
   const fill = (k, v) => { let s = (__R2[k] || __REPLY[k])[i];
     for (const x in (v || {})) s = s.replaceAll("{" + x + "}", v[x]); return s; };
-  const R = (intent, reply, data) => ({ intent, reply, lang: lg, data: data || {} });
+  const R = (intent, reply, data) => { data = data || {};
+    const prev = __S._context || {};
+    __S._context = { ...prev, topic: intent,
+      customer: data.customer || prev.customer || null,
+      sku: data.sku || prev.sku || null,
+      festival: data.festival || prev.festival || null };
+    return { intent, reply, lang: lg, data }; };
   const name = c => __locName(typeof c === "string" ? c : c.name, lg);
   const ask = (pending, reply) => { __S._pending = pending;
     return R("ask_" + pending.intent, reply, { pending: pending.intent, missing: pending.missing }); };
@@ -1700,10 +1825,12 @@ function __command(text, lg, budget) {
     const r = b.risks.find(x => x.customer_id === cust.id && x.draft) ||
       b.risks.find(x => x.customer_id === cust.id);
     const draftAmt = r ? r.amount : bal;
+    const copyText = r && r.draft ? r.draft : "";
     return R("reminder", fill("reminderTotal", { name: name(cust),
       amt: inr(bal), draft: inr(draftAmt) }),
-      r ? { risk: r, draft_only: true, balance: bal, draft_amount: draftAmt }
-        : { draft_only: true, balance: bal, draft_amount: draftAmt });
+      { ...(r ? { risk: r } : {}), draft_only: true, balance: bal,
+        draft_amount: draftAmt, customer: cust.name, copy_text: copyText,
+        whatsapp_url: copyText ? "https://wa.me/?text=" + encodeURIComponent(copyText) : null });
   };
   const askSurname = (conflict, intent, amount, item, days) =>
     ask({ intent, missing: "surname", existing: conflict.existing.name,
@@ -1746,6 +1873,367 @@ function __command(text, lg, budget) {
     return R("unknown", fill("unknown"), {});
   };
 
+
+  /* ===== conversational brain v8 (LOCAL, honest) =====
+     Commands execute first (below); this brain only answers advice /
+     festival / general / follow-up questions from live shop data.
+     It is NOT an LLM: data.brain="local", data.llm=false always.
+     An optional serverless /api/chat may answer general unknowns
+     only when the deployer sets an env key (never in this file). */
+  const __BRAIN = { /* [hi,te,ta,bn,mr,en] */
+  festName: { diwali:["दिवाली","దీపావళి","தீபாவளி","দীপাবলি","दिवाळी","Diwali"],
+    holi:["होली","హోళీ","ஹோலி","হোলি","होळी","Holi"],
+    eid:["ईद","ఈద్","ஈத்","ঈদ","ईद","Eid"],
+    rakhi:["राखी","రాఖీ","ராக்கி","রাখি","राखी","Rakhi"],
+    new_year:["नया साल","కొత్త సంవత్సరం","புத்தாண்டு","নতুন বছর","नवीन वर्ष","New Year"],
+    monsoon:["बरसात","వర్షాకాలం","மழைக்காலம்","বর্ষা","पावसाळा","Monsoon"],
+    summer:["गर्मी","వేసవి","கோடை","গরম","उन्हाळा","Summer"],
+    winter:["सर्दी","చలికాలం","குளிர்காலம்","শীত","हिवाळा","Winter"],
+    generic:["त्योहार","పండుగ","பண்டிகை","উৎসব","सण","Festival"] },
+  festival:["हाँ भैया, {fest} पर बिकरी बढ़ती है — ख़ासकर {items}। अभी {stock} है। {horizon} दिन के हिसाब से {suggest} और मंगाना ठीक रहेगा{enough}। आज की बिक्री {sales} है, इसलिए पहले कम चलने वाला स्टॉक भरो।",
+    "అవును, {fest}కి అమ్మకాలు పెరుగుతాయి — ముఖ్యంగా {items}. ఇప్పుడు {stock} ఉంది. {horizon} రోజుల లెక్కన {suggest} ఇంకా తెప్పించడం మంచిది{enough}. ఈరోజు అమ్మకాలు {sales}.",
+    "ஆம், {fest}க்கு விற்பனை கூடும் — குறிப்பாக {items}. இப்போது {stock} உள்ளது. {horizon} நாள் கணக்கில் {suggest} மேலும் வாங்குவது நல்லது{enough}. இன்றைய விற்பனை {sales}.",
+    "হ্যাঁ, {fest}-এ বিক্রি বাড়ে — বিশেষ করে {items}। এখন {stock} আছে। {horizon} দিনের হিসাবে {suggest} আরও আনা ঠিক হবে{enough}। আজকের বিক্রি {sales}।",
+    "हो, {fest}ला विक्री वाढते — विशेषतः {items}. आत्ता {stock} आहे. {horizon} दिवसांच्या हिशेबाने {suggest} आणखी मागवणे योग्य राहील{enough}. आजची विक्री {sales} आहे.",
+    "Yes, sales rise at {fest} — especially {items}. Right now you have {stock}. For {horizon} days, ordering {suggest} more looks right{enough}. Today's sales are {sales}."],
+  festEnough:["; {items} अभी काफी है","; {items} ఇప్పుడు సరిపోతుంది","; {items} இப்போது போதும்","; {items} এখন যথেষ্ট আছে","; {items} आत्ता पुरेसे आहे","; {items} is enough for now"],
+  festPerish:[" दूध-ब्रेड जैसा ताज़ा सामान एक साथ ज़्यादा मत भरो, रोज़ ताज़ा मंगाओ।"," పాలు-బ్రెడ్ లాంటి తాజా సరుకు ఒకేసారి ఎక్కువ నింపకండి, రోజూ తాజాగా తెప్పించండి."," பால்-ரொட்டி போன்ற புதிய பொருட்களை ஒரேயடியாக அதிகம் நிரப்பாதீர்கள், தினமும் புதிதாக வாங்குங்கள்."," দুধ-পাউরুটির মতো টাটকা জিনিস একসাথে বেশি ভরবেন না, রোজ টাটকা আনুন।"," दूध-ब्रेडसारखा ताजा माल एकदम जास्त भरू नका, रोज ताजा मागवा."," Do not overstock perishables like milk and bread; order them fresh daily."],
+  salesUp:["भैया, आज बिक्री {sales} है, कल से {pct}% {dir}, {n} ऑर्डर। तीन काम करो: एक, कम स्टॉक वाले {low} सामान पहले भरो ताकि ग्राहक खाली हाथ न जाए; दो, चाय-बिस्कुट और आटा-चीनी जैसे साथ बिकने वाले सामान पास रखो; तीन, धीरे बिकने वाले {slow} पर छोटी छूट या बंडल दो, उसमें {locked} फँसा है। उधार {due} बाकी है — वसूली से नकद भी बढ़ेगा।",
+    "ఈరోజు అమ్మకాలు {sales}, నిన్నటి కంటే {pct}% {dir}, {n} ఆర్డర్లు. తక్కువ స్టాక్ {low} ముందు నింపండి, టీ-బిస్కెట్ లాంటివి దగ్గరగా ఉంచండి, నెమ్మదిగా అమ్ముడయ్యే {slow}పై తగ్గింపు ఇవ్వండి. అప్పు {due} బాకీ ఉంది.",
+    "இன்றைய விற்பனை {sales}, நேற்றை விட {pct}% {dir}, {n} ஆர்டர்கள். குறைந்த இருப்பு {low} முதலில் நிரப்பவும், தேநீர்-பிஸ்கட் போன்றவற்றை அருகில் வைக்கவும், மெதுவாக விற்கும் {slow}க்கு தள்ளுபடி கொடுக்கவும். கடன் {due} பாக்கி உள்ளது.",
+    "আজকের বিক্রি {sales}, কালের চেয়ে {pct}% {dir}, {n} অর্ডার। কম মজুত {low} আগে ভরুন, চা-বিস্কুটের মতো জিনিস পাশে রাখুন, ধীরে বিক্রি হওয়া {slow}-এ ছাড় দিন। ধার {due} বাকি আছে।",
+    "आजची विक्री {sales} आहे, कालपेक्षा {pct}% {dir}, {n} ऑर्डर. कमी साठा {low} आधी भरा, चहा-बिस्कीटसारखे माल जवळ ठेवा, हळू विकणाऱ्या {slow}वर सूट द्या. उधारी {due} बाकी आहे.",
+    "Today's sales are {sales}, {pct}% {dir} than yesterday, {n} orders. First refill the {low} low items so customers do not leave empty-handed, keep pairs like tea-biscuit together, and discount or bundle slow {slow} ({locked} locked there). Credit due is {due} — collecting it frees cash too."],
+  up:["ज़्यादा","ఎక్కువ","அதிகம்","বেশি","जास्त","more"], down:["कम","తక్కువ","குறைவு","কম","कमी","less"],
+  creditAdvice:["उधार कुल {due} है, उसमें {over} देर का है। सबसे पहले {top} से बात करो — उनका {topAmt} बाकी है। पूरा न मिले तो आधा-आधा करके ले लो, और जब तक पुराना साफ़ न हो नया बड़ा उधार मत दो। मैं याद दिलाने का संदेश तैयार कर दूँ? बोलो: {topFirst} को reminder।",
+    "మొత్తం అప్పు {due}, అందులో {over} ఆలస్యమైంది. ముందు {top}తో మాట్లాడండి — వారి బాకీ {topAmt}. పూర్తిగా రాకపోతే సగం సగంగా తీసుకోండి, పాతది తీరే వరకు కొత్త పెద్ద అప్పు ఇవ్వకండి.",
+    "மொத்த கடன் {due}, அதில் {over} தாமதம். முதலில் {top}இடம் பேசவும் — அவர் பாக்கி {topAmt}. முழுவதும் வராவிட்டால் பாதி பாதியாக வாங்கவும், பழையது தீரும் வரை புதிய பெரிய கடன் கொடுக்காதீர்கள்.",
+    "মোট ধার {due}, তার মধ্যে {over} দেরির। আগে {top}-এর সঙ্গে কথা বলুন — তাঁর বাকি {topAmt}। পুরো না মিললে অর্ধেক অর্ধেক করে নিন, পুরনো পরিষ্কার না হলে নতুন বড় ধার দেবেন না।",
+    "एकूण उधारी {due} आहे, त्यात {over} उशिराची आहे. आधी {top}शी बोला — त्यांचे {topAmt} बाकी आहे. पूर्ण मिळाले नाही तर अर्धे-अर्धे घ्या, जुने साफ होईपर्यंत नवीन मोठी उधारी देऊ नका.",
+    "Total credit is {due}, with {over} overdue. Talk to {top} first — they owe {topAmt}. If the full amount is hard, take it in parts, and do not give a big new credit until the old one clears. Shall I draft a reminder? Say: reminder for {topFirst}."],
+  bestSeller:["रोज़ सबसे ज़्यादा {topUnits} बिकता है। पैसे के हिसाब से {topRev} आगे है। धीरे बिकने वाला {slow} है — उसमें {locked} फँसा है, उस पर बंडल या छोटी छूट सोचो।",
+    "రోజూ ఎక్కువగా {topUnits} అమ్ముడవుతుంది. డబ్బు లెక్కన {topRev} ముందుంది. నెమ్మదిగా అమ్ముడయ్యేది {slow} — అందులో {locked} ఇరుక్కుంది.",
+    "தினமும் அதிகமாக {topUnits} விற்கிறது. பணக் கணக்கில் {topRev} முன்னிலை. மெதுவாக விற்பது {slow} — அதில் {locked} சிக்கியுள்ளது.",
+    "রোজ সবচেয়ে বেশি {topUnits} বিক্রি হয়। টাকার হিসাবে {topRev} এগিয়ে। ধীরে বিক্রি হয় {slow} — তাতে {locked} আটকে আছে।",
+    "रोज सर्वाधिक {topUnits} विकते. पैशांच्या हिशेबाने {topRev} पुढे आहे. हळू विकणारे {slow} आहे — त्यात {locked} अडकले आहे.",
+    "By units, {topUnits} sells most daily. By money, {topRev} leads. Slow stock is {slow} — {locked} is locked there, so try a bundle or small discount."],
+  orderWhen:["अभी ऑर्डर करना ठीक रहेगा, भैया। {now} सिर्फ़ {cover} दिन चलेगा। {budget} बजट में {spent} का सामान तय है — बोलो 'supplier ko WhatsApp message' तो मैं पूरी सूची तैयार कर दूँ, भेजना आपके हाथ में रहेगा।",
+    "ఇప్పుడే ఆర్డర్ చేయడం మంచిది. {now} కేవలం {cover} రోజులు సరిపోతుంది. {budget} బడ్జెట్‌లో {spent} సరుకు నిర్ణయించబడింది.",
+    "இப்போதே ஆர்டர் செய்வது நல்லது. {now} வெறும் {cover} நாட்கள் வரும். {budget} பட்ஜெட்டில் {spent} சரக்கு தயார்.",
+    "এখনই অর্ডার করা ঠিক হবে। {now} মাত্র {cover} দিন চলবে। {budget} বাজেটে {spent} মাল ঠিক আছে।",
+    "आत्ताच ऑर्डर करणे योग्य राहील. {now} फक्त {cover} दिवस चालेल. {budget} बजेटमध्ये {spent} माल ठरला आहे.",
+    "Order now, bhaiya. {now} lasts only {cover} days. Within the {budget} budget, {spent} of stock is planned — say 'supplier WhatsApp message' and I will prepare the full list; sending stays in your hands."],
+  profit:["मुनाफ़े में {topMargin} आगे है, {lowMargin} सबसे पतला है। असली फँसा पैसा धीरे बिकने वाले सामान में है: {locked}। वहाँ छूट या बंडल से पैसा घुमाओ, और तेज़ बिकने वाला सामान कभी खत्म मत होने दो — आज {low} सामान कम है।",
+    "లాభంలో {topMargin} ముందుంది, {lowMargin} అతి తక్కువ. నెమ్మదిగా అమ్ముడయ్యే సరుకులో {locked} ఇరుక్కుంది. వేగంగా అమ్ముడయ్యే సరుకు అయిపోనివ్వకండి — ఈరోజు {low} తక్కువగా ఉన్నాయి.",
+    "லாபத்தில் {topMargin} முன்னிலை, {lowMargin} மிகக் குறைவு. மெதுவாக விற்கும் சரக்கில் {locked} சிக்கியுள்ளது. வேகமாக விற்பதை தீர விடாதீர்கள் — இன்று {low} குறைவாக உள்ளன.",
+    "লাভে {topMargin} এগিয়ে, {lowMargin} সবচেয়ে কম। ধীরে বিক্রি হওয়া মালে {locked} আটকে আছে। দ্রুত বিক্রি হওয়া জিনিস শেষ হতে দেবেন না — আজ {low}টি কম আছে।",
+    "नफ्यात {topMargin} पुढे आहे, {lowMargin} सर्वात कमी आहे. हळू विकणाऱ्या मालात {locked} अडकले आहे. जलद विकणारा माल संपून देऊ नका — आज {low} कमी आहेत.",
+    "On margin, {topMargin} leads and {lowMargin} is thinnest. The real locked money is slow stock: {locked}. Rotate it with a discount or bundle, and never let fast sellers run out — {low} items are low today."],
+  cashAdvice:["नकद की तंगी में पहले वसूली देखो: उधार {due} है, {over} देर का, सबसे बड़ा {top} का {topAmt}। आज नकद {cash} और UPI {upi} आया है। सामान का ऑर्डर {spent} का है, बजट {budget} — पहले सिर्फ़ तेज़ बिकने वाला मंगाओ, धीमा सामान बाद में।",
+    "నగదు తక్కువగా ఉంటే ముందు వసూలు చూడండి: అప్పు {due}, {over} ఆలస్యం, పెద్దది {top} {topAmt}. ఈరోజు నగదు {cash}, UPI {upi}. ఆర్డర్ {spent}, బడ్జెట్ {budget}.",
+    "பணம் குறைவாக இருந்தால் முதலில் வசூலைப் பார்க்கவும்: கடன் {due}, {over} தாமதம், பெரியது {top} {topAmt}. இன்று பணம் {cash}, UPI {upi}. ஆர்டர் {spent}, பட்ஜெட் {budget}.",
+    "নগদ কম হলে আগে আদায় দেখুন: ধার {due}, {over} দেরির, সবচেয়ে বড় {top}-এর {topAmt}। আজ নগদ {cash} ও UPI {upi} এসেছে। অর্ডার {spent}, বাজেট {budget}।",
+    "रोख कमी असेल तर आधी वसुली पहा: उधारी {due}, {over} उशिराची, सर्वात मोठी {top}ची {topAmt}. आज रोख {cash} आणि UPI {upi} आले आहे. ऑर्डर {spent}, बजेट {budget}.",
+    "If cash is tight, collect first: credit is {due}, {over} overdue, biggest is {top} at {topAmt}. Today cash {cash} and UPI {upi} came in. The stock order is {spent} within a {budget} budget — order fast sellers first."],
+  price:["{item} का दाम {price} है, खरीद {cost} पड़ती है, मुनाफ़ा करीब {margin}%। अभी स्टॉक {stock} है।",
+    "{item} ధర {price}, కొనుగోలు {cost}, లాభం సుమారు {margin}%. ఇప్పుడు స్టాక్ {stock}.",
+    "{item} விலை {price}, கொள்விலை {cost}, லாபம் சுமார் {margin}%. இப்போது இருப்பு {stock}.",
+    "{item}-এর দাম {price}, কেনা {cost}, লাভ প্রায় {margin}%। এখন মজুত {stock}।",
+    "{item}ची किंमत {price} आहे, खरेदी {cost} पडते, नफा सुमारे {margin}%. आत्ता साठा {stock} आहे.",
+    "{item} sells for {price}, costs {cost}, margin about {margin}%. Stock right now is {stock}."],
+  morning:["🌅 सुबह रिपोर्ट, भैया। कल बिक्री {yesterday} थी, आज अब तक {today} ({n} ऑर्डर), {waiting} ऑर्डर बाकी हैं। उधार {due} है, {over} देर का — पहले {top} ({topAmt}) से बात करो। कम स्टॉक {low} सामान: {lowItems}। एक्सपायरी नजर में {expiry} सामान है। आज का पहला काम: {action}।",
+    "🌅 ఉదయం నివేదిక. నిన్న అమ్మకాలు {yesterday}, ఈరోజు ఇప్పటివరకు {today} ({n} ఆర్డర్లు), {waiting} ఆర్డర్లు బాకీ. అప్పు {due}, {over} ఆలస్యం — ముందు {top} ({topAmt})తో మాట్లాడండి. తక్కువ స్టాక్ {low}: {lowItems}. గడువు గమనికలో {expiry}. మొదటి పని: {action}.",
+    "🌅 காலை அறிக்கை. நேற்று விற்பனை {yesterday}, இன்று இதுவரை {today} ({n} ஆர்டர்கள்), {waiting} ஆர்டர்கள் பாக்கி. கடன் {due}, {over} தாமதம் — முதலில் {top} ({topAmt})இடம் பேசவும். குறைந்த இருப்பு {low}: {lowItems}. காலாவதி கண்காணிப்பில் {expiry}. முதல் வேலை: {action}.",
+    "🌅 সকালের রিপোর্ট। কাল বিক্রি {yesterday}, আজ এখন পর্যন্ত {today} ({n} অর্ডার), {waiting} অর্ডার বাকি। ধার {due}, {over} দেরির — আগে {top} ({topAmt})-এর সঙ্গে কথা বলুন। কম মজুত {low}: {lowItems}। মেয়াদ নজরে {expiry}। প্রথম কাজ: {action}।",
+    "🌅 सकाळचा अहवाल. काल विक्री {yesterday} होती, आज आतापर्यंत {today} ({n} ऑर्डर), {waiting} ऑर्डर बाकी आहेत. उधारी {due}, {over} उशिराची — आधी {top}शी ({topAmt}) बोला. कमी साठा {low}: {lowItems}. मुदत नजरमध्ये {expiry}. पहिले काम: {action}.",
+    "🌅 Morning report, bhaiya. Yesterday's sales were {yesterday}, today so far {today} ({n} orders), {waiting} orders waiting. Credit is {due}, {over} overdue — talk to {top} ({topAmt}) first. Low stock: {low} items: {lowItems}. Expiry watch: {expiry} items. First job today: {action}."],
+  morningAction:["{item} मंगाना, सिर्फ़ {stock} बचा है","{item} తెప్పించడం, కేవలం {stock} మిగిలింది","{item} வாங்குவது, வெறும் {stock} மீதம்","{item} আনা, মাত্র {stock} বাকি","{item} मागवणे, फक्त {stock} उरले आहे","order {item}, only {stock} left"],
+  expiry:["⏳ एक्सपायरी नजर: {list}। {advice}",
+    "⏳ గడువు గమనిక: {list}. {advice}","⏳ காலாவதி கண்காணிப்பு: {list}. {advice}",
+    "⏳ মেয়াদ নজর: {list}। {advice}","⏳ मुदत नजर: {list}. {advice}",
+    "⏳ Expiry watch: {list}. {advice}"],
+  expiryAdvice:["धीरे बिकने वाले पर छूट या बंडल दो, ताज़ा सामान पहले बेचो — खराब होने से पहले पैसा घुमाओ।","నెమ్మదిగా అమ్ముడయ్యే దానిపై తగ్గింపు ఇవ్వండి, తాజా సరుకు ముందు అమ్మండి.","மெதுவாக விற்பதற்கு தள்ளுபடி கொடுக்கவும், புதிய பொருட்களை முதலில் விற்கவும்.","ধীরে বিক্রি হওয়ায় ছাড় দিন, টাটকা জিনিস আগে বিক্রি করুন।","हळू विकणाऱ्यावर सूट द्या, ताजा माल आधी विका.","Discount or bundle the slow items and sell perishables first — rotate the money before anything spoils."],
+  expiryNone:["⏳ एक्सपायरी नजर साफ़ है — अभी कोई सामान खराब होने के खतरे में नहीं है।","⏳ గడువు గమనిక శుభ్రంగా ఉంది — ఇప్పుడు ఏదీ చెడిపోయే ప్రమాదంలో లేదు.","⏳ காலாவதி கண்காணிப்பு சுத்தமாக உள்ளது — இப்போது எதுவும் கெடும் அபாயத்தில் இல்லை.","⏳ মেয়াদ নজর পরিষ্কার — এখন কিছুই নষ্ট হওয়ার ঝুঁকিতে নেই।","⏳ मुदत नजर साफ आहे — आत्ता काहीही खराब होण्याच्या धोक्यात नाही.","⏳ Expiry watch is clear — nothing is at risk of spoiling right now."],
+  whatsapp:["सप्लायर के लिए सूची तैयार है — कुल {spent}, बजट {budget} के अंदर। नीचे कॉपी करके WhatsApp पर भेज दीजिए, भेजना आपके हाथ में है, मैं अपने-आप नहीं भेजता।\n{text}",
+    "సరఫరాదారు కోసం జాబితా సిద్ధం — మొత్తం {spent}, బడ్జెట్ {budget} లోపల. కాపీ చేసి WhatsApp లో పంపండి, పంపడం మీ చేతిలోనే.\n{text}",
+    "விநியோகஸ்தருக்கான பட்டியல் தயார் — மொத்தம் {spent}, பட்ஜெட் {budget} க்குள். நகலெடுத்து WhatsApp இல் அனுப்பவும், அனுப்புவது உங்கள் கையில்.\n{text}",
+    "সরবরাহকারীর জন্য তালিকা তৈরি — মোট {spent}, বাজেট {budget}-এর মধ্যে। কপি করে WhatsApp-এ পাঠান, পাঠানো আপনার হাতে।\n{text}",
+    "पुरवठादारासाठी यादी तयार आहे — एकूण {spent}, बजेट {budget} च्या आत. कॉपी करून WhatsApp वर पाठवा, पाठवणे तुमच्या हातात आहे.\n{text}",
+    "Supplier list is ready — total {spent}, within the {budget} budget. Copy it and send on WhatsApp; sending stays in your hands, I never auto-send.\n{text}"],
+  greeting2:["नमस्ते भैया! मैं ठीक हूँ, दुकान भी चल रही है — आज बिक्री {sales}, {low} सामान कम है। बोलिए, क्या काम करूँ: उधार लिखूँ, बिक्री जोड़ूँ, या सुबह रिपोर्ट दूँ?",
+    "నమస్కారం! నేను బాగున్నాను, దుకాణం నడుస్తోంది — ఈరోజు అమ్మకాలు {sales}, {low} సరుకు తక్కువ. చెప్పండి, ఏం చేయాలి?",
+    "வணக்கம்! நான் நன்றாக இருக்கிறேன், கடையும் நடக்கிறது — இன்றைய விற்பனை {sales}, {low} பொருட்கள் குறைவு. சொல்லுங்கள், என்ன செய்ய வேண்டும்?",
+    "নমস্কার! আমি ভালো আছি, দোকানও চলছে — আজ বিক্রি {sales}, {low} জিনিস কম আছে। বলুন, কী করব?",
+    "नमस्कार! मी ठीक आहे, दुकानही चालू आहे — आज विक्री {sales}, {low} माल कमी आहे. सांगा, काय करू?",
+    "Hello bhaiya! I am well and the shop is running — today's sales {sales}, {low} items low. Tell me what to do: write credit, add a sale, or give the morning report?"],
+  who:["मैं KiranaMitra हूँ, आपकी दुकान का साथी। मैं उधार, भुगतान, बिक्री, स्टॉक और ऑर्डर संभालता हूँ, और दुकान के हिसाब से सलाह भी देता हूँ — जैसे 'Diwali pe kya stock karu' पूछकर देखिए।",
+    "నేను KiranaMitra, మీ దుకాణం సహాయకుడిని. అప్పు, చెల్లింపు, అమ్మకాలు, స్టాక్, ఆర్డర్లు చూస్తాను, దుకాణం లెక్కలతో సలహా కూడా ఇస్తాను.",
+    "நான் KiranaMitra, உங்கள் கடை உதவியாளன். கடன், பணம், விற்பனை, இருப்பு, ஆர்டர்களைப் பார்க்கிறேன், கடை கணக்குகளுடன் ஆலோசனையும் தருகிறேன்.",
+    "আমি KiranaMitra, আপনার দোকানের সঙ্গী। ধার, পরিশোধ, বিক্রি, মজুত ও অর্ডার সামলাই, দোকানের হিসাব থেকে পরামর্শও দিই।",
+    "मी KiranaMitra आहे, तुमच्या दुकानाचा साथी. उधारी, पैसे, विक्री, साठा आणि ऑर्डर सांभाळतो, दुकानाच्या हिशेबावरून सल्लाही देतो.",
+    "I am KiranaMitra, your shop helper. I handle credit, payments, sales, stock and orders, and I give advice from your shop numbers — try asking 'what should I stock for Diwali'."],
+  llmHonest:["सच कहूँ तो मैं दुकान के हिसाब पर चलने वाला साथी हूँ — उधार, बिक्री, स्टॉक के काम मैं यहीं, बिना इंटरनेट के, पक्के नियमों से करता हूँ। आम बातचीत के लिए ऑनलाइन मदद तभी जुड़ती है जब दुकान मालिक ने सर्वर पर कुंजी लगाई हो; इस ऐप में कोई कुंजी नहीं है।",
+    "నిజం చెప్పాలంటే నేను దుకాణం లెక్కలపై నడిచే సహాయకుడిని — అప్పు, అమ్మకాలు, స్టాక్ పనులు ఇక్కడే, ఇంటర్నెట్ లేకుండా, ఖచ్చిత నియమాలతో చేస్తాను. సాధారణ మాటల కోసం ఆన్‌లైన్ సహాయం సర్వర్‌లో కీ పెడితేనే కలుస్తుంది; ఈ యాప్‌లో కీ లేదు.",
+    "உண்மையாகச் சொன்னால் நான் கடை கணக்குகளில் இயங்கும் உதவியாளன் — கடன், விற்பனை, இருப்பு வேலைகளை இங்கேயே, இணையம் இல்லாமல், உறுதியான விதிகளால் செய்கிறேன். பொது உரையாடலுக்கு ஆன்லைன் உதவி சர்வரில் சாவி வைத்தால் மட்டுமே இணையும்; இந்த ஆப் இல் சாவி இல்லை.",
+    "সত্যি বলতে আমি দোকানের হিসাবের ওপর চলা সঙ্গী — ধার, বিক্রি, মজুতের কাজ এখানেই, ইন্টারনেট ছাড়া, পাকা নিয়মে করি। সাধারণ কথার জন্য অনলাইন সাহায্য তখনই জুড়বে যখন সার্ভারে চাবি দেওয়া হবে; এই অ্যাপে কোনো চাবি নেই।",
+    "खरे सांगायचे तर मी दुकानाच्या हिशेबावर चालणारा साथी आहे — उधारी, विक्री, साठ्याची कामे इथेच, इंटरनेटशिवाय, पक्क्या नियमांनी करतो. सामान्य गप्पांसाठी ऑनलाइन मदत सर्व्हरवर किल्ली लावली तरच जुळते; या अ‍ॅपमध्ये किल्ली नाही.",
+    "Honestly, I run on your shop numbers — credit, sales and stock work happens right here, offline, by fixed rules. Online help for general chat connects only if the owner sets a key on the server; there is no key inside this app."],
+  joke:["एक ग्राहक बोला: भैया, उधार कल दूँगा। दुकानदार बोला: ठीक है, कल आना — कल भी यही कहना! 😄",
+    "ఒక వినియోగదారు: అప్పు రేపు ఇస్తాను. దుకాణదారు: సరే, రేపు రండి — రేపు కూడా ఇదే చెప్పండి! 😄",
+    "ஒரு வாடிக்கையாளர்: கடனை நாளை தருகிறேன். கடைக்காரர்: சரி, நாளை வாருங்கள் — நாளையும் இதையே சொல்லுங்கள்! 😄",
+    "এক ক্রেতা: ধার কাল দেব। দোকানদার: ঠিক আছে, কাল আসুন — কালও এটাই বলবেন! 😄",
+    "एक ग्राहक: उधारी उद्या देतो. दुकानदार: ठीक आहे, उद्या या — उद्याही हेच म्हणा! 😄",
+    "A customer said: I will pay the credit tomorrow. The shopkeeper said: fine, come tomorrow — and say the same tomorrow! 😄"],
+  joke2:["चाय ने बिस्कुट से कहा: तुम डूबते क्यों हो? बिस्कुट बोला: तुम्हारी मोहब्बत में! 😄 अब काम की बात — आज बिक्री {sales} है।",
+    "టీ బిస్కెట్‌తో: నువ్వు ఎందుకు మునుగుతావు? బిస్కెట్: నీ ప్రేమలో! 😄 ఇప్పుడు పని — ఈరోజు అమ్మకాలు {sales}.",
+    "தேநீர் பிஸ்கட்டிடம்: நீ ஏன் மூழ்குகிறாய்? பிஸ்கட்: உன் காதலில்! 😄 இன்றைய விற்பனை {sales}.",
+    "চা বিস্কুটকে: তুমি ডোবো কেন? বিস্কুট: তোমার ভালোবাসায়! 😄 আজ বিক্রি {sales}।",
+    "चहा बिस्किटाला: तू बुडतोस का? बिस्कीट: तुझ्या प्रेमात! 😄 आज विक्री {sales} आहे.",
+    "Tea asked the biscuit: why do you sink? Biscuit: in your love! 😄 Now work — today's sales are {sales}."],
+  date:["आज {date} है, भैया। दुकान की तारीख़ यही चल रही है।","ఈరోజు {date}. దుకాణం తేదీ ఇదే నడుస్తోంది.","இன்று {date}. கடைத் தேதி இதுவே.","আজ {date}। দোকানের তারিখ এটাই চলছে।","आज {date} आहे. दुकानाची तारीख हीच चालू आहे.","Today is {date}, bhaiya — that is the shop date running."],
+  time:["अभी समय करीब {time} है। दुकान की तारीख़ {date} चल रही है।","ఇప్పుడు సమయం సుమారు {time}. దుకాణం తేదీ {date}.","இப்போது நேரம் சுமார் {time}. கடைத் தேதி {date}.","এখন সময় প্রায় {time}। দোকানের তারিখ {date} চলছে।","आत्ता वेळ सुमारे {time} आहे. दुकानाची तारीख {date} चालू आहे.","It is about {time} now. The shop date running is {date}."],
+  weather:["मौसम की लाइव जानकारी मेरे पास नहीं है, भैया — झूठ नहीं बोलूँगा। इस मौसम में दुकान के लिए {tip} अभी चाय {chai} और चीनी {sugar} है।",
+    "వాతావరణ లైవ్ సమాచారం నా దగ్గర లేదు. ఈ కాలంలో దుకాణానికి {tip} ఇప్పుడు టీ {chai}, చక్కెర {sugar} ఉంది.",
+    "வானிலை நேரடித் தகவல் என்னிடம் இல்லை. இந்தப் பருவத்தில் கடைக்கு {tip} இப்போது தேநீர் {chai}, சர்க்கரை {sugar} உள்ளது.",
+    "আবহাওয়ার লাইভ তথ্য আমার কাছে নেই। এই মৌসুমে দোকানের জন্য {tip} এখন চা {chai} ও চিনি {sugar} আছে।",
+    "हवामानाची थेट माहिती माझ्याकडे नाही. या हंगामात दुकानासाठी {tip} आत्ता चहा {chai} आणि साखर {sugar} आहे.",
+    "I do not have live weather, bhaiya — I will not make it up. For this season, {tip} Right now tea is {chai} and sugar is {sugar}."],
+  weatherTipWinter:["सर्दी में चाय-चीनी ज़्यादा चलती है।","చలిలో టీ-చక్కెర ఎక్కువ అమ్ముడవుతుంది.","குளிரில் தேநீர்-சர்க்கரை அதிகம் விற்கும்.","শীতে চা-চিনি বেশি চলে।","हिवाळ्यात चहा-साखर जास्त चालते.","in winter, tea and sugar move faster."],
+  weatherTipSummer:["गर्मी में चीनी और दूध ज़्यादा चलता है।","వేసవిలో చక్కెర, పాలు ఎక్కువ అమ్ముడవుతుంది.","கோடையில் சர்க்கரை, பால் அதிகம் விற்கும்.","গরমে চিনি ও দুধ বেশি চলে।","उन्हाळ्यात साखर आणि दूध जास्त चालते.","in summer, sugar and milk move faster."],
+  weatherTipMonsoon:["बरसात में चाय-बिस्कुट ज़्यादा चलता है।","వర్షంలో టీ-బిస్కెట్ ఎక్కువ అమ్ముడవుతుంది.","மழையில் தேநீர்-பிஸ்கட் அதிகம் விற்கும்.","বর্ষায় চা-বিস্কুট বেশি চলে।","पावसात चहा-बिस्कीट जास्त चालते.","in the rains, tea and biscuits move faster."],
+  unknownGeneral:["यह बात मेरी दुकान वाली समझ से बाहर है, भैया — मैं अंदाज़ा नहीं लगाऊँगा। दुकान का काम बोलिए तो तुरंत कर दूँ: जैसे 'Sonu ko 150 udhaar likho', 'Diwali pe kya stock karu', या 'subah report'.",
+    "ఈ విషయం నా దుకాణం అవగాహనకు వెలుపల — ఊహించను. దుకాణం పని చెప్పండి, వెంటనే చేస్తాను: 'Sonu ko 150 udhaar likho', 'Diwali pe kya stock karu', 'subah report'.",
+    "இது என் கடைப் புரிதலுக்கு வெளியே — ஊகிக்க மாட்டேன். கடை வேலை சொல்லுங்கள், உடனே செய்கிறேன்: 'Sonu ko 150 udhaar likho', 'Diwali pe kya stock karu', 'subah report'.",
+    "এই কথা আমার দোকানের বোঝার বাইরে — আন্দাজ করব না। দোকানের কাজ বলুন, সঙ্গে সঙ্গে করব: 'Sonu ko 150 udhaar likho', 'Diwali pe kya stock karu', 'subah report'।",
+    "ही गोष्ट माझ्या दुकानाच्या समजुतीबाहेर आहे — अंदाज लावणार नाही. दुकानाचे काम सांगा, लगेच करतो: 'Sonu ko 150 udhaar likho', 'Diwali pe kya stock karu', 'subah report'.",
+    "That is outside my shop understanding, bhaiya — I will not guess. Give me shop work and I will do it at once: try 'Sonu ko 150 udhaar likho', 'what should I stock for Diwali', or 'morning report'."],
+  unknownItem:["{item} का स्टॉक {stock} है और दाम {price} है। अगर कुछ और करना है तो बोलिए: '{item} kitna bacha hai' या '{item} 5 jodo'।",
+    "{item} స్టాక్ {stock}, ధర {price}. ఇంకేదైనా కావాలంటే చెప్పండి.","{item} இருப்பு {stock}, விலை {price}. வேறு ஏதாவது வேண்டுமானால் சொல்லுங்கள்.",
+    "{item}-এর মজুত {stock}, দাম {price}। আর কিছু লাগলে বলুন।","{item}चा साठा {stock} आहे, किंमत {price} आहे. आणखी काही हवे असल्यास सांगा.",
+    "{item} stock is {stock} and the price is {price}. Tell me if you want anything else done with it."],
+  moreSales:["और एक बात: {waiting} ऑर्डर बाकी हैं, उन्हें पहले पूरा करो — तैयार ऑर्डर ही सबसे तेज़ बिक्री है। फिर उधार वसूली पर ध्यान दो, {due} बाकी है।",
+    "మరో విషయం: {waiting} ఆర్డర్లు బాకీ ఉన్నాయి, ముందు వాటిని పూర్తి చేయండి. తర్వాత అప్పు వసూలుపై దృష్టి పెట్టండి, {due} బాకీ ఉంది.",
+    "மற்றொரு விஷயம்: {waiting} ஆர்டர்கள் பாக்கி உள்ளன, முதலில் அவற்றை முடிக்கவும். பிறகு கடன் வசூலில் கவனம் செலுத்தவும், {due} பாக்கி உள்ளது.",
+    "আরেকটি কথা: {waiting} অর্ডার বাকি আছে, আগে সেগুলো শেষ করুন। তারপর ধার আদায়ে মন দিন, {due} বাকি আছে।",
+    "आणखी एक गोष्ट: {waiting} ऑर्डर बाकी आहेत, आधी त्या पूर्ण करा. मग उधारी वसुलीवर लक्ष द्या, {due} बाकी आहे.",
+    "One more thing: {waiting} orders are waiting — finish those first, ready orders are the fastest sales. Then focus on collecting credit, {due} is due."],
+  moreGeneric:["और सुनो भैया: आज {low} सामान कम है और उधार {due} बाकी है। बोलो तो सुबह रिपोर्ट खोल दूँ, या Diwali की तैयारी बता दूँ?",
+    "మరో విషయం: ఈరోజు {low} సరుకు తక్కువ, అప్పు {due} బాకీ. ఉదయం నివేదిక తెరవనా, లేక దీపావళి తయారీ చెప్పనా?",
+    "மற்றொரு விஷயம்: இன்று {low} பொருட்கள் குறைவு, கடன் {due} பாக்கி. காலை அறிக்கை திறக்கவா, அல்லது தீபாவளி தயாரிப்பு சொல்லவா?",
+    "আর শুনুন: আজ {low} জিনিস কম আছে, ধার {due} বাকি। সকালের রিপোর্ট খুলব, নাকি দীপাবলির প্রস্তুতি বলব?",
+    "आणखी ऐका: आज {low} माल कमी आहे आणि उधारी {due} बाकी आहे. सकाळचा अहवाल उघडू, की दिवाळीची तयारी सांगू?",
+    "One more thing, bhaiya: {low} items are low today and {due} credit is due. Shall I open the morning report, or tell you the Diwali preparation?"] };
+  const fb = (k, v) => { let s = __BRAIN[k][i];
+    for (const x in (v || {})) s = s.replaceAll("{" + x + "}", v[x]); return s; };
+  const ctx = () => __S._context || {};
+  const brainR = (intent, reply, data) => { __S._pending = null;
+    return R(intent, reply, { brain: "local", llm: false, ...(data || {}) }); };
+  const skuName = sku => { const it = __S.inventory.find(x => x.sku === sku);
+    return it ? __locSku(sku, it.name, lg) : sku; };
+  const festReply = key => {
+    const f = __festivalForecast(key), b = briefNow();
+    const items = f.items.map(x => skuName(x.sku)).join(", ");
+    const stock = f.items.map(x => skuName(x.sku) + " " + x.stock).join(", ");
+    const suggest = f.short.length
+      ? f.short.map(x => skuName(x.sku) + " " + x.suggest_qty).join(", ")
+      : fb("festEnough", { items }).replace(/^; /, "");
+    const enough = f.short.length && f.enough.length
+      ? fb("festEnough", { items: f.enough.map(x => skuName(x.sku)).join(", ") }) : "";
+    let reply = fb("festival", { fest: __BRAIN.festName[key][i], items, stock,
+      horizon: 7, suggest, enough, sales: inr(b.sales.today) });
+    if (f.items.some(x => x.perishable)) reply += fb("festPerish");
+    return brainR("festival_forecast", reply,
+      { festival: key, multiplier: f.multiplier, forecast: f.items });
+  };
+  const morningReply = () => {
+    const m = __morningReport(budget, lg);
+    const first = m.low_items[0];
+    const action = first ? fb("morningAction",
+      { item: skuName(first.sku), stock: first.stock }) : fb("expiryNone");
+    return brainR("morning_report", fb("morning", {
+      yesterday: inr(m.yesterday_sales), today: inr(m.today_sales),
+      n: m.orders_today, waiting: m.waiting_orders, due: inr(m.open_credit),
+      over: inr(m.overdue), top: m.top_customer ? name(m.top_customer.name) : "—",
+      topAmt: inr(m.top_customer ? m.top_customer.total : 0), low: m.low_count,
+      lowItems: m.low_items.map(x => skuName(x.sku) + " " + x.stock).join(", "),
+      expiry: m.expiry_count, action }), { report: m });
+  };
+  const expiryReply = () => {
+    const w = __expiryWatch();
+    if (!w.length) return brainR("expiry_watch", fb("expiryNone"), { watch: [] });
+    const list = w.map(x => skuName(x.sku) + " " + x.stock +
+      (x.surplus ? " (+" + x.surplus + ")" : "")).join(", ");
+    return brainR("expiry_watch",
+      fb("expiry", { list, advice: fb("expiryAdvice") }), { watch: w });
+  };
+  const whatsappReply = () => {
+    const w = __reorderWhatsApp(budget, lg);
+    if (!w.text) return brainR("reorder_whatsapp", fill("reorderNone"), { copy_text: "" });
+    return brainR("reorder_whatsapp",
+      fb("whatsapp", { spent: inr(w.spent), budget: inr(w.budget), text: w.text }),
+      { copy_text: w.text, whatsapp_url: w.whatsapp_url, spent: w.spent });
+  };
+  const adviceReply = kind => {
+    const b = briefNow(), stock = __stockReport(__FEST);
+    const low = stock.filter(x => x.status.startsWith("reorder"));
+    const slow = stock.filter(x => x.dead_value > 0);
+    const locked = inr(slow.reduce((a, x) => a + x.dead_value, 0));
+    const groups = b.credit_customers || [], top = groups[0];
+    if (kind === "sales") return brainR("advice_sales", fb("salesUp", {
+      sales: inr(b.sales.today), pct: Math.abs(b.sales.change_pct),
+      dir: fb(b.sales.change_pct < 0 ? "down" : "up"), n: b.sales.orders_today,
+      low: low.length, slow: slow.map(x => skuName(x.sku)).join(", ") || "—",
+      locked, due: inr(b.kpis.open_credit) }), { topic_detail: "sales" });
+    if (kind === "credit") return brainR("advice_credit", fb("creditAdvice", {
+      due: inr(b.kpis.open_credit), over: inr(b.kpis.overdue),
+      top: top ? name(top.customer) : "—", topAmt: inr(top ? top.total : 0),
+      topFirst: top ? name(top.customer).split(" ")[0] : "" }),
+      { customer: top ? top.customer : null });
+    if (kind === "best") {
+      const byUnits = [...__S.inventory].sort((a, c) => c.daily_sale - a.daily_sale);
+      const byRev = [...__S.inventory].sort((a, c) => c.daily_sale * c.price - a.daily_sale * a.price);
+      return brainR("advice_best_seller", fb("bestSeller", {
+        topUnits: byUnits.slice(0, 3).map(x => skuName(x.sku) + " " + x.daily_sale).join(", "),
+        topRev: byRev.slice(0, 3).map(x => skuName(x.sku)).join(", "),
+        slow: slow.map(x => skuName(x.sku)).join(", ") || "—", locked }), {});
+    }
+    if (kind === "order") {
+      const now = low.filter(x => x.status === "reorder-now");
+      const first = (now[0] || low[0]);
+      return brainR("advice_order_when", fb("orderWhen", {
+        now: first ? skuName(first.sku) + " " + first.stock : "—",
+        cover: first ? first.cover_days : 0, budget: inr(budget),
+        spent: inr(b.reorder.spent) }), {});
+    }
+    if (kind === "profit") {
+      const byMargin = [...stock].sort((a, c) => c.margin_pct - a.margin_pct);
+      return brainR("advice_profit", fb("profit", {
+        topMargin: byMargin.slice(0, 3).map(x => skuName(x.sku) + " " + x.margin_pct + "%").join(", "),
+        lowMargin: skuName(byMargin[byMargin.length - 1].sku) + " " +
+          byMargin[byMargin.length - 1].margin_pct + "%",
+        locked, low: low.length }), {});
+    }
+    return brainR("advice_cash", fb("cashAdvice", {
+      due: inr(b.kpis.open_credit), over: inr(b.kpis.overdue),
+      top: top ? name(top.customer) : "—", topAmt: inr(top ? top.total : 0),
+      cash: inr(b.sales.cash), upi: inr(b.sales.upi),
+      spent: inr(b.reorder.spent), budget: inr(budget) }), {});
+  };
+  const brainEarly = () => {
+    const adviceMark = /kaise|kya karu|kya karun|kab karu|zyada hogi|bikega|stock karu|mangau|क्या करूँ|कैसे|कब/.test(low);
+    const amt0 = __amountOf(t);
+    if (amt0 && !adviceMark &&
+        /likho|likh do|jodo|add|diya|diye|liya|paid|payment|order karo|badhao|kam karo|लिखो|जोड़ो|दिया|लिया/.test(low))
+      return null; /* executable command wins */
+    if (/subah.*report|morning report|aaj ka plan|din ki shuruaat|सुबह.*रिपोर्ट|सकाळचा अहवाल/.test(low))
+      return morningReply();
+    if (/expiry|expire|kharab hone|sadne|एक्सपायरी|मुदत|காலாவதி|మেয়াদ|గడువు/.test(low))
+      return expiryReply();
+    if (/whatsapp|supplier ko message|order list.*copy|reorder.*copy|supplier.*list/.test(low))
+      return whatsappReply();
+    const festKey = /diwali|deepawali|दिवाली|దీపావళి|தீபாவளி|দীপাবলি|दिवाळी/.test(low) ? "diwali"
+      : /holi|होली|హోళీ|ஹோலி|হোলি|होळी/.test(low) ? "holi"
+      : /\beid\b|ईद|ఈద్|ஈத்|ঈদ/.test(low) ? "eid"
+      : /rakhi|rakshabandhan|राखी|రాఖీ|ராக்கி|রাখি/.test(low) ? "rakhi"
+      : /new year|naya saal|नया साल|కొత్త సంవత్సరం|புத்தாண்டு|নতুন বছর|नवीन वर्ष/.test(low) ? "new_year"
+      : /monsoon|barsaat|barish|बरसात|बारिश|వర్ష|மழை|বর্ষা|पावस/.test(low) ? "monsoon"
+      : /garmi|summer|गर्मी|వేసవి|கோடை|গরম|उन्हाळ/.test(low) ? "summer"
+      : /sardi|winter|सर्दी|చలి|குளிர்|শীত|हिवाळ/.test(low) ? "winter"
+      : /festival|tyohar|त्योहार|పండుగ|பண்டிகை|উৎসব|सण/.test(low)
+        ? (__festival().key === "new_year" ? "new_year" : "generic") : null;
+    if (festKey && (adviceMark || /bikri|stock|mangau|bikega|tip|forecast|taiyaari|kya|बिक्री|स्टॉक|क्या/.test(low) ||
+        low.split(/\s+/).filter(Boolean).length <= 4))
+      return festReply(festKey);
+    if (/tum kaun ho|who are you|tera naam|आप कौन|तुम्ही कोण/.test(low)) {
+      const b = briefNow();
+      return brainR("who", fb("who"), {}); }
+    if (/llm|chatgpt|\bai\b.*ho|model ho|एआई हो/.test(low))
+      return brainR("llm_honest", fb("llmHonest"), {});
+    if (/joke|mazak|मज़ाक|मजाक|జోక్|ஜோக்|জোক/.test(low)) {
+      const n = (ctx().joke || 0) + 1;
+      __S._context = { ...ctx(), joke: n };
+      return brainR("joke", fb(n % 2 ? "joke" : "joke2",
+        { sales: inr(briefNow().sales.today) }), {}); }
+    if (/date kya|aaj ki date|what.*date|तारीख़|तारीख|తేదీ|தேதி|তারিখ/.test(low)) {
+      const d = __today();
+      let ds; try { ds = d.toLocaleDateString(lg + "-IN",
+        { day: "numeric", month: "long", year: "numeric" }); }
+      catch (e) { ds = __iso(d); }
+      return brainR("date", fb("date", { date: ds }), {}); }
+    if (/time kya|samay kya|what.*time|समय क्या|वेळ काय|సమయం|நேரம்|সময়/.test(low)) {
+      const d = __today(); let ds, ts;
+      try { ds = d.toLocaleDateString(lg + "-IN", { day: "numeric", month: "long", year: "numeric" });
+        ts = new Date().toLocaleTimeString(lg + "-IN", { hour: "numeric", minute: "2-digit" }); }
+      catch (e) { ds = __iso(d); ts = ""; }
+      return brainR("time", fb("time", { time: ts, date: ds }), {}); }
+    if (/weather|mausam|मौसम|हवामान|వాతావరణం|வானிலை|আবহাওয়া/.test(low)) {
+      const m = __today().getMonth();
+      const tip = fb(m >= 10 || m <= 1 ? "weatherTipWinter"
+        : m >= 5 && m <= 8 ? "weatherTipMonsoon" : "weatherTipSummer");
+      const chai = __S.inventory.find(x => x.sku === "chai");
+      const sugar = __S.inventory.find(x => x.sku === "sugar");
+      return brainR("weather", fb("weather",
+        { tip, chai: chai ? chai.stock : 0, sugar: sugar ? sugar.stock : 0 }), {}); }
+    const prod0 = __productOf(t);
+    if (prod0 && /daam|price|rate|kimat|keemat|दाम|किंमत|ధర|விலை|দাম/.test(low) && !amt0) {
+      const margin = Math.round((prod0.price - prod0.cost) / prod0.price * 100);
+      return brainR("price_query", fb("price", { item: skuName(prod0.sku),
+        price: inr(prod0.price), cost: inr(prod0.cost), margin, stock: prod0.stock }),
+        { sku: prod0.sku }); }
+    if (/(bikri|sales|sale).*(badha|badhau|badhe|increase|kam hai|down|gir)|bikri.*kaise|grahak.*(nahi|kam)|customer.*(kam|nahi)|बिक्री.*बढ़ा|ग्राहक.*नहीं/.test(low))
+      return adviceReply("sales");
+    if (/(udhaar|udhar|credit).*(zyada|bahut|kam kar|kya karu|vasool)|vasooli|उधार.*ज़्यादा|उधार.*ज्यादा/.test(low))
+      return adviceReply("credit");
+    if (/kaunsa.*(saaman|saman|item).*(bikta|chalta)|sabse zyada.*bik|best seller|top selling|kya bikta hai|कौनसा.*बिकता/.test(low))
+      return adviceReply("best");
+    if (/order kab|kab order|mangau kab|kab mangau|stock kab|reorder kab|supplier.*(late|der)|ऑर्डर कब/.test(low))
+      return adviceReply("order");
+    if (/munafa|profit|margin|kamai.*badha|मुनाफ़ा|मुनाफा|नफा/.test(low))
+      return adviceReply("profit");
+    if (/cash kam|paise kam|paisa kam|cashflow|cash flow|नकद कम/.test(low))
+      return adviceReply("cash");
+    if (/kya stock karu|stock.*kya karu|kya mangau|saaman.*mangau|क्या स्टॉक करूँ/.test(low))
+      return adviceReply("order");
+    /* follow-ups from context */
+    const c = ctx();
+    if (c.customer && /(uska|uski|iska|iski|unka|उसका|उसकी)/.test(low) &&
+        /(kitna|udhaar|udhar|balance|baki|baaki|कितना|उधार)/.test(low)) {
+      const cust = __S.customers.find(x => x.name === c.customer);
+      __S._pending = null;
+      return balanceReply(cust || null, c.customer); }
+    if (c.customer && /(usko|usey|use|उसे|उसको)/.test(low) &&
+        /reminder|yaad dila|message|संदेश/.test(low)) {
+      const cust = __S.customers.find(x => x.name === c.customer);
+      __S._pending = null;
+      return reminderReply(cust || null, c.customer); }
+    if (c.festival && /(kitna stock|kitna mangau|toh kitna|to kitna|कितना स्टॉक|कितना मंगाऊँ)/.test(low))
+      return festReply(c.festival);
+    if (/^(aur batao|batao aur|phir kya|toh kya karu|to kya karu|kya karu ab|aur kya|more|continue|और बताओ|फिर क्या)[.!? ]*$/.test(low.trim())) {
+      const b = briefNow();
+      if (c.topic === "advice_sales" || c.topic === "advice_best_seller")
+        return brainR("follow_more", fb("moreSales", {
+          waiting: b.orders.filter(o => o.status === "pending" || o.status === "packing").length,
+          due: inr(b.kpis.open_credit) }), {});
+      if (c.topic === "advice_credit") return adviceReply("credit");
+      if (c.topic && c.topic.startsWith("festival")) return whatsappReply();
+      if (c.topic === "morning_report") return expiryReply();
+      return brainR("follow_more", fb("moreGeneric", {
+        low: b.stock.filter(x => x.status.startsWith("reorder")).length,
+        due: inr(b.kpis.open_credit) }), {}); }
+    if (/kaise ho|how are you|कैसे हो|कसे आहात|ఎలా ఉన్నారు|எப்படி இருக்கிறீர்கள்|কেমন আছেন/.test(low)) {
+      const b = briefNow();
+      return brainR("greeting", fb("greeting2", { sales: inr(b.sales.today),
+        low: b.stock.filter(x => x.status.startsWith("reorder")).length }), {}); }
+    return null;
+  };
+  const brainUnknown = () => {
+    const prod = __productOf(t);
+    if (prod) return brainR("unknown", fb("unknownItem", { item: skuName(prod.sku),
+      stock: prod.stock, price: inr(prod.price) }),
+      { sku: prod.sku, llm_eligible: false });
+    return brainR("unknown", fb("unknownGeneral"), { llm_eligible: true });
+  };
+
   /* ---- stop / cancel / undo / greeting / thanks ---- */
   if (/^(stop|bas|band karo|chup|रुको|बस|बंद करो|रोकिए|थांबा|ఆపండి|நிறுத்து|থামো)[.! ]*$/.test(low)) {
     __S._pending = null;
@@ -1763,12 +2251,17 @@ function __command(text, lg, budget) {
     __log("Last voice action undone.", "log_undo", {});
     return R("undo", fill("undoDone"), { undone: true });
   }
-  if (/^(hello|hi|hey|namaste|namaskar|नमस्ते|नमस्कार|నమస్కారం|வணக்கம்|নমস্কার|how are you|kaise ho|कैसे हो)[.!? ]*$/.test(low))
-    return R("greeting", fill("greeting"), {});
+  if (/^(hello|hi|hey|namaste|namaskar|नमस्ते|नमस्कार|నమస్కారం|வணக்கம்|নমস্কার|good morning|good evening|suprabhat|शुभ प्रभात)[.!? ]*$/.test(low)) {
+    const b = briefNow();
+    return brainR("greeting", fb("greeting2", { sales: inr(b.sales.today),
+      low: b.stock.filter(x => x.status.startsWith("reorder")).length }), {}); }
   if (/thank|dhanyavaad|dhanyavad|shukriya|धन्यवाद|शुक्रिया|धन्यवाद|ధన్యవాదాలు|நன்றி|ধন্যবাদ/.test(low))
     return R("thanks", fill("thanks"), {});
   if (/what can you do|kya kar sakte|help|madad|क्या कर सकते|मदद|काय करू शकता|ఏమి చేయగలవు|என்ன செய்யலாம்|কী করতে পারো/.test(low))
-    return R("help", fill("help"), {});
+    return R("help", fill("help"), { brain: "local", llm: false });
+
+  const brainHit = brainEarly();
+  if (brainHit) return brainHit;
 
   /* ---- pending follow-up: the answer to our last question ---- */
   const pend = __S._pending;
@@ -2119,7 +2612,7 @@ function __command(text, lg, budget) {
     if (custName) return doCredit(found.cust || null, custName, amt, __itemOf(t), days);
   }
   __S._pending = null;
-  return R("unknown", fill("unknown"), {});
+  return brainUnknown();
 }
 const __BILL_ALIAS = { "आटा": "flour10", "चावल": "rice25", "तेल": "oil1", "चीनी": "sugar", "दूध": "milk", "ब्रेड": "bread", "बिस्कुट": "biscuit", "नमकीन": "snack",
   "పిండి": "flour10", "బియ్యం": "rice25", "నూనె": "oil1", "చక్కెర": "sugar", "పాలు": "milk", "బ్రెడ్": "bread", "బిస్కెట్": "biscuit", "నమ్కీన్": "snack",
@@ -2605,7 +3098,7 @@ if (typeof window !== "undefined")
     silenceMs: __VOICE_SILENCE_MS, echoMs: __VOICE_ECHO_MS };
 
 /* ================= app logic ================= */
-window.KM_VERSION=window.KM_VERSION||"KM-VOICE-LIVE-v7 2026-12-24";
+window.KM_VERSION=window.KM_VERSION||"KM-BRAIN-WIN-v8 2026-12-24";
 const $=id=>document.getElementById(id);
 const inr=n=>"₹"+Number(n).toLocaleString("en-IN");
 let lang="hi", brief=null, budget=6000, view="home", scenKey=null;
@@ -2732,7 +3225,11 @@ function handleAction(el){const a=el.dataset.action,d=el.dataset;
   else if(a==="fest-toggle")festToggle(el);
   else if(a==="pay-open")paySheet(d.ref,Number(d.amount));
   else if(a==="pay-confirm")payConfirm(d.ref,el);
-  else if(a==="cancel-order-confirm")cancelOrderConfirm(d.order,el)}
+  else if(a==="cancel-order-confirm")cancelOrderConfirm(d.order,el);
+  else if(a==="copy-text")copyText(el.dataset.copy||"");
+  else if(a==="wa-share")shareWhatsApp(el.dataset.copy||"");
+  else if(a==="demo-step")openDemoSheet(Number(d.step||0));
+  else if(a==="demo-try")demoTry(Number(d.step||0))}
 if(document.addEventListener){
   document.addEventListener("click",e=>{
     const el=e.target&&e.target.closest?e.target.closest("[data-action]"):null;
@@ -2778,6 +3275,8 @@ function setLang(l,chosen){if(typeof stopVoice==="function"&&voiceState!=="idle"
   $("listenWrap").setAttribute("aria-label",t("typeHint"));$("listenWrap").title=t("typeHint");
   $("festTitle").textContent=t("festTitle")+" — "+festText().replace(/^[^ ]+ /,"");
   $("billScanTitle").textContent=t("billScan");
+  $("subahBtn").textContent=t("subahBtn");$("expiryBtn").textContent=t("expiryBtn");
+  $("demoBtn").textContent=t("demoBtn");
   const sign=$("storeSign"),sign2=$("storeSign2");
   sign.textContent=t("shop");sign2.textContent="";
   sign.setAttribute("textLength","88");sign.setAttribute("lengthAdjust","spacingAndGlyphs");
@@ -3188,7 +3687,25 @@ async function sendCommand(text,opts){
   try{
     const r=await api("/api/command",{text:q,lang:lang,budget:budget});
     if(r&&r.data&&r.data.stop)convo=false; /* "stop/bas": answer, then stay quiet */
-    const reply=(r&&r.reply)||t("err");
+    let reply=(r&&r.reply)||t("err");
+    /* Optional online help for GENERAL unknowns only. Commands and
+       shop advice always run locally first; /api/chat exists only
+       when the deployer sets an env key on the server (never in
+       this file). Any failure keeps the honest local reply. */
+    if(r&&r.intent==="unknown"&&r.data&&r.data.llm_eligible&&
+       /^https?:$/.test(location.protocol)){
+      try{const ctl=new AbortController();
+        const timer=setTimeout(()=>ctl.abort(),3500);
+        const lr=await fetch("/api/chat",{method:"POST",
+          headers:{"Content-Type":"application/json"},signal:ctl.signal,
+          body:JSON.stringify({text:q,lang:lang,
+            shop:{sales_today:brief?brief.sales.today:null,
+              open_credit:brief?brief.kpis.open_credit:null,
+              low_count:brief?brief.stock.filter(x=>x.status.startsWith("reorder")).length:null}})});
+        clearTimeout(timer);
+        if(lr.ok){const lj=await lr.json();
+          if(lj&&lj.reply)reply=String(lj.reply).slice(0,600)}}
+      catch(e){/* local brain reply stands */}}
     renderReply("",reply);
     await load().catch(()=>{});
     cmdBusy=false;btn.disabled=false;
@@ -3253,7 +3770,7 @@ window.customerSheet=(cid,opts)=>{const g=(brief.credit_customers||[]).find(x=>x
       <div class="muted">${t("dueOn",{date:fmtDate(r.due)})}${r.overdue_days?" · "+t("overdueDays",{n:r.overdue_days}):""}</div>
       <div class="muted">${t("why")}: ${esc(reasonText(r))}</div></div><b>${inr(r.amount)}</b></div>
      ${r.draft?`<p><b>💬 ${t("reminder")}</b></p><div class="draft">${esc(draft)}</div>
-      <p class="muted">${t("neverAuto")}</p>
+      <p class="muted">${t("neverAuto")}</p>${waButtons(draft)}
       <p><button type="button" class="btn small" data-action="act" data-kind="approve_reminder" data-ref="${r.entry}">${t("approve")}</button>
       <button type="button" class="btn ghost small" data-action="act" data-kind="reject_reminder" data-ref="${r.entry}">${t("reject")}</button></p>`
      :decided?`<p class="muted">${decided}</p>`:`<p class="muted">${t("noReminder")}</p>`}
@@ -3491,7 +4008,10 @@ function render(){const b=brief;if(!b)return;
   $("reorder").innerHTML=`<p><b>${t("spentOf",{spent:inr(p.spent),left:inr(p.left)})}</b></p>`+
     (p.items.map(i=>`<div class="row">${prodImg(i.sku,"sm")}<div class="grow"><b>${esc(locSku(i.sku,i.name))}</b>
       <div class="muted">${t("qtyWord",{n:i.qty})} · ${t("perPack",{amt:inr(i.unit_cost)})}</div></div><b>${inr(i.cost)}</b></div>`).join("")
-     ||`<p class="muted">${t("noReorder")}</p>`);
+     ||`<p class="muted">${t("noReorder")}</p>`)+
+    (b.reorder_whatsapp&&b.reorder_whatsapp.text
+      ?`<div class="draft">${esc(b.reorder_whatsapp.text).replace(/\n/g,"<br>")}</div>`+
+        waButtons(b.reorder_whatsapp.text):"");
   $("festToggle").textContent=b.festival_mode?t("festOff"):t("festOn");
   $("festToggleHome").textContent=b.festival_mode?t("festOff"):t("festOn");
   const agentViews=["udhaar","udhaar","udhaar","stock","stock","profile"];
@@ -3562,6 +4082,85 @@ function openBillSheet(opts){let requestId="bill-"+Date.now()+"-"+Math.random().
       `<br><b>${t("total")} ${inr(r.total)}</b></div>`;await load()}
     catch(err){toastErr(err)}finally{btn.disabled=false}}};
 $("billCard").onclick=()=>openBillSheet();
+
+/* ===== winning features UI v8: subah report, expiry watch, smart
+   reorder WhatsApp copy, reminder copy/share, guided demo.
+   Nothing is ever sent automatically: copy/share is a manual tap
+   by the shopkeeper, who chooses the WhatsApp recipient. ===== */
+async function copyText(text){
+  try{await navigator.clipboard.writeText(text);toast(t("copyDone"));return true}
+  catch(e){try{const ta=document.createElement("textarea");ta.value=text;
+      document.body.appendChild(ta);ta.select();document.execCommand("copy");
+      ta.remove();toast(t("copyDone"));return true}
+    catch(e2){toast(t("copyFail"));return false}}}
+window.copyText=copyText;
+function shareWhatsApp(text){
+  if(!text)return;
+  window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener")}
+window.shareWhatsApp=shareWhatsApp;
+const waButtons=text=>text?`<p><button type="button" class="btn small" data-action="copy-text" data-copy="${esc(text)}">${t("waCopy")}</button>
+ <button type="button" class="btn teal small" data-action="wa-share" data-copy="${esc(text)}">${t("waShare")}</button></p>`:"";
+function openSubahSheet(opts){const b=brief;if(!b)return;const m=b.morning_report;
+  openSheet(`<h2>${t("subahTitle")}</h2>
+   <div class="detailcard"><div class="big">${inr(m.today_sales)}</div>
+   <div class="detailmeta">${t("sales")} · ${m.orders_today} · ${t("alertOrders",{n:m.waiting_orders})}</div></div>
+   <div class="row"><div class="grow"><b>${t("qUdhar")}</b><div class="muted">${t("overdueWord",{amt:inr(m.overdue)})}</div></div><b>${inr(m.open_credit)}</b></div>
+   ${m.top_customer?`<div class="row" role="button" tabindex="0" data-action="customer" data-customer="${(b.credit_customers[0]||{}).customer_id||""}">
+     <div class="grow"><b>${esc(locName(m.top_customer.name))}</b>
+     <div class="muted">${t("overdueDays",{n:m.top_customer.overdue_days})}</div></div><b>${inr(m.top_customer.total)}</b><span class="chev">›</span></div>`:""}
+   <div class="row"><div class="grow"><b>${t("low")}</b><div class="muted">${m.low_items.map(x=>esc(locSku(x.sku,x.name))+" "+x.stock).join(", ")}</div></div><b>${m.low_count}</b></div>
+   <div class="row"><div class="grow"><b>${t("expiryTitle")}</b><div class="muted">${(b.expiry_watch||[]).map(x=>esc(locSku(x.sku,x.name))+" "+x.stock).join(", ")||t("expiryNone")}</div></div><b>${m.expiry_count}</b></div>
+   <p><button type="button" class="btn" data-action="go" data-go="stock">${t("reorder")} · ${inr(m.reorder_spent)}</button></p>`,
+   {kind:"subah"},opts)}
+window.openSubahSheet=openSubahSheet;
+function openExpirySheet(opts){const b=brief;if(!b)return;const w=b.expiry_watch||[];
+  openSheet(`<h2>${t("expiryTitle")}</h2>`+(w.length?w.map(x=>
+   `<div class="row" role="button" tabindex="0" data-action="stock-item" data-sku="${x.sku}">${prodImg(x.sku,"sm")}
+     <div class="grow"><b>${esc(locSku(x.sku,x.name))}</b>
+     <div class="muted">${t("expiryLine",{item:locSku(x.sku,x.name),n:x.stock,daily:x.daily_sale,days:x.expiry_days})}${x.surplus?" · +"+x.surplus:""}</div></div>
+     ${x.locked_value?`<b>${inr(x.locked_value)}</b>`:""}<span class="chev">›</span></div>`).join("")
+   :`<p class="muted">${t("expiryNone")}</p>`),{kind:"expiry"},opts)}
+window.openExpirySheet=openExpirySheet;
+/* Guided demo: 6 tap-through steps, each Try runs the real command
+   on the demo shop (reset restores the seed). */
+const DEMO_STEPS=[
+ {cmd:{hi:"subah report",en:"morning report"},
+  title:{hi:"सुबह रिपोर्ट",en:"Morning report"},
+  text:{hi:"दिन की शुरुआत एक रिपोर्ट से: बिक्री, उधार, कम स्टॉक, एक्सपायरी।",en:"Start the day with one report: sales, credit, low stock, expiry."}},
+ {cmd:{hi:"Sonu ko 150 udhaar likho",en:"write 150 credit for Sonu"},
+  title:{hi:"बोलकर उधार लिखिए",en:"Write credit by voice"},
+  text:{hi:"नया ग्राहक अपने-आप बनता है, हिसाब तुरंत बदलता है।",en:"A new customer is created automatically and totals update at once."}},
+ {cmd:{hi:"Diwali pe kya stock karu",en:"what should I stock for Diwali"},
+  title:{hi:"त्योहार की तैयारी",en:"Festival forecast"},
+  text:{hi:"दुकान के असली स्टॉक से सलाह — कितना है, कितना और मंगाएँ।",en:"Advice from real shop stock — what you have, what to order."}},
+ {cmd:{hi:"supplier ko WhatsApp message",en:"supplier WhatsApp message"},
+  title:{hi:"सप्लायर सूची",en:"Supplier list"},
+  text:{hi:"बजट के अंदर स्मार्ट सूची, WhatsApp के लिए कॉपी तैयार। भेजना आपके हाथ में।",en:"A smart list inside budget, ready to copy for WhatsApp. Sending stays with you."}},
+ {cmd:{hi:"Mohan ko reminder",en:"reminder for Mohan"},
+  title:{hi:"उधार याद दिलाना",en:"Credit reminder"},
+  text:{hi:"संदेश का मसौदा तैयार होता है — मंज़ूरी के बिना कभी नहीं भेजा जाता।",en:"A reminder draft is prepared — never sent without approval."}},
+ {cmd:{hi:"expiry watch",en:"expiry watch"},
+  title:{hi:"एक्सपायरी नजर",en:"Expiry watch"},
+  text:{hi:"खराब होने से पहले धीमा सामान पकड़िए, पैसा घुमाइए।",en:"Catch slow stock before it spoils and rotate the money."}}];
+const demoLang=()=>lang==="en"?"en":"hi";
+function openDemoSheet(step,opts){step=Math.max(0,Math.min(DEMO_STEPS.length-1,step||0));
+  const d=DEMO_STEPS[step],L=demoLang();
+  openSheet(`<h2>${t("demoTitle")}</h2>
+   <p class="muted">${t("demoStep",{n:step+1,total:DEMO_STEPS.length})}</p>
+   <h3>${esc(d.title[L])}</h3><p>${esc(d.text[L])}</p>
+   <div class="draft">“${esc(d.cmd[L])}”</div>
+   <p><button type="button" class="btn" data-action="demo-try" data-step="${step}">${t("demoTry")}</button></p>
+   <p>${step>0?`<button type="button" class="btn ghost small" data-action="demo-step" data-step="${step-1}">${t("demoBack")}</button>`:""}
+   ${step<DEMO_STEPS.length-1?`<button type="button" class="btn ghost small" data-action="demo-step" data-step="${step+1}">${t("demoNext")}</button>`
+     :`<button type="button" class="btn ghost small" data-action="add-cancel">${t("demoDone")}</button>`}</p>`,
+   {kind:"demo",id:String(step)},opts)}
+window.openDemoSheet=openDemoSheet;
+async function demoTry(step){const d=DEMO_STEPS[step];if(!d)return;
+  closeSheet();await sendCommand(d.cmd[demoLang()])}
+window.demoTry=demoTry;
+$("subahBtn").onclick=()=>openSubahSheet();
+$("expiryBtn").onclick=()=>openExpirySheet();
+$("demoBtn").onclick=()=>openDemoSheet(0);
 function openFestSheet(opts){const b=brief;if(!b)return;
   const watch=(b.festival_tip.watch_skus||[]).map(sku=>b.stock.find(x=>x.sku===sku)).filter(Boolean);
   openSheet(`<h2>🪔 ${t("festTitle")}</h2><p>${esc(festText())}</p>
@@ -3593,5 +4192,7 @@ $("resetBtn").onclick=async e=>{const btn=e.currentTarget;btn.disabled=true;
   if(saved&&LANG_ORDER.includes(saved.lang)){budget=Math.max(0,Math.min(15000,+saved.budget||6000));
     $("budget").value=budget;$("budgetVal").textContent=inr(budget);
     setLang(saved.lang,true)}else setLang("hi",false)})();
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+  navigator.serviceWorker.register("sw.js").catch(()=>{})}
 load().catch(toastErr);
 </script></body></html>
