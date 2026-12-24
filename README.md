@@ -1,6 +1,6 @@
 # KiranaMitra
 
-**Live demo:** https://zesty-cascaron-a6a358.netlify.app/
+**Live demo:** https://kiranamitra-pearl.vercel.app/
 
 A voice-first shop assistant for a small kirana (grocery) store. The
 shopkeeper taps and speaks — in Hindi first, or Telugu, Tamil, Bengali,
