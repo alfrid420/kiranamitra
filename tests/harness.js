@@ -17,7 +17,8 @@ function load(file, storage) {
   sandbox.inr = n => "₹" + Number(n).toLocaleString("en-IN"); // defined in UI section in browser
   vm.createContext(sandbox);
   vm.runInContext(engine + "\n;window.__api=window.__LOCAL_API__;window.__state=()=>__S;window.__fest=()=>__FEST;", sandbox);
-  return { api: sandbox.window.__api, state: sandbox.window.__state, fest: sandbox.window.__fest, store, html };
+  return { api: sandbox.window.__api, state: sandbox.window.__state, fest: sandbox.window.__fest,
+    voice: sandbox.window.__VOICE__, store, html };
 }
 module.exports = { load };
 if (require.main === module) {

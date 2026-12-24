@@ -267,5 +267,138 @@ let n = 0; const ok = (name, cond) => { assert(cond, name); console.log("ok", ++
        ask.intent === "ask_credit" && r.intent === "add_credit" &&
        r.data.customer === "Sonu" && r.data.entry.amount === 150); }
 
+  // 11 voice session: FINAL only, continuous, long silence, tap finish,
+  //    no cut-off, silent while speaking, echo guard (simulated Tina flow)
+  function fakeTimers() {
+    let now = 0, id = 0; const jobs = new Map();
+    return {
+      setTimeout: (fn, ms) => { const i = ++id; jobs.set(i, { fn, at: now + ms }); return i; },
+      clearTimeout: i => jobs.delete(i),
+      advance(ms) { const end = now + ms;
+        while (true) { let nxt = null;
+          for (const [i, j] of jobs) if (j.at <= end && (!nxt || j.at < nxt.j.at)) nxt = { i, j };
+          if (!nxt) break; now = nxt.j.at; jobs.delete(nxt.i); nxt.j.fn(); }
+        now = end; }
+    };
+  }
+  class FakeRec {
+    constructor(list) { this.list = list; list.push(this); }
+    start() { this.started = true; }
+    abort() { this.aborted = true; if (this.onend) this.onend(); }
+    result(segs) { this.onresult({ resultIndex: 0,
+      results: segs.map(([t, f]) => ({ isFinal: f, 0: { transcript: t } })) }); }
+  }
+  const mkSession = (extra) => {
+    const timers = fakeTimers(), recs = [], submitted = [], errors = [];
+    const { voice } = load();
+    const sess = voice.createSession(Object.assign({
+      createRecognition: () => new FakeRec(recs), lang: "hi-IN",
+      setTimeout: timers.setTimeout, clearTimeout: timers.clearTimeout,
+      onSubmit: q => submitted.push(q), onError: c => errors.push(c),
+    }, extra || {}));
+    return { timers, recs, submitted, errors, sess, voice };
+  };
+  { const { timers, recs, submitted, sess, voice } = mkSession();
+    sess.start();
+    ok("voice config: interimResults=false, continuous=true",
+       recs[0].interimResults === false && recs[0].continuous === true && voice.silenceMs === 4000);
+    recs[0].result([["Sonu ke naam par", false]]); // interim partial
+    timers.advance(10000);
+    ok("interim partial never triggers, never stored",
+       submitted.length === 0 && sess.text() === "");
+    recs[0].result([["Sonu ke naam par 150 rupaye ki udhaari likho", true]]);
+    timers.advance(3999);
+    ok("final waits out long silence (no cut-off)", submitted.length === 0);
+    timers.advance(1);
+    ok("final submits once after silence",
+       submitted.length === 1 && submitted[0] === "Sonu ke naam par 150 rupaye ki udhaari likho");
+    recs[0].result([["Sonu ke naam par 150 rupaye ki udhaari likho", true]]);
+    timers.advance(10000);
+    ok("duplicate final does not submit twice", submitted.length === 1);
+    // simulated final executes + persists
+    const store = {}; const a = load(null, store);
+    const r = await a.api("/api/command", { text: submitted[0], lang: "hi", budget: 6000 });
+    const b = load(null, store);
+    const brief = await b.api("/api/brief?budget=6000&lang=hi");
+    ok("voice final Sonu150 executes, short confirm, persists",
+       r.intent === "add_credit" && r.data.customer === "Sonu" && r.data.balance === 150 &&
+       r.reply === "हो गया, Sonu के नाम ₹150 उधारी लिख दी।" && brief.kpis.open_credit === 8365); }
+  { const { timers, recs, submitted, sess } = mkSession();
+    sess.start();
+    recs[0].result([["Sonu ke naam par", true]]);
+    recs[0].onend(); // browser ends early mid-sentence
+    timers.advance(250);
+    ok("browser end restarts, final segment kept", recs.length === 2 && sess.text() === "Sonu ke naam par");
+    recs[1].onspeechstart(); timers.advance(10000);
+    ok("no submit while user still speaking", submitted.length === 0);
+    recs[1].result([["150 rupaye ki udhaari likho", true]]);
+    timers.advance(4000);
+    ok("segments join into one command",
+       submitted.length === 1 && submitted[0] === "Sonu ke naam par 150 rupaye ki udhaari likho"); }
+  { const { timers, recs, submitted, sess } = mkSession();
+    sess.start();
+    recs[0].result([["atta kitna bacha hai", true]]);
+    sess.finish(); // tap mic = done
+    ok("tap-to-finish submits final immediately", submitted.length === 1);
+    timers.advance(10000);
+    ok("tap-to-finish submits only once", submitted.length === 1); }
+  { const { timers, recs, submitted, sess } = mkSession();
+    sess.start();
+    recs[0].result([["Sonu ko 150 udhaar likho", true]]);
+    sess.cancel(); timers.advance(10000);
+    ok("stop/cancel discards, submits nothing", submitted.length === 0); }
+  { const { timers, recs, submitted, sess } = mkSession();
+    sess.start();
+    recs[0].result([["Sonu ko 150 udhaar likho", true]]);
+    sess.setSpeaking(true); // app TTS starts: recognition off
+    ok("recognition aborted while app speaks", recs[0].aborted === true);
+    timers.advance(10000);
+    ok("no submit/TTS overlap while app speaks", submitted.length === 0);
+    sess.setSpeaking(false); timers.advance(250);
+    ok("listening resumes after app speaks", recs.length === 2); }
+  { const spoken = "हो गया, Sonu के नाम ₹150 उधारी लिख दी।";
+    const { voice } = load();
+    ok("echo guard: own reply recognised as echo",
+       voice.isEcho("हो गया Sonu के नाम 150 उधारी लिख दी", spoken) === true &&
+       voice.isEcho("ho gaya Sonu ke naam 150 udhaari likh di", spoken) === true);
+    ok("echo guard: real user command is not echo",
+       voice.isEcho("Sonu ke naam par 150 rupaye ki udhaari likho", spoken) === false);
+    const { timers, recs, submitted, sess } = mkSession(
+      { isEcho: q => voice.isEcho(q, spoken) });
+    sess.start();
+    recs[0].result([["हो गया Sonu के नाम 150 उधारी लिख दी", true]]);
+    timers.advance(4000);
+    ok("echo transcript ignored, keeps listening",
+       submitted.length === 0 && sess.isActive() === true && sess.text() === "");
+    timers.advance(250); // fresh recognition after echo
+    recs[recs.length - 1].result([["Mohan ne 500 diye", true]]);
+    timers.advance(4000);
+    ok("real command after echo still submits",
+       submitted.length === 1 && submitted[0] === "Mohan ne 500 diye"); }
+  { const { timers, recs, submitted, errors, sess } = mkSession();
+    sess.start();
+    recs[0].onerror({ error: "no-speech" }); recs[0].onend(); timers.advance(250);
+    ok("no-speech keeps listening (until user stops)",
+       errors.length === 0 && recs.length === 2 && sess.isActive() === true);
+    sess.cancel(); }
+  // incomplete typed/voice: one short question, follow-up completes
+  for (const q of ["Sonu ke naam par", "Sonu ko", "Sonu"]) {
+    const { api, state } = load();
+    const r = await api("/api/command", { text: q, lang: "hi", budget: 6000 });
+    const r2 = await api("/api/command",
+      { text: "150 rupaye ki udhaari likho", lang: "hi", budget: 6000 });
+    ok(`incomplete "${q}": one question, no write, follow-up completes`,
+       r.intent === "ask_credit" && r.reply === "Sonu का कितना उधार लिखूँ?" &&
+       r2.intent === "add_credit" && r2.data.balance === 150 &&
+       state().customers.length === 7);
+  }
+  ok("UI: no interim results anywhere", !html.includes("interimResults=true"));
+  ok("UI: reply never repeats user sentence",
+     html.includes("Never repeat the user's sentence back") &&
+     !html.includes('renderReply(opts.voice?q:""'));
+  ok("UI: echo tail delay + echo cancellation",
+     html.includes("startListening()},900)") && html.includes("echoCancellation:true"));
+  ok("version v6", html.includes("KM-VOICE-FIX-v6"));
+
   console.log(`\nALL ${n} TESTS PASS`);
 })().catch(e => { console.error("FAIL", e); process.exit(1); });
