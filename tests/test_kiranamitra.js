@@ -484,7 +484,7 @@ let n = 0; const ok = (name, cond) => { assert(cond, name); console.log("ok", ++
      html.includes("u.rate=0.97") && html.includes('lang:LOCALE[lang]') &&
      html.includes('hi:"hi-IN"') && html.includes('let lang="hi"'));
   ok("UI: pulsing mic while listening", html.includes(".mic.listening{animation:pulse"));
-  ok("version v9", html.includes("KM-TTS-HUMAN-v9"));
+  ok("version v10", html.includes("KM-LOGO-UI-v10"));
 
 
   // 12 conversational brain v8 (LOCAL) + winning features
@@ -612,13 +612,13 @@ let n = 0; const ok = (name, cond) => { assert(cond, name); console.log("ok", ++
     path.join(__dirname, "..", "site", "manifest.webmanifest"), "utf8"));
   const sw = fs.readFileSync(path.join(__dirname, "..", "site", "sw.js"), "utf8");
   ok("PWA manifest standalone + icons", manifest.display === "standalone" &&
-     manifest.icons.length === 3 && html.includes('rel="manifest"') &&
+     manifest.icons.length === 4 && html.includes('rel="manifest"') &&
      html.includes('rel="apple-touch-icon"'));
   for (const icon of manifest.icons) {
     const f = path.join(__dirname, "..", "site", icon.src);
     ok(`PWA icon exists ${icon.src}`, fs.existsSync(f) && fs.statSync(f).size > 500); }
   ok("PWA service worker shell cache, api never cached",
-     sw.includes("kiranamitra-v9") && sw.includes('url.pathname.includes("/api/")') &&
+     sw.includes("kiranamitra-v10") && sw.includes('url.pathname.includes("/api/")') &&
      html.includes('navigator.serviceWorker.register("sw.js")'));
   // optional serverless LLM route: no key -> honest local; key -> talk only
   { const chat = require("../api/chat.js");
@@ -684,6 +684,37 @@ let n = 0; const ok = (name, cond) => { assert(cond, name); console.log("ok", ++
      (html.match(/new SpeechSynthesisUtterance/g) || []).length === 1 &&
      html.includes("function spokenText(text){return __ttsNormalize(text,lang)}") &&
      html.includes("__humanSpoken(spokenText(text),lang,speakSeq+1)"));
+
+  // 14 Logo/UI v10: shop + leaf + bag + wheat + namaskar, PWA, responsive
+  { const logo = fs.readFileSync(path.join(__dirname, "..", "site", "logo.svg"), "utf8");
+    ok("logo svg shop awning pillars counter",
+       logo.includes("shop awning") && logo.includes("shop pillars") && logo.includes("counter"));
+    ok("logo svg jute bag wheat leaf namaskar",
+       logo.includes("jute bag") && logo.includes("wheat stalks") &&
+       logo.includes("leaf sprig") && logo.includes("namaskar folded hands"));
+    ok("logo inline in header once, favicon svg",
+       (html.match(/id="km-bg"/g) || []).length === 1 &&
+       html.includes('class="logo" role="img"') &&
+       html.includes('<link rel="icon" href="logo.svg" type="image/svg+xml">'));
+    ok("greeting namaskar hands realistic svg",
+       html.includes('class="hands"') && html.includes('stroke="#9a5527"'));
+    const man = JSON.parse(fs.readFileSync(
+      path.join(__dirname, "..", "site", "manifest.webmanifest"), "utf8"));
+    ok("PWA manifest svg logo icon + png fallbacks",
+       man.icons[0].src === "logo.svg" && man.icons[0].type === "image/svg+xml" &&
+       man.icons.some(i => i.sizes === "192x192") &&
+       man.icons.some(i => i.purpose === "maskable"));
+    ok("PWA sw v10 caches logo shell",
+       sw.includes("kiranamitra-v10") && sw.includes('"./logo.svg"'));
+    for (const [f, dim] of [["icon-192.png",192],["icon-512.png",512],
+                            ["icon-maskable-512.png",512]]) {
+      const buf = fs.readFileSync(path.join(__dirname, "..", "site", "icons", f));
+      ok(`PWA icon ${f} is ${dim}x${dim} PNG`,
+         buf.readUInt32BE(16) === dim && buf.readUInt32BE(20) === dim); }
+    ok("responsive logo mobile desktop breakpoints",
+       html.includes("@media(min-width:1024px)") &&
+       html.includes("@media(max-width:400px){.logo{width:38px") &&
+       html.includes(".logo{width:58px;height:58px}")); }
 
   console.log(`\nALL ${n} TESTS PASS`);
 })().catch(e => { console.error("FAIL", e); process.exit(1); });

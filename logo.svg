@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="KiranaMitra logo: kirana shop awning, jute bag with wheat and leaf, folded namaskar hands">
+  <defs>
+    <linearGradient id="km-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0aa184"/><stop offset=".55" stop-color="#00796b"/><stop offset="1" stop-color="#045d50"/>
+    </linearGradient>
+    <radialGradient id="km-sun" cx=".5" cy=".42" r=".55">
+      <stop offset="0" stop-color="#fff3c4"/><stop offset=".7" stop-color="#ffe3a1"/><stop offset="1" stop-color="#ffe3a1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="km-bag" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a96f35"/><stop offset=".28" stop-color="#d9a35c"/><stop offset=".55" stop-color="#eec27f"/><stop offset=".8" stop-color="#c98a45"/><stop offset="1" stop-color="#96602c"/>
+    </linearGradient>
+    <linearGradient id="km-cuff" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8d5a2b"/><stop offset=".5" stop-color="#b57e3e"/><stop offset="1" stop-color="#7c4c22"/>
+    </linearGradient>
+    <linearGradient id="km-leaf" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#2e7d32"/><stop offset=".6" stop-color="#43a047"/><stop offset="1" stop-color="#7cc24a"/>
+    </linearGradient>
+    <linearGradient id="km-wheat" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#c47f17"/><stop offset="1" stop-color="#f2c14e"/>
+    </linearGradient>
+    <linearGradient id="km-skin-l" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0bc85"/><stop offset="1" stop-color="#d98e52"/>
+    </linearGradient>
+    <linearGradient id="km-skin-r" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eaa971"/><stop offset="1" stop-color="#c97c40"/>
+    </linearGradient>
+    <linearGradient id="km-wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a9713d"/><stop offset="1" stop-color="#6d421e"/>
+    </linearGradient>
+    <clipPath id="km-clip"><rect width="96" height="96" rx="22"/></clipPath>
+  </defs>
+  <g clip-path="url(#km-clip)">
+    <rect width="96" height="96" fill="url(#km-bg)"/>
+    <circle cx="48" cy="46" r="37" fill="url(#km-sun)"/>
+    <path d="M14 96V34a34 30 0 0 1 68 0v62z" fill="#fff8ec" opacity=".16"/>
+    <!-- shop pillars + counter -->
+    <rect x="8" y="26" width="6" height="58" rx="2" fill="#5d3a17"/>
+    <rect x="82" y="26" width="6" height="58" rx="2" fill="#5d3a17"/>
+    <rect x="10.5" y="26" width="1.6" height="58" fill="#c98a4b" opacity=".7"/>
+    <rect x="84.5" y="26" width="1.6" height="58" fill="#c98a4b" opacity=".7"/>
+    <!-- wheat stalks rising from the bag -->
+    <g stroke="#b5761a" stroke-width="1.7" fill="none" stroke-linecap="round">
+      <path d="M45 44Q36 32 29 17"/><path d="M51 44Q60 32 67 17"/><path d="M48 44V24"/>
+    </g>
+    <g fill="url(#km-wheat)" stroke="#a86a10" stroke-width=".45">
+      <ellipse cx="27.5" cy="15" rx="2.6" ry="4.6" transform="rotate(-32 27.5 15)"/>
+      <ellipse cx="31.5" cy="18.5" rx="2.5" ry="4.4" transform="rotate(18 31.5 18.5)"/>
+      <ellipse cx="30" cy="23" rx="2.5" ry="4.4" transform="rotate(-34 30 23)"/>
+      <ellipse cx="34.5" cy="26.5" rx="2.4" ry="4.2" transform="rotate(16 34.5 26.5)"/>
+      <ellipse cx="33.5" cy="31" rx="2.4" ry="4.2" transform="rotate(-30 33.5 31)"/>
+      <ellipse cx="38" cy="34" rx="2.3" ry="4" transform="rotate(14 38 34)"/>
+      <ellipse cx="68.5" cy="15" rx="2.6" ry="4.6" transform="rotate(32 68.5 15)"/>
+      <ellipse cx="64.5" cy="18.5" rx="2.5" ry="4.4" transform="rotate(-18 64.5 18.5)"/>
+      <ellipse cx="66" cy="23" rx="2.5" ry="4.4" transform="rotate(34 66 23)"/>
+      <ellipse cx="61.5" cy="26.5" rx="2.4" ry="4.2" transform="rotate(-16 61.5 26.5)"/>
+      <ellipse cx="62.5" cy="31" rx="2.4" ry="4.2" transform="rotate(30 62.5 31)"/>
+      <ellipse cx="58" cy="34" rx="2.3" ry="4" transform="rotate(-14 58 34)"/>
+      <ellipse cx="48" cy="19" rx="2.7" ry="5"/>
+      <ellipse cx="44.3" cy="24" rx="2.4" ry="4.3" transform="rotate(-24 44.3 24)"/>
+      <ellipse cx="51.7" cy="24" rx="2.4" ry="4.3" transform="rotate(24 51.7 24)"/>
+      <ellipse cx="44.8" cy="29.5" rx="2.3" ry="4.1" transform="rotate(-22 44.8 29.5)"/>
+      <ellipse cx="51.2" cy="29.5" rx="2.3" ry="4.1" transform="rotate(22 51.2 29.5)"/>
+    </g>
+    <g stroke="#d99a2b" stroke-width=".8" stroke-linecap="round" opacity=".85">
+      <path d="M27 11l-3-5M29 12l-.5-6M69 11l3-5M67 12l.5-6M48 14V7M45.5 15l-2.5-5.5M50.5 15l2.5-5.5"/>
+    </g>
+    <!-- leaf sprig -->
+    <path d="M48 43Q41 35 33.5 35.5q1.8 7.5 9.5 8.8Q46 45 48 43z" fill="url(#km-leaf)"/>
+    <path d="M48 43Q55 35 62.5 35.5q-1.8 7.5-9.5 8.8Q50 45 48 43z" fill="url(#km-leaf)" opacity=".92"/>
+    <path d="M46.5 43.5Q40 39.5 35 36.8M49.5 43.5Q56 39.5 61 36.8" stroke="#1b5e20" stroke-width="1" fill="none" opacity=".65"/>
+    <!-- jute bag -->
+    <ellipse cx="48" cy="84" rx="24" ry="4" fill="#033f36" opacity=".35"/>
+    <path d="M33 44h30l3.2 34.5a6 6 0 0 1-6 6.5H35.8a6 6 0 0 1-6-6.5z" fill="url(#km-bag)"/>
+    <g stroke="#8d5a2b" stroke-width=".8" opacity=".28">
+      <path d="M37 50l-1.6 32M42 50l-.8 33M48 50v33M54 50l.8 33M59 50l1.6 32"/>
+      <path d="M31.5 58h33M30.8 67h34.4M30.2 76h35.6"/>
+    </g>
+    <path d="M31.5 40.5h33l1.4 9.5H30.1z" fill="url(#km-cuff)"/>
+    <path d="M32 45.2h32" stroke="#ffe9c4" stroke-width="1.3" stroke-dasharray="3 2.4" opacity=".85"/>
+    <circle cx="48" cy="56.5" r="6.6" fill="#fff8ec" stroke="#b57e3e" stroke-width="1.2"/>
+    <path d="M48 61.5V53.5M48 55.5q-3.2-.9-3.9-3.9 3 .3 3.9 2.8.8-2.5 3.9-2.8-.7 3-3.9 3.9" stroke="#2e7d32" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- namaskar folded hands -->
+    <path d="M33 96l3-12 10 2.4L44 96z" fill="#00796b"/>
+    <path d="M63 96l-3-12-10 2.4L52 96z" fill="#f57c00"/>
+    <path d="M33 96l3-12 10 2.4L44 96z" fill="none" stroke="#ffe9c4" stroke-width="1.4"/>
+    <path d="M63 96l-3-12-10 2.4L52 96z" fill="none" stroke="#ffe9c4" stroke-width="1.4"/>
+    <path d="M48 62c-3.8 4.8-6.4 10.2-7.2 16-.7 5.2.6 9.8 3.4 12.4 1.5 1.4 3.8.6 3.8-1.6z" fill="url(#km-skin-l)" stroke="#b56a35" stroke-width=".8"/>
+    <path d="M48 62c3.8 4.8 6.4 10.2 7.2 16 .7 5.2-.6 9.8-3.4 12.4-1.5 1.4-3.8.6-3.8-1.6z" fill="url(#km-skin-r)" stroke="#a85f2e" stroke-width=".8"/>
+    <path d="M48 63.5v22" stroke="#9a5527" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M44.6 66.5q-1.8 5.5-1.7 11M51.4 66.5q1.8 5.5 1.7 11M42 70.5q-.9 4.5-.4 9M54 70.5q.9 4.5.4 9" stroke="#b56a35" stroke-width="1" fill="none" opacity=".75" stroke-linecap="round"/>
+    <path d="M40.8 79.5q3.4 2.2 7.2 1.2M55.2 79.5q-3.4 2.2-7.2 1.2" stroke="#b56a35" stroke-width="1" fill="none" opacity=".6" stroke-linecap="round"/>
+    <path d="M43.8 66.2q2-2.6 4.2-3.4M52.2 66.2q-2-2.6-4.2-3.4M41.9 70.4q1.6-2.8 3.9-4M54.1 70.4q-1.6-2.8-3.9-4" stroke="#9a5527" stroke-width="1" fill="none" opacity=".8" stroke-linecap="round"/>
+    <!-- shop awning -->
+    <g>
+      <path d="M6 7h14l-.8 12.5a6.6 5 0 0 1-13.2 0z" fill="#ff9800"/>
+      <path d="M20 7h14l-.8 12.5a6.6 5 0 0 1-13.2 0z" fill="#fff3d6"/>
+      <path d="M34 7h14l-.8 12.5a6.6 5 0 0 1-13.2 0z" fill="#009b8a"/>
+      <path d="M48 7h14l-.8 12.5a6.6 5 0 0 1-13.2 0z" fill="#ffb300"/>
+      <path d="M62 7h14l-.8 12.5a6.6 5 0 0 1-13.2 0z" fill="#fff3d6"/>
+      <path d="M76 7h14l-.8 12.5a6.6 5 0 0 1-13.2 0z" fill="#ff9800"/>
+      <path d="M6 7h84" stroke="#7c4c22" stroke-width="2.4"/>
+      <path d="M13 8l-1 10.5M27 8l-.7 10.5M41 8l-.4 10.5M55 8l-.1 10.5M69 8l.2 10.5M83 8l.5 10.5" stroke="#7c4c22" stroke-width="2" opacity=".16"/>
+    </g>
+    <!-- counter -->
+    <rect x="4" y="89" width="88" height="7" fill="url(#km-wood)"/>
+    <path d="M4 92.5h88" stroke="#5d3a17" stroke-width="1" opacity=".55"/>
+    <rect x="4" y="89" width="88" height="2" fill="#e0aa6a"/>
+  </g>
+</svg>
