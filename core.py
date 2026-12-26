@@ -932,7 +932,8 @@ _MULT = {"hundred":100,"sau":100,"सौ":100,"thousand":1000,"hazar":1000,"haza
 _NAME_STOP = {"add","write","record","note","today","low","credit","order","orders","sale","sales",
  "stock","reminder","hello","hi","thanks","thank","undo","cancel","mark","reduce","remove","how","what","show",
  "tell","give","take","taken","took","paid","payment","full","please","the","for","new","cash","upi","done",
- "udhaar","udhar","khata","bikri","reorder","festival","diwali","help","stop","bas","kitna","kitni","kya","hai"}
+ "udhaar","udhar","khata","bikri","reorder","festival","diwali","help","stop","bas","kitna","kitni","kya","hai",
+ "name","naam","pe","par","on","of","under","rupees","rupee","rs","likho","karo","ke","ka","ki","list","book"}
 
 def _words_to_numbers(t):
     toks = t.split()
@@ -1086,6 +1087,18 @@ def _find_customer(state, t):
     return None, None
 
 def _new_name(t):
+    # "on Suresh name", "in the name of Suresh", "Suresh ke naam pe":
+    # the name sits beside name/naam/on/for, not only after for/naam.
+    for pat in (r"\b(?:in\s+(?:the\s+)?name\s+of|under\s+(?:the\s+)?name\s+of)\s+([A-Za-z]+(?:\s+[A-Za-z]+)?)",
+                r"\b(?:on|for|under)\s+([A-Za-z]+(?:\s+[A-Za-z]+)?)(?:'s)?(?:\s+(?:name|naam)\b)?",
+                r"\b([A-Za-z]+(?:\s+[A-Za-z]+)?)(?:'s)?\s+(?:ke\s+)?(?:name|naam)\b(?:\s+(?:pe|par)\b)?"):
+        m = re.search(pat, t, re.I)
+        if m:
+            words = []
+            for w in m.group(1).split():
+                if w.lower() in _NAME_STOP: break
+                words.append(w)
+            if words: return " ".join(words).title()
     m = re.search(r"(?:\bfor|\bnaam|\bname)\s+([A-Za-z][a-z]+(?:\s+[A-Za-z][a-z]+){0,2})", t, re.I)
     if m:
         words = [w for w in m.group(1).split() if w.lower() not in _NAME_STOP]

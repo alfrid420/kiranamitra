@@ -1383,7 +1383,8 @@ const __SURNAME_STOP = new Set(["ko","ne","has","have","had","took","taken","pai
  "bhai","sir","madam","saheb","atta","flour","rice","chawal","oil","tel","sugar",
  "chini","cheeni","milk","doodh","bread","groceries","sabzi","dal","masala",
  "namak","biscuit","namkeen","haldi","soap","tea","chai","list","book","khata",
- "baki","baaki","payment","paise","paisa","sale","sales","bikri","stock","the","a","an"]);
+ "baki","baaki","payment","paise","paisa","sale","sales","bikri","stock","the","a","an",
+ "name","naam","pe","par","on","of","under","rupees","rupee","rs"]);
 const __NATIVE_SURNAMES = {"कुमार":"Kumar","शर्मा":"Sharma","सिंह":"Singh","यादव":"Yadav",
  "गुप्ता":"Gupta","देवी":"Devi","शेख":"Sheikh","नायर":"Nair","वर्मा":"Verma",
  "पटेल":"Patel","मिश्रा":"Mishra","चौहान":"Chauhan"};
@@ -1462,8 +1463,22 @@ function __findCustomer(t) {
 const __NAME_STOP = new Set(["add","write","record","note","today","low","credit","order","orders","sale","sales",
 "stock","reminder","hello","hi","thanks","thank","undo","cancel","mark","reduce","remove","how","what","show",
 "tell","give","take","taken","took","paid","payment","full","please","the","for","new","cash","upi","done",
-"udhaar","udhar","khata","bikri","reorder","festival","diwali","help","stop","bas","kitna","kitni","kya","hai"]);
+"udhaar","udhar","khata","bikri","reorder","festival","diwali","help","stop","bas","kitna","kitni","kya","hai",
+"name","naam","pe","par","on","of","under","rupees","rupee","rs","likho","karo","ke","ka","ki","list","book"]);
 function __newName(t) {
+  for (const pat of [/\b(?:in\s+(?:the\s+)?name\s+of|under\s+(?:the\s+)?name\s+of)\s+([A-Za-z]+(?:\s+[A-Za-z]+)?)/i,
+                     /\b(?:on|for|under)\s+([A-Za-z]+(?:\s+[A-Za-z]+)?)(?:'s)?(?:\s+(?:name|naam)\b)?/i,
+                     /\b([A-Za-z]+(?:\s+[A-Za-z]+)?)(?:'s)?\s+(?:ke\s+)?(?:name|naam)\b(?:\s+(?:pe|par)\b)?/i]) {
+    const mm = t.match(pat);
+    if (mm) {
+      const words = [];
+      for (const w of mm[1].split(/\s+/)) {
+        if (__NAME_STOP.has(w.toLowerCase())) break;
+        words.push(w);
+      }
+      if (words.length) return words.join(" ").toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+    }
+  }
   let m = t.match(/(?:\bfor|\bnaam|\bname)\s+([A-Za-z][a-z]+(?:\s+[A-Za-z][a-z]+){0,2})/i);
   if (m) {
     const words = m[1].split(/\s+/).filter(w => !__NAME_STOP.has(w.toLowerCase()));

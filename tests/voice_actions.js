@@ -94,6 +94,17 @@ function loadEngine(storage) {
         const g = b.credit_customers.find(x => x.customer === (name || "Ramesh Gupta"));
         return g ? g.total : 0; } };
   };
+  for (const phrase of ["add rupees 300 credit on Suresh name",
+      "add 300 rupees credit on Suresh's name",
+      "add credit of 300 on Suresh",
+      "Suresh name pe 300 udhaar likho",
+      "Suresh ke naam pe 300 udhaar likho",
+      "add rupees 300 credit in name of Suresh"]) {
+    const f = fresh();
+    const r = await f.cmd(phrase);
+    check("on-name first time: " + phrase,
+      r.intent === "add_credit" && (await f.bal("Suresh")) === 300, r);
+  }
   for (const phrase of ["nahi","nahi rehne do","rehne do","mat karo",
       "mat likho","chhodo","cancel karo","never mind","forget it",
       "रहने दो","मत करो","नहीं रहने दो"]) {

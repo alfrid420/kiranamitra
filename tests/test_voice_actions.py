@@ -60,6 +60,23 @@ class VoiceActionsTests(unittest.TestCase):
             self.assertEqual(r["intent"], "add_credit", text)
             self.assertEqual(bal(s), 1075 + amt, text)
 
+    def test_credit_on_name_patterns_first_time(self):
+        # Monu real-phone 26 Dec: "add rupees 300 credit on Suresh name"
+        # asked whose name; name+amount were both already spoken.
+        for text in [
+            "add rupees 300 credit on Suresh name",
+            "add 300 rupees credit on Suresh's name",
+            "add credit of 300 on Suresh",
+            "Suresh name pe 300 udhaar likho",
+            "Suresh ke naam pe 300 udhaar likho",
+            "add rupees 300 credit in name of Suresh",
+        ]:
+            s = core.fresh_state()
+            r = core.handle_command(s, text)
+            self.assertEqual(r["intent"], "add_credit", text)
+            self.assertEqual(bal(s, "Suresh"), 300, text)
+            self.assertIn("₹300", r["reply"], text)
+
     def test_credit_missing_name_followup_and_new_customer(self):
         r = self.cmd("add 700 credit")
         self.assertEqual(r["intent"], "ask_credit")
