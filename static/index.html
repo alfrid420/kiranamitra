@@ -425,6 +425,28 @@ body{--fit:1}
 .addform input,.addform select{margin-top:6px;padding:15px;font-size:16px;min-height:54px}
 .addrow{display:flex;gap:11px;margin-top:18px}.addrow .btn{flex:1;padding:15px;font-size:16px;min-height:54px}
 .adderr{color:#b3261e;font-weight:700;min-height:22px;margin-top:11px}
+
+/* ===== Full-viewport fix (monu screenshot 26 Dec: gap right + down) =====
+   No scale-to-fit transform: it shrank the app on tall phones and left
+   beige gaps. App fills viewport width/height on mobile, centred
+   max-480 column on desktop, voice card flexes to fill vertical space,
+   bottom nav pinned. Short screens scroll instead of shrinking. */
+html,body{width:100%;min-height:100dvh}
+.phone{width:100%;max-width:480px;margin:0 auto;min-height:100dvh;
+ display:flex;flex-direction:column;padding-bottom:86px}
+body.view-home .phone{width:100%;margin-left:auto;margin-right:auto;
+ transform:none}
+main{flex:1 0 auto;display:flex;flex-direction:column;width:100%}
+.view.on{flex:1 0 auto}
+#view-home.on{display:flex;flex-direction:column}
+#view-home .voice{flex:1 0 auto;display:flex;flex-direction:column;
+ justify-content:center;align-items:center}
+#view-home .voice>*{max-width:100%}
+#view-home .voice .listenline{width:100%}
+#view-home .voice .cmdrow,#view-home .voice .quick,#view-home .voice .reply{width:100%}
+#view-home .voice .pills{width:100%}
+nav{width:min(480px,100%)}
+@media(min-width:481px){body{background:#f6e7cb}}
 </style></head><body class="view-home"><div class="phone">
 <div class="awning"></div>
 <svg class="garland" viewBox="0 0 170 120" aria-hidden="true"><path d="M8 4 Q84 40 158 4 L164 116" fill="none" stroke="#7a9a3d" stroke-width="2"/><circle cx="18" cy="10" r="6.4" fill="#ff9800"/><circle cx="18" cy="10" r="2.6" fill="#e65100" opacity=".55"/><circle cx="42" cy="20" r="6.4" fill="#ffc107"/><circle cx="42" cy="20" r="2.6" fill="#e65100" opacity=".55"/><circle cx="68" cy="26" r="6.4" fill="#ff9800"/><circle cx="68" cy="26" r="2.6" fill="#e65100" opacity=".55"/><circle cx="94" cy="26" r="6.4" fill="#ffc107"/><circle cx="94" cy="26" r="2.6" fill="#e65100" opacity=".55"/><circle cx="118" cy="20" r="6.4" fill="#ff9800"/><circle cx="118" cy="20" r="2.6" fill="#e65100" opacity=".55"/><circle cx="140" cy="12" r="6.4" fill="#ffc107"/><circle cx="140" cy="12" r="2.6" fill="#e65100" opacity=".55"/><circle cx="156" cy="8" r="6.4" fill="#ff9800"/><circle cx="156" cy="8" r="2.6" fill="#e65100" opacity=".55"/><circle cx="163" cy="28" r="6.4" fill="#ffc107"/><circle cx="163" cy="28" r="2.6" fill="#e65100" opacity=".55"/><circle cx="165" cy="50" r="6.4" fill="#ff9800"/><circle cx="165" cy="50" r="2.6" fill="#e65100" opacity=".55"/><circle cx="165" cy="72" r="6.4" fill="#ffc107"/><circle cx="165" cy="72" r="2.6" fill="#e65100" opacity=".55"/><circle cx="164" cy="94" r="6.4" fill="#ff9800"/><circle cx="164" cy="94" r="2.6" fill="#e65100" opacity=".55"/><circle cx="163" cy="112" r="6.4" fill="#ffc107"/><circle cx="163" cy="112" r="2.6" fill="#e65100" opacity=".55"/></svg>
