@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:25,000
+KiranaMitra. Every kirana shop has a credit notebook. Forgotten credit, low stock, expiring stock.
+
+2
+00:00:25,000 --> 00:00:55,000
+English is primary. Choose Hindi, Telugu, Tamil, Bengali or Marathi and the whole page converts to native script.
+
+3
+00:00:55,000 --> 00:01:35,000
+Typed demo, same engine as voice: Ramesh has taken udhaar, add that in the list. It asks how much. 500. Credit written, new balance 1,575 rupees, Credit Book 8,215 to 8,715.
+
+4
+00:01:35,000 --> 00:01:55,000
+Every section has a manual Add button: Credit Book, Today's Sale, Low Stock, Udhaar, Orders, Stock.
+
+5
+00:01:55,000 --> 00:02:20,000
+Reminder drafts are never auto-sent. The shopkeeper approves or rejects every draft.
+
+6
+00:02:20,000 --> 00:02:45,000
+Stock shows real product images, expiry risk, and a reorder plan that never exceeds budget.
+
+7
+00:02:45,000 --> 00:03:00,000
+KiranaMitra, your shop, your helper. 75 tests, 77 voice checks, 1,680 five-pass checks. Team Monu Solo.

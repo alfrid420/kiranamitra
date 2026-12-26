@@ -2,7 +2,7 @@
 
 **AI AGENT HACKATHON 2026 (Cosmicraft Labs, Unstop) · Open Innovation · Team: Monu Solo**
 
-**Live demo:** https://zesty-cascaron-a6a358.netlify.app · **GitHub:** https://github.com/alfrid420/kiranamitra
+**Canonical build (locked by monu 26 Dec 2026): KM-VOICE-ACTIONS-v3, English-default** · **Live demo:** https://zesty-cascaron-a6a358.netlify.app · **GitHub:** https://github.com/alfrid420/kiranamitra (canonical-v3 branch; main currently holds a parallel Titan line — do not judge main)
 
 > *How can AI agents solve problems that existing solutions have overlooked?*
 > India's neighbourhood kirana shops run on **udhaar** (informal credit) in paper notebooks, spoken language, and memory. They lose money three ways: customers who forget to pay, stock that runs out or expires unsold, and no time to look at a dashboard. Enterprise software ignores them — too small, too informal, too multilingual. **KiranaMitra** is a voice-first AI helper for the shopkeeper: tap the big mic, speak in your own language, and six agents run the shop's credit, stock, orders and cashflow — with the shopkeeper approving every outward action.

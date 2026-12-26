@@ -13,7 +13,7 @@ Re-checked 2026-12-24 against REQUIREMENTS.md (official Unstop page read 2026-12
 | Deployment/Implementation 15% | `python3 app.py`, PORT/Procfile deploy-ready. Live v3: https://zesty-cascaron-a6a358.netlify.app (deployed 24 Dec 2026 ~2:12 AM IST, Ramesh udhaar flow + Add/cancel verified live) | ✅ |
 | Explanation/Presentation 10% | README + docs/DEMO-SCRIPT.md (3-min, incl. 40s Ramesh voice sequence + manual + Add) | ✅ script ready |
 | Quiz 10% | Monu attends Day 1 (26 Dec) opening + quiz | ⏳ monu step |
-| Public GitHub + README | Public repo https://github.com/alfrid420/kiranamitra (created 24 Dec 2026 after judge PASS) | ✅ |
+| Public GitHub + README | Public repo https://github.com/alfrid420/kiranamitra — canonical-v3 branch is the locked v3 (26 Dec); main holds parallel Titan line | ⏳ branch push |
 | Deployment link | Live v3: https://zesty-cascaron-a6a358.netlify.app — deployed 24 Dec 2026, live Ramesh flow verified (₹8,215→₹8,715) | ✅ |
 | 3-min demo video | Script/storyboard ready (docs/DEMO-SCRIPT.md); no video file yet — VM Chrome policy-blocked for headless recording, record from live link on device | ⏳ record |
 | Join Discord (mandatory) | Monu joins via Unstop page link | ⏳ monu step |
